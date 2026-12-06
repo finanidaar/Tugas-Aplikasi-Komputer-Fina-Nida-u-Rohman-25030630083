@@ -1,0 +1,3427 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+%
+\documentclass[
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{graphicx}
+\makeatletter
+\def\maxwidth{\ifdim\Gin@nat@width>\linewidth\linewidth\else\Gin@nat@width\fi}
+\def\maxheight{\ifdim\Gin@nat@height>\textheight\textheight\else\Gin@nat@height\fi}
+\makeatother
+% Scale images if necessary, so that they will not overflow the page
+% margins by default, and it is still possible to overwrite the defaults
+% using explicit options in \includegraphics[width, height, ...]{}
+\setkeys{Gin}{width=\maxwidth,height=\maxheight,keepaspectratio}
+% Set default figure placement to htbp
+\makeatletter
+\def\fps@figure{htbp}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\author{}
+\date{}
+
+\begin{document}
+
+\textbf{TUGAS 4 APLIKASI KOMPUTER EULER MATH TOOLBOX (EMT)}
+
+\textbf{Plot 2D Bergambar}
+
+\section{Landasan teori dan pembahasan seluruh
+perintah}\label{landasan-teori-dan-pembahasan-seluruh-perintah}
+
+Visualisasi grafik dua dimensi (2D) berperan penting dalam pembelajaran
+matematika karena membantu memahami hubungan antarvariabel serta
+karakteristik suatu fungsi secara geometris. Euler Math Toolbox (EMT)
+merupakan perangkat lunak komputasi matematika yang menyediakan fungsi
+plot2d() untuk menggambarkan berbagai jenis grafik, seperti fungsi
+aljabar, trigonometri, eksponensial, logaritma, parametrik, dan
+implisit. Pemanfaatan EMT memungkinkan proses penggambaran dan analisis
+grafik dilakukan secara lebih efektif, sistematis, dan akurat. Melalui
+pembahasan ini, diharapkan mahasiswa mampu memahami konsep matematika
+melalui visualisasi grafik serta meningkatkan keterampilan dalam
+menggunakan EMT untuk menyelesaikan berbagai permasalahan matematika.
+
+\section*{II. Landasan teori dan pembahasan seluruh
+perintah}\label{ii.-landasan-teori-dan-pembahasan-seluruh-perintah}
+\addcontentsline{toc}{section}{II. Landasan teori dan pembahasan seluruh
+perintah}
+
+\subsection*{2.1 Dasar penggambaran}\label{dasar-penggambaran}
+\addcontentsline{toc}{subsection}{2.1 Dasar penggambaran}
+
+Koordinat Kartesius menyatakan titik \((x,y)\). Ruas garis menghubungkan
+dua titik melalui interpolasi \((1 - t)P + tQ\), dengan
+\(0 \leq t \leq 1\).
+
+Catatan berikut mengikuti urutan notebook. Jalankan blok utuh jika
+perintah berlanjut.
+
+\textbf{001.} Bersihkan layar grafik.
+
+\begin{verbatim}
+>clg; // clear screen
+\end{verbatim}
+
+\textbf{002.} Gunakan seluruh jendela layar.
+
+\begin{verbatim}
+>window(0,0,1024,1024); // use all of the window
+\end{verbatim}
+
+\textbf{003.} Tetapkan koordinat matematika pada persegi satuan.
+
+\begin{verbatim}
+>setplot(0,1,0,1); // set plot coordinates
+\end{verbatim}
+
+\textbf{004.} Pertahankan gambar sebelumnya.
+
+\begin{verbatim}
+>hold on; // start overwrite mode
+\end{verbatim}
+
+\textbf{005.} Buat 100 pasangan titik ujung acak.
+
+\begin{verbatim}
+>n=100; X=random(n,2); Y=random(n,2);  // get random points
+\end{verbatim}
+
+\textbf{006.} Buat warna RGB acak untuk setiap garis.
+
+\begin{verbatim}
+>colors=rgb(random(n),random(n),random(n)); // get random colors
+\end{verbatim}
+
+\textbf{007.} Gambar 100 ruas berwarna melalui perulangan.
+
+\begin{verbatim}
+>loop 1 to n; color(colors[#]); plot(X[#],Y[#]); end; // plot
+\end{verbatim}
+
+\textbf{008.} Akhiri mode penumpukan.
+
+\begin{verbatim}
+>hold off; // end overwrite mode
+\end{verbatim}
+
+\textbf{009.} Masukkan gambar garis acak ke notebook.
+
+\begin{verbatim}
+>insimg; // insert to notebook
+\end{verbatim}
+
+\includegraphics[width=4.1in,height=4.1in]{./media/image1.png}
+
+\emph{Gambar 1. Keluaran referensi modul EMT4Plot2D, hlm. 1 (perintah
+009).}
+
+\textbf{010.} Pulihkan pengaturan awal.
+
+\begin{verbatim}
+>reset;
+\end{verbatim}
+
+\textbf{011.} Gambar kurva kubik utama dengan tiga akar.
+
+\begin{verbatim}
+>plot2d("x^3-x");
+\end{verbatim}
+
+\textbf{012.} Tentukan posisi dan ukuran jendela sisipan.
+
+\begin{verbatim}
+>xw=200; yw=100; ww=300; hw=300;
+\end{verbatim}
+
+\textbf{013.} Simpan jendela awal.
+
+\begin{verbatim}
+>ow=window();
+\end{verbatim}
+
+\textbf{014.} Aktifkan jendela sisipan.
+
+\begin{verbatim}
+>window(xw,yw,xw+ww,yw+hw);
+\end{verbatim}
+
+\textbf{015.} Pertahankan grafik utama.
+
+\begin{verbatim}
+>hold on;
+\end{verbatim}
+
+\textbf{016.} Bersihkan area sisipan beserta margin.
+
+\begin{verbatim}
+>barclear(xw-50,yw-10,ww+60,ww+60);
+\end{verbatim}
+
+\textbf{017.} Gambar kurva kuartik pada sisipan.
+
+\begin{verbatim}
+>plot2d("x^4-x",grid=6):
+\end{verbatim}
+
+\includegraphics[width=4.1in,height=4.09356in]{./media/image2.png}
+
+\emph{Gambar 2. Keluaran referensi modul EMT4Plot2D, hlm. 2 (perintah
+017).}
+
+\textbf{018.} Akhiri penumpukan.
+
+\begin{verbatim}
+>hold off;
+\end{verbatim}
+
+\textbf{019.} Pulihkan jendela awal.
+
+\begin{verbatim}
+>window(ow);
+\end{verbatim}
+
+\subsection*{2.2 Rasio aspek}\label{rasio-aspek}
+\addcontentsline{toc}{subsection}{2.2 Rasio aspek}
+
+Rasio aspek adalah \(w/h\). Perubahan rasio mengubah tampilan, bukan
+persamaan kurva.
+
+Catatan berikut mengikuti urutan notebook. Jalankan blok utuh jika
+perintah berlanjut.
+
+\textbf{020.} Atur rasio lebar terhadap tinggi menjadi dua.
+
+\begin{verbatim}
+>aspect(2); // rasio panjang dan lebar 2:1
+\end{verbatim}
+
+\textbf{021.} Gambar sinus dan kosinus satu periode; beda fase
+seperempat periode.
+
+\begin{verbatim}
+>plot2d(["sin(x)","cos(x)"],0,2pi):
+\end{verbatim}
+
+\includegraphics[width=4.1in,height=2.05333in]{./media/image3.png}
+
+\emph{Gambar 3. Keluaran referensi modul EMT4Plot2D, hlm. 3 (perintah
+021).}
+
+\textbf{022.} Pulihkan rasio aspek.
+
+\begin{verbatim}
+>aspect();
+\end{verbatim}
+
+\textbf{023.} Pulihkan pengaturan.
+
+\begin{verbatim}
+>reset;
+\end{verbatim}
+
+\subsection*{2.3 Grafik 2D dalam Euler}\label{grafik-2d-dalam-euler}
+\addcontentsline{toc}{subsection}{2.3 Grafik 2D dalam Euler}
+
+Grafik fungsi adalah himpunan pasangan \(\left( x,f(x) \right)\). EMT
+juga menerima data, kurva parametrik, implisit dan kompleks.
+
+Catatan berikut mengikuti urutan notebook. Jalankan blok utuh jika
+perintah berlanjut.
+
+\subsection*{2.4 Plot ekspresi atau
+variabel}\label{plot-ekspresi-atau-variabel}
+\addcontentsline{toc}{subsection}{2.4 Plot ekspresi atau variabel}
+
+Domain menentukan nilai masukan yang sah. Fungsi kuadrat \(y = x^{2}\)
+memiliki minimum nol; logaritma real memerlukan \(x > 0\). Turunan
+\(f'(x)\) menyatakan kemiringan.
+
+Catatan berikut mengikuti urutan notebook. Jalankan blok utuh jika
+perintah berlanjut.
+
+\textbf{024.} Parabola terbuka ke atas dengan minimum di asal.
+
+\begin{verbatim}
+>plot2d("x^2"):
+\end{verbatim}
+
+\includegraphics[width=4.1in,height=4.1in]{./media/image4.png}
+
+\emph{Gambar 4. Keluaran referensi modul EMT4Plot2D, hlm. 4 (perintah
+024).}
+
+\textbf{025.} Kurva kubik dengan akar −1, 0, 1 pada rasio 1,5.
+
+\begin{verbatim}
+>aspect(1.5); plot2d("x^3-x"):
+\end{verbatim}
+
+\includegraphics[width=4.1in,height=2.73552in]{./media/image5.png}
+
+\emph{Gambar 5. Keluaran referensi modul EMT4Plot2D, hlm. 4 (perintah
+025).}
+
+\textbf{026.} Kurva lonceng genap dengan puncak 1/5,6; sisipkan gambar
+30 baris.
+
+\begin{verbatim}
+>a:=5.6; plot2d("exp(-a*x^2)/a"); insimg(30); // menampilkan gambar hasil plot setinggi 25 baris
+\end{verbatim}
+
+\includegraphics[width=4.1in,height=2.74208in]{./media/image6.png}
+
+\emph{Gambar 6. Keluaran referensi modul EMT4Plot2D, hlm. 5 (perintah
+026).}
+
+\textbf{027.} Batasi kurva kubik pada −1 hingga 2.
+
+\begin{verbatim}
+>plot2d("x^3-x",-1,2):
+\end{verbatim}
+
+\includegraphics[width=4.1in,height=2.73552in]{./media/image7.png}
+
+\emph{Gambar 7. Keluaran referensi modul EMT4Plot2D, hlm. 5 (perintah
+027).}
+
+\textbf{028.} Sinus dua periode penuh dengan amplitudo satu.
+
+\begin{verbatim}
+>plot2d("sin(x)",-2*pi,2*pi): // plot sin(x) pada interval [-2pi, 2pi]
+\end{verbatim}
+
+\includegraphics[width=4.1in,height=2.73552in]{./media/image8.png}
+
+\emph{Gambar 8. Keluaran referensi modul EMT4Plot2D, hlm. 6 (perintah
+028).}
+
+\textbf{029.} Kurva parametrik Lissajous dengan frekuensi 1 dan 3.
+
+\begin{verbatim}
+>plot2d("cos(x)","sin(3*x)",xmin=0,xmax=2pi):
+\end{verbatim}
+
+\includegraphics[width=4.1in,height=2.73552in]{./media/image9.png}
+
+\emph{Gambar 9. Keluaran referensi modul EMT4Plot2D, hlm. 6 (perintah
+029).}
+
+\textbf{030.} Pulihkan pengaturan.
+
+\begin{verbatim}
+>reset;
+\end{verbatim}
+
+\textbf{031.} Siapkan empat panel.
+
+\begin{verbatim}
+>figure(2,2); ...
+\end{verbatim}
+
+\textbf{032.} Gambar pangkat satu hingga empat; pangkat genap simetris
+terhadap sumbu y.
+
+\begin{verbatim}
+>for n=1 to 4; figure(n); plot2d("x^"+n); end; ...
+\end{verbatim}
+
+\textbf{033.} Akhiri pembagian panel dan sisipkan gambar.
+
+\begin{verbatim}
+>figure(0):
+\end{verbatim}
+
+\includegraphics[width=4.1in,height=4.09356in]{./media/image10.png}
+
+\emph{Gambar 10. Keluaran referensi modul EMT4Plot2D, hlm. 7 (perintah
+033).}
+
+\textbf{034.} Siapkan sembilan panel.
+
+\begin{verbatim}
+>figure(3,3); ...
+\end{verbatim}
+
+\textbf{035.} Bandingkan sembilan gaya kisi pada fungsi yang sama.
+
+\begin{verbatim}
+>for k=1:9; figure(k); plot2d("x^3-x",-2,1,grid=k); end; ...
+\end{verbatim}
+
+\textbf{036.} Tampilkan panel gabungan.
+
+\begin{verbatim}
+>figure(0):
+\end{verbatim}
+
+\includegraphics[width=4.1in,height=4.09356in]{./media/image11.png}
+
+\emph{Gambar 11. Keluaran referensi modul EMT4Plot2D, hlm. 8 (perintah
+036).}
+
+\textbf{037.} Sinus satu periode dengan label dan batas vertikal
+eksplisit.
+
+\begin{verbatim}
+>aspect(1.5); plot2d("sin(x)",0,2pi,-1.2,1.2,grid=3,xl="x",yl="sin(x)"):
+\end{verbatim}
+
+\includegraphics[width=4.1in,height=2.73552in]{./media/image12.png}
+
+\emph{Gambar 12. Keluaran referensi modul EMT4Plot2D, hlm. 8 (perintah
+037).}
+
+\textbf{038.} Jumlah sinus dan kosinus dengan frekuensi berbeda; pola
+berulang setiap 2π.
+
+\begin{verbatim}
+>plot2d("sin(x)+cos(2*x)",0,4pi):
+\end{verbatim}
+
+\includegraphics[width=4.1in,height=2.73552in]{./media/image13.png}
+
+\emph{Gambar 13. Keluaran referensi modul EMT4Plot2D, hlm. 9 (perintah
+038).}
+
+\textbf{039.} Fungsi memiliki lompatan di nol; sampling tetap 10000
+subinterval.
+
+\begin{verbatim}
+>plot2d("sign(x)*exp(-x^2)",-1,1,<adaptive,n=10000):
+\end{verbatim}
+
+\includegraphics[width=4.1in,height=2.74208in]{./media/image14.png}
+
+\emph{Gambar 14. Keluaran referensi modul EMT4Plot2D, hlm. 9 (perintah
+039).}
+
+\textbf{040.} Gambar x pangkat x di sekitar pusat (1,1); minimum pada
+x=1/e untuk x positif.
+
+\begin{verbatim}
+>plot2d("x^x",r=1.2,cx=1,cy=1):
+\end{verbatim}
+
+\includegraphics[width=4.1in,height=2.73552in]{./media/image15.png}
+
+\emph{Gambar 15. Keluaran referensi modul EMT4Plot2D, hlm. 10 (perintah
+040).}
+
+\textbf{041.} Logaritma hanya ditampilkan pada domain real positif.
+
+\begin{verbatim}
+>plot2d("log(x)",-0.1,2):
+\end{verbatim}
+
+\includegraphics[width=4.1in,height=2.73552in]{./media/image16.png}
+
+\emph{Gambar 16. Keluaran referensi modul EMT4Plot2D, hlm. 10 (perintah
+041).}
+
+\textbf{042.} Gunakan skala koordinat persegi pada kurva kubik.
+
+\begin{verbatim}
+>plot2d("x^3-x",>square):
+\end{verbatim}
+
+\includegraphics[width=4.1in,height=2.73552in]{./media/image17.png}
+
+\emph{Gambar 17. Keluaran referensi modul EMT4Plot2D, hlm. 11 (perintah
+042).}
+
+\textbf{043.} Gambar fungsi integral dengan batas atas x; meningkat pada
+interval ini.
+
+\begin{verbatim}
+>plot2d(''integrate("sin(x)*exp(-x^2)",0,x)'',0,2): // plot integral
+\end{verbatim}
+
+\includegraphics[width=4.1in,height=2.73552in]{./media/image18.png}
+
+\emph{Gambar 18. Keluaran referensi modul EMT4Plot2D, hlm. 11 (perintah
+043).}
+
+\textbf{044.} Fungsi gamma tumbuh cepat menuju 9! pada x=10.
+
+\begin{verbatim}
+>plot2d("gamma(x)",1,10,yl="y-values",smaller=6,<vertical):
+\end{verbatim}
+
+\includegraphics[width=4.1in,height=2.73552in]{./media/image19.png}
+
+\emph{Gambar 19. Keluaran referensi modul EMT4Plot2D, hlm. 12 (perintah
+044).}
+
+\textbf{045.} Kurva Lissajous dengan frekuensi 5 dan 7.
+
+\begin{verbatim}
+>x=linspace(0,2pi,1000); plot2d(sin(5x),cos(7x)):
+\end{verbatim}
+
+\includegraphics[width=4.1in,height=2.73552in]{./media/image20.png}
+
+\emph{Gambar 20. Keluaran referensi modul EMT4Plot2D, hlm. 12 (perintah
+045).}
+
+\textbf{046.} Definisikan ekspresi simbolik lonceng.
+
+\begin{verbatim}
+>a:=5.6; expr &= exp(-a*x^2)/a; // define expression
+\end{verbatim}
+
+\textbf{047.} Gambar ekspresi pada −2 hingga 2.
+
+\begin{verbatim}
+>plot2d(expr,-2,2): // plot from -2 to 2
+\end{verbatim}
+
+\includegraphics[width=4.1in,height=2.73552in]{./media/image21.png}
+
+\emph{Gambar 21. Keluaran referensi modul EMT4Plot2D, hlm. 13 (perintah
+047).}
+
+\textbf{048.} Tebalkan kurva dan gunakan radius satu.
+
+\begin{verbatim}
+>plot2d(expr,r=1,thickness=2): // plot in a square around (0,0)
+\end{verbatim}
+
+\includegraphics[width=4.1in,height=2.73552in]{./media/image22.png}
+
+\emph{Gambar 22. Keluaran referensi modul EMT4Plot2D, hlm. 13 (perintah
+048).}
+
+\textbf{049.} Tambahkan turunan pertama berwarna merah; nol di pusat.
+
+\begin{verbatim}
+>plot2d(&diff(expr,x),>add,style="--",color=red): // add another plot
+\end{verbatim}
+
+\includegraphics[width=4.1in,height=2.73552in]{./media/image23.png}
+
+\emph{Gambar 23. Keluaran referensi modul EMT4Plot2D, hlm. 14 (perintah
+049).}
+
+\textbf{050.} Gambar turunan kedua; negatif di pusat.
+
+\begin{verbatim}
+>plot2d(&diff(expr,x,2),a=-2,b=2,c=-2,d=1): // plot in rectangle
+\end{verbatim}
+
+\includegraphics[width=4.1in,height=2.73552in]{./media/image24.png}
+
+\emph{Gambar 24. Keluaran referensi modul EMT4Plot2D, hlm. 14 (perintah
+050).}
+
+\textbf{051.} Gambar turunan pertama dengan skala persegi.
+
+\begin{verbatim}
+>plot2d(&diff(expr,x),a=-2,b=2,>square): // keep plot square
+\end{verbatim}
+
+\includegraphics[width=4.1in,height=2.73552in]{./media/image25.png}
+
+\emph{Gambar 25. Keluaran referensi modul EMT4Plot2D, hlm. 15 (perintah
+051).}
+
+\textbf{052.} Gambar pendekatan tangga merah untuk parabola.
+
+\begin{verbatim}
+>plot2d("x^2",0,1,steps=1,color=red,n=10):
+\end{verbatim}
+
+\includegraphics[width=4.1in,height=2.73552in]{./media/image26.png}
+
+\emph{Gambar 26. Keluaran referensi modul EMT4Plot2D, hlm. 15 (perintah
+052).}
+
+\textbf{053.} Tambahkan pendekatan tangga biru dengan konvensi langkah
+berbeda.
+
+\begin{verbatim}
+>plot2d("x^2",>add,steps=2,color=blue,n=10):
+\end{verbatim}
+
+\includegraphics[width=4.1in,height=2.73552in]{./media/image27.png}
+
+\emph{Gambar 27. Keluaran referensi modul EMT4Plot2D, hlm. 16 (perintah
+053).}
+
+\subsection*{2.5 Fungsi dengan parameter}\label{fungsi-dengan-parameter}
+\addcontentsline{toc}{subsection}{2.5 Fungsi dengan parameter}
+
+Parameter mengubah keluarga fungsi. Untuk
+\(f(x,a) = (1/a + a)x^{2} - x\), diperlukan \(a \neq 0\).
+
+Catatan berikut mengikuti urutan notebook. Jalankan blok utuh jika
+perintah berlanjut.
+
+\textbf{054.} Definisikan keluarga fungsi kuadrat berparameter a.
+
+\begin{verbatim}
+>function f(x,a) := x^2/a+a*x^2-x; // define a function
+\end{verbatim}
+
+\textbf{055.} Gambar keluarga untuk a=0,3.
+
+\begin{verbatim}
+>a=0.3; plot2d("f",0,1;a): // plot with a=0.3
+\end{verbatim}
+
+\includegraphics[width=4.1in,height=2.74208in]{./media/image28.png}
+
+\emph{Gambar 28. Keluaran referensi modul EMT4Plot2D, hlm. 16 (perintah
+055).}
+
+\textbf{056.} Bandingkan a=0,4; koefisien kuadrat lebih kecil.
+
+\begin{verbatim}
+>plot2d("f",0,1;0.4): // plot with a=0.4
+\end{verbatim}
+
+\includegraphics[width=4.1in,height=2.73552in]{./media/image29.png}
+
+\emph{Gambar 29. Keluaran referensi modul EMT4Plot2D, hlm. 17 (perintah
+056).}
+
+\textbf{057.} Gunakan koleksi pemanggilan dengan a=0,2.
+
+\begin{verbatim}
+>plot2d({{"f",0.2}},0,1): // plot with a=0.2
+\end{verbatim}
+
+\includegraphics[width=4.1in,height=2.73552in]{./media/image30.png}
+
+\emph{Gambar 30. Keluaran referensi modul EMT4Plot2D, hlm. 17 (perintah
+057).}
+
+\textbf{058.} Gunakan parameter bernama b=0,1.
+
+\begin{verbatim}
+>plot2d({{"f(x,b)",b=0.1}},0,1): // plot with 0.1
+\end{verbatim}
+
+\includegraphics[width=4.1in,height=2.73552in]{./media/image31.png}
+
+\emph{Gambar 31. Keluaran referensi modul EMT4Plot2D, hlm. 18 (perintah
+058).}
+
+\textbf{059.} Definisikan fungsi kubik.
+
+\begin{verbatim}
+>function f(x) := x^3-x; ...
+\end{verbatim}
+
+\textbf{060.} Gambar fungsi kubik dalam radius satu.
+
+\begin{verbatim}
+>plot2d("f",r=1):
+\end{verbatim}
+
+\includegraphics[width=4.1in,height=2.73552in]{./media/image32.png}
+
+\emph{Gambar 32. Keluaran referensi modul EMT4Plot2D, hlm. 18 (perintah
+060).}
+
+\textbf{061.} Hitung turunan simbolik x pangkat x.
+
+\begin{verbatim}
+>function f(x) &= diff(x^x,x)
+\end{verbatim}
+
+\textbf{062.} Gambar turunan; nol di x=1/e.
+
+\begin{verbatim}
+>plot2d(f,0,2):
+\end{verbatim}
+
+\includegraphics[width=4.1in,height=2.74208in]{./media/image33.png}
+
+\emph{Gambar 33. Keluaran referensi modul EMT4Plot2D, hlm. 19 (perintah
+062).}
+
+\textbf{063.} Definisikan sinus teredam eksponensial.
+
+\begin{verbatim}
+>expr &= sin(x)*exp(-x)
+\end{verbatim}
+
+\textbf{064.} Gambar osilasi dengan amplitudo makin kecil.
+
+\begin{verbatim}
+>plot2d(expr,0,3pi):
+\end{verbatim}
+
+\includegraphics[width=4.1in,height=2.74208in]{./media/image34.png}
+
+\emph{Gambar 34. Keluaran referensi modul EMT4Plot2D, hlm. 19 (perintah
+064).}
+
+\textbf{065.} Definisikan x pangkat x secara simbolik.
+
+\begin{verbatim}
+>function f(x) &= x^x;
+\end{verbatim}
+
+\textbf{066.} Gambar fungsi biru.
+
+\begin{verbatim}
+>plot2d(f,r=1,cx=1,cy=1,color=blue,thickness=2);
+\end{verbatim}
+
+\textbf{067.} Tambahkan turunan merah dengan gaya garis berbeda.
+
+\begin{verbatim}
+>plot2d(&diff(f(x),x),>add,color=red,style="-.-"):
+\end{verbatim}
+
+\includegraphics[width=4.1in,height=2.74208in]{./media/image35.png}
+
+\emph{Gambar 35. Keluaran referensi modul EMT4Plot2D, hlm. 20 (perintah
+067).}
+
+\textbf{068.} Gambar lonceng merah putus-putus.
+
+\begin{verbatim}
+>plot2d("exp(-x^2)",r=2,color=red,thickness=3,style="--"):
+\end{verbatim}
+
+\includegraphics[width=4.1in,height=2.74208in]{./media/image36.png}
+
+\emph{Gambar 36. Keluaran referensi modul EMT4Plot2D, hlm. 20 (perintah
+068).}
+
+\textbf{069.} Tampilkan palet warna bawaan 0 sampai 15.
+
+\begin{verbatim}
+>aspect(2); columnsplot(ones(1,16),lab=0:15,grid=0,color=0:15):
+\end{verbatim}
+
+\includegraphics[width=4.1in,height=2.05333in]{./media/image37.png}
+
+\emph{Gambar 37. Keluaran referensi modul EMT4Plot2D, hlm. 21 (perintah
+069).}
+
+\textbf{070.} Tampilkan gradasi biru RGB.
+
+\begin{verbatim}
+>columnsplot(ones(1,16),grid=0,color=rgb(0,0,linspace(0,1,15))):
+\end{verbatim}
+
+\includegraphics[width=4.1in,height=2.04667in]{./media/image38.png}
+
+\emph{Gambar 38. Keluaran referensi modul EMT4Plot2D, hlm. 21 (perintah
+070).}
+
+\subsection*{2.6 Beberapa kurva pada bidang yang
+sama}\label{beberapa-kurva-pada-bidang-yang-sama}
+\addcontentsline{toc}{subsection}{2.6 Beberapa kurva pada bidang yang
+sama}
+
+Titik potong memenuhi \(f(x) = g(x)\). Polinomial Bernstein adalah
+\(B_{i,n}(x) = \binom{n}{i}x^{i}(1 - x)^{n - i}\). Taylor mendekati
+fungsi di sekitar titik ekspansi.
+
+Catatan berikut mengikuti urutan notebook. Jalankan blok utuh jika
+perintah berlanjut.
+
+\textbf{071.} Bandingkan kosinus dengan garis y=x.
+
+\begin{verbatim}
+>aspect(); plot2d("cos(x)",r=2,grid=6); plot2d("x",style=".",>add):
+\end{verbatim}
+
+\includegraphics[width=4.1in,height=4.09356in]{./media/image39.png}
+
+\emph{Gambar 39. Keluaran referensi modul EMT4Plot2D, hlm. 22 (perintah
+071).}
+
+\textbf{072.} Bandingkan sinus dan kosinus pada satu periode.
+
+\begin{verbatim}
+>aspect(1.5); plot2d("sin(x)",0,2pi); plot2d("cos(x)",color=blue,style="--",>add):
+\end{verbatim}
+
+\includegraphics[width=4.1in,height=2.73552in]{./media/image40.png}
+
+\emph{Gambar 40. Keluaran referensi modul EMT4Plot2D, hlm. 22 (perintah
+072).}
+
+\textbf{073.} Tandai titik (2,sin(2)) pada sinus.
+
+\begin{verbatim}
+>plot2d("sin(x)",0,pi); plot2d(2,sin(2),>points,>add):
+\end{verbatim}
+
+\includegraphics[width=4.1in,height=2.73552in]{./media/image41.png}
+
+\emph{Gambar 41. Keluaran referensi modul EMT4Plot2D, hlm. 23 (perintah
+073).}
+
+\textbf{074.} Siapkan dua kurva dan pusat tampilan.
+
+\begin{verbatim}
+>plot2d(["cos(x)","x"],r=1.1,cx=0.5,cy=0.5, ...
+\end{verbatim}
+
+\textbf{075.} Tentukan warna dan gaya masing-masing.
+
+\begin{verbatim}
+>  color=[black,blue],style=["-","."], ...
+\end{verbatim}
+
+\textbf{076.} Tentukan kisi.
+
+\begin{verbatim}
+>  grid=1);
+\end{verbatim}
+
+\textbf{077.} Cari akar cos(x)-x secara numerik sekitar 0,739085.
+
+\begin{verbatim}
+>x0=solve("cos(x)-x",1);  ...
+\end{verbatim}
+
+\textbf{078.} Tandai titik potong.
+
+\begin{verbatim}
+>  plot2d(x0,x0,>points,>add,title="Intersection Demo");  ...
+\end{verbatim}
+
+\textbf{079.} Tambahkan label titik potong.
+
+\begin{verbatim}
+>  label("cos(x) = x",x0,x0,pos="cl",offset=20):
+\end{verbatim}
+
+\includegraphics[width=4.1in,height=2.74208in]{./media/image42.png}
+
+\emph{Gambar 42. Keluaran referensi modul EMT4Plot2D, hlm. 23 (perintah
+079).}
+
+\textbf{080.} Hitung Taylor orde empat: 1−x²/6+x⁴/120.
+
+\begin{verbatim}
+>$taylor(sin(x)/x,x,0,4)
+\end{verbatim}
+
+\textbf{081.} Gambar sinc sebagai acuan.
+
+\begin{verbatim}
+>plot2d("sinc(x)",0,4pi,color=green,thickness=2); ...
+\end{verbatim}
+
+\textbf{082.} Tambahkan Taylor orde delapan.
+
+\begin{verbatim}
+>  plot2d(&taylor(sin(x)/x,x,0,8),>add,color=blue,style="--"); ...
+\end{verbatim}
+
+\textbf{083.} Tambahkan Taylor orde enam belas.
+
+\begin{verbatim}
+>  plot2d(&taylor(sin(x)/x,x,0,16),>add,color=red,style="-.-"); ...
+\end{verbatim}
+
+\textbf{084.} Siapkan legenda tiga kurva.
+
+\begin{verbatim}
+>  labelbox(["sinc","T8","T16"],styles=["-","--","-.-"], ...
+\end{verbatim}
+
+\textbf{085.} Tentukan warna legenda; warna sinc perlu disamakan dengan
+hijau.
+
+\begin{verbatim}
+>    colors=[black,blue,red]):
+\end{verbatim}
+
+\includegraphics[width=4.1in,height=2.73552in]{./media/image43.png}
+
+\emph{Gambar 43. Keluaran referensi modul EMT4Plot2D, hlm. 24 (perintah
+085).}
+
+\textbf{086.} Gambar Bernstein indeks nol.
+
+\begin{verbatim}
+>plot2d("(1-x)^10",0,1); // plot first function
+\end{verbatim}
+
+\textbf{087.} Tambahkan indeks satu sampai sepuluh.
+
+\begin{verbatim}
+>for i=1 to 10; plot2d("bin(10,i)*x^i*(1-x)^(10-i)",>add); end;
+\end{verbatim}
+
+\textbf{088.} Sisipkan grafik gabungan.
+
+\begin{verbatim}
+>insimg;
+\end{verbatim}
+
+\includegraphics[width=4.1in,height=2.73552in]{./media/image44.png}
+
+\emph{Gambar 44. Keluaran referensi modul EMT4Plot2D, hlm. 24 (perintah
+088).}
+
+\textbf{089.} Buat vektor sampel interval satuan.
+
+\begin{verbatim}
+>x=linspace(0,1,500);
+\end{verbatim}
+
+\textbf{090.} Buat indeks kolom 0 sampai 10.
+
+\begin{verbatim}
+>n=10; k=(0:n)'; // n is row vector, k is column vector
+\end{verbatim}
+
+\textbf{091.} Hitung matriks nilai Bernstein.
+
+\begin{verbatim}
+>y=bin(n,k)*x^k*(1-x)^(n-k); // y is a matrix then
+\end{verbatim}
+
+\textbf{092.} Gambar seluruh baris matriks.
+
+\begin{verbatim}
+>plot2d(x,y):
+\end{verbatim}
+
+\includegraphics[width=4.1in,height=2.73552in]{./media/image45.png}
+
+\emph{Gambar 45. Keluaran referensi modul EMT4Plot2D, hlm. 25 (perintah
+092).}
+
+\textbf{093.} Gambar keluarga pangkat satu sampai sepuluh dengan warna
+berbeda.
+
+\begin{verbatim}
+>x=linspace(0,1,200); y=x^(1:10)'; plot2d(x,y,color=1:10):
+\end{verbatim}
+
+\includegraphics[width=4.1in,height=2.73552in]{./media/image46.png}
+
+\emph{Gambar 46. Keluaran referensi modul EMT4Plot2D, hlm. 25 (perintah
+093).}
+
+\textbf{094.} Gambar sinus dan kosinus dengan warna berbeda.
+
+\begin{verbatim}
+>plot2d(["sin(x)","cos(x)"],0,2pi,color=4:5):
+\end{verbatim}
+
+\includegraphics[width=4.1in,height=2.74208in]{./media/image47.png}
+
+\emph{Gambar 47. Keluaran referensi modul EMT4Plot2D, hlm. 26 (perintah
+094).}
+
+\textbf{095.} Gambar kedua ekspresi dengan warna bawaan.
+
+\begin{verbatim}
+>plot2d(["sin(x)","cos(x)"],0,2pi): // plot vector of expressions
+\end{verbatim}
+
+\includegraphics[width=4.1in,height=2.73552in]{./media/image48.png}
+
+\emph{Gambar 48. Keluaran referensi modul EMT4Plot2D, hlm. 26 (perintah
+095).}
+
+\textbf{096.} Bentuk daftar simbolik Bernstein.
+
+\begin{verbatim}
+>v &= makelist(binomial(10,i)*x^i*(1-x)^(10-i),i,0,10) // make list
+\end{verbatim}
+
+\textbf{097.} Ubah daftar simbolik menjadi string.
+
+\begin{verbatim}
+>mxm2str(v) // get a vector of strings from the symbolic vector
+\end{verbatim}
+
+\textbf{098.} Gambar daftar fungsi Bernstein.
+
+\begin{verbatim}
+>plot2d(mxm2str(v),0,1): // plot functions
+\end{verbatim}
+
+\includegraphics[width=4.1in,height=2.73552in]{./media/image49.png}
+
+\emph{Gambar 49. Keluaran referensi modul EMT4Plot2D, hlm. 27 (perintah
+098).}
+
+\textbf{099.} Gambar keluarga pangkat melalui vektor parameter.
+
+\begin{verbatim}
+>n=(1:10)'; plot2d("x^n",0,1,color=1:10):
+\end{verbatim}
+
+\includegraphics[width=4.1in,height=2.73552in]{./media/image46.png}
+
+\emph{Gambar 50. Keluaran referensi modul EMT4Plot2D, hlm. 28 (perintah
+099).}
+
+\textbf{100.} Definisikan keluarga lonceng dengan parameter positif.
+
+\begin{verbatim}
+>function f(x,a) := 1/a*exp(-x^2/a); ...
+\end{verbatim}
+
+\textbf{101.} Gambar a=5 dengan puncak 0,2.
+
+\begin{verbatim}
+>plot2d("f",-10,10;5,thickness=2,title="a=5"):
+\end{verbatim}
+
+\includegraphics[width=4.1in,height=2.73552in]{./media/image50.png}
+
+\emph{Gambar 51. Keluaran referensi modul EMT4Plot2D, hlm. 28 (perintah
+101).}
+
+\textbf{102.} Gambar anggota a=1.
+
+\begin{verbatim}
+>plot2d({{"f",1}},-10,10); ...
+\end{verbatim}
+
+\textbf{103.} Tambahkan a=2 hingga 10; puncak turun dan lebar meningkat.
+
+\begin{verbatim}
+>for a=2:10; plot2d({{"f",a}},>add); end:
+\end{verbatim}
+
+\includegraphics[width=4.1in,height=2.73552in]{./media/image51.png}
+
+\emph{Gambar 52. Keluaran referensi modul EMT4Plot2D, hlm. 29 (perintah
+103).}
+
+\textbf{104.} Gambar keluarga melalui matriks dan palet spektral.
+
+\begin{verbatim}
+>x=-10:0.01:10; a=(1:10)'; plot2d(x,f(x,a),color=getspectral(a/10)):
+\end{verbatim}
+
+\includegraphics[width=4.1in,height=2.74208in]{./media/image52.png}
+
+\emph{Gambar 53. Keluaran referensi modul EMT4Plot2D, hlm. 29 (perintah
+104).}
+
+\subsection*{2.7 Label teks}\label{label-teks}
+\addcontentsline{toc}{subsection}{2.7 Label teks}
+
+Label mengidentifikasi variabel, titik penting dan kurva. Untuk
+\(f(x) = ln(x)/x\), turunan \((1 - lnx)/x^{2}\) menunjukkan maksimum di
+\(x = e\).
+
+Catatan berikut mengikuti urutan notebook. Jalankan blok utuh jika
+perintah berlanjut.
+
+\textbf{105.} Tambahkan judul dan label sumbu pada kubik.
+
+\begin{verbatim}
+>plot2d("x^3-x",-1,2,title="y=x^3-x",yl="y",xl="x"):
+\end{verbatim}
+
+\includegraphics[width=4.1in,height=2.73552in]{./media/image53.png}
+
+\emph{Gambar 54. Keluaran referensi modul EMT4Plot2D, hlm. 30 (perintah
+105).}
+
+\textbf{106.} Simpan ekspresi logaritma dibagi x.
+
+\begin{verbatim}
+>expr := "log(x)/x"; ...
+\end{verbatim}
+
+\textbf{107.} Gambar fungsi pada 0,5 sampai 5.
+
+\begin{verbatim}
+>  plot2d(expr,0.5,5,title="y="+expr,xl="x",yl="y"); ...
+\end{verbatim}
+
+\textbf{108.} Tandai akar x=1 dan maksimum x=e.
+
+\begin{verbatim}
+>  label("(1,0)",1,0); label("Max",E,expr(E),pos="lc"):
+\end{verbatim}
+
+\includegraphics[width=4.1in,height=2.73552in]{./media/image54.png}
+
+\emph{Gambar 55. Keluaran referensi modul EMT4Plot2D, hlm. 30 (perintah
+108).}
+
+\textbf{109.} Definisikan fungsi genap x² exp(−x²).
+
+\begin{verbatim}
+>function f(x) &= x^2*exp(-x^2);  ...
+\end{verbatim}
+
+\textbf{110.} Gambar fungsi pada −3 hingga 3.
+
+\begin{verbatim}
+>plot2d(&f(x),a=-3,b=3,c=-1,d=1);  ...
+\end{verbatim}
+
+\textbf{111.} Tambahkan turunan pertama.
+
+\begin{verbatim}
+>plot2d(&diff(f(x),x),>add,color=blue,style="--"); ...
+\end{verbatim}
+
+\textbf{112.} Buat legenda fungsi dan turunan.
+
+\begin{verbatim}
+>labelbox(["function","derivative"],styles=["-","--"], ...
+\end{verbatim}
+
+\textbf{113.} Atur warna dan lebar legenda.
+
+\begin{verbatim}
+>   colors=[black,blue],w=0.4):
+\end{verbatim}
+
+\includegraphics[width=4.1in,height=2.73552in]{./media/image55.png}
+
+\emph{Gambar 56. Keluaran referensi modul EMT4Plot2D, hlm. 31 (perintah
+113).}
+
+\textbf{114.} Gambar koefisien binomial yang simetris.
+
+\begin{verbatim}
+>n=10; plot2d(0:n,bin(n,0:n),>addpoints); ...
+\end{verbatim}
+
+\textbf{115.} Buat legenda penanda titik.
+
+\begin{verbatim}
+>labelbox("Binomials",styles="[]",>points,x=0.1,y=0.1, ...
+\end{verbatim}
+
+\textbf{116.} Atur posisi dan warna teks legenda.
+
+\begin{verbatim}
+>tcolor=black,>left):
+\end{verbatim}
+
+\includegraphics[width=4.1in,height=2.73552in]{./media/image56.png}
+
+\emph{Gambar 57. Keluaran referensi modul EMT4Plot2D, hlm. 31 (perintah
+116).}
+
+\textbf{117.} Gambar dua seri data acak.
+
+\begin{verbatim}
+>statplot(1:10,random(2,10),color=[red,blue]):
+\end{verbatim}
+
+\includegraphics[width=4.1in,height=2.73552in]{./media/image57.png}
+
+\emph{Gambar 58. Keluaran referensi modul EMT4Plot2D, hlm. 32 (perintah
+117).}
+
+\textbf{118.} Definisikan osilasi teredam.
+
+\begin{verbatim}
+>function f(x) &= exp(-x)*sin(2*pi*x); ...
+\end{verbatim}
+
+\textbf{119.} Gambar osilasi pada interval 0 sampai 2π.
+
+\begin{verbatim}
+>plot2d("f(x)",0,2pi); ...
+\end{verbatim}
+
+\textbf{120.} Tambahkan kotak rumus LaTeX.
+
+\begin{verbatim}
+>textbox(latex("\text{Example of a damped oscillation}\ f(x)=e^{-x}sin(2\pi x)"),w=0.85):
+\end{verbatim}
+
+\includegraphics[width=4.1in,height=2.73552in]{./media/image58.png}
+
+\emph{Gambar 59. Keluaran referensi modul EMT4Plot2D, hlm. 32 (perintah
+120).}
+
+\textbf{121.} Tampilkan judul Unicode pada kubik.
+
+\begin{verbatim}
+>plot2d("x^3-x",title=u"x &rarr; x&sup3; - x"):
+\end{verbatim}
+
+\includegraphics[width=4.1in,height=2.73552in]{./media/image59.png}
+
+\emph{Gambar 60. Keluaran referensi modul EMT4Plot2D, hlm. 33 (perintah
+121).}
+
+\textbf{122.} Gunakan label vertikal pada sinc.
+
+\begin{verbatim}
+>plot2d("sinc(x)",0,2pi,xl="x",yl=u"x &rarr; sinc(x)",>vertical):
+\end{verbatim}
+
+\includegraphics[width=4.1in,height=2.74208in]{./media/image60.png}
+
+\emph{Gambar 61. Keluaran referensi modul EMT4Plot2D, hlm. 33 (perintah
+122).}
+
+\subsection*{2.8 LaTeX}\label{latex}
+\addcontentsline{toc}{subsection}{2.8 LaTeX}
+
+LaTeX menyajikan notasi seperti
+\(\Phi(\phi) = e^{- \phi}\frac{\sin\phi}{\phi}\). Rumus pada label harus
+sesuai dengan kode.
+
+Catatan berikut mengikuti urutan notebook. Jalankan blok utuh jika
+perintah berlanjut.
+
+\textbf{123.} Gambar fungsi eksponensial kali sinc dengan batas vertikal
+0 sampai 1.
+
+\begin{verbatim}
+>plot2d("exp(-x)*sin(x)/x",a=0,b=2pi,c=0,d=1,grid=6,color=blue, ...
+\end{verbatim}
+
+\textbf{124.} Tambahkan judul LaTeX.
+
+\begin{verbatim}
+>  title=latex("\text{Function $\Phi$}"), ...
+\end{verbatim}
+
+\textbf{125.} Tambahkan label sumbu LaTeX.
+
+\begin{verbatim}
+>  xl=latex("\phi"),yl=latex("\Phi(\phi)")); ...
+\end{verbatim}
+
+\textbf{126.} Mulai kotak teks.
+
+\begin{verbatim}
+>textbox( ...
+\end{verbatim}
+
+\textbf{127.} Masukkan persamaan fungsi.
+
+\begin{verbatim}
+>  latex("\Phi(\phi) = e^{-\phi} \frac{\sin(\phi)}{\phi}"),x=0.8,y=0.5); ...
+\end{verbatim}
+
+\textbf{128.} Tandai kurva dengan simbol Phi.
+
+\begin{verbatim}
+>label(latex("\Phi",color=blue),1,0.4):
+\end{verbatim}
+
+\includegraphics[width=4.1in,height=2.74208in]{./media/image61.png}
+
+\emph{Gambar 62. Keluaran referensi modul EMT4Plot2D, hlm. 34 (perintah
+128).}
+
+\textbf{129.} Gambar sinc dengan kisi minimal.
+
+\begin{verbatim}
+>plot2d("sinc(x)",0,2pi,grid=4,<ticks); ...
+\end{verbatim}
+
+\textbf{130.} Tambahkan kisi horizontal.
+
+\begin{verbatim}
+>ygrid(-2:0.5:2,grid=6); ...
+\end{verbatim}
+
+\textbf{131.} Tambahkan kisi vertikal pada kelipatan π.
+
+\begin{verbatim}
+>xgrid([0:2]*pi,<ticks,grid=6);  ...
+\end{verbatim}
+
+\textbf{132.} Tampilkan label 0, π, 2π.
+
+\begin{verbatim}
+>xtick([0,pi,2pi],["0","\pi","2\pi"],>latex):
+\end{verbatim}
+
+\includegraphics[width=4.1in,height=2.73552in]{./media/image62.png}
+
+\emph{Gambar 63. Keluaran referensi modul EMT4Plot2D, hlm. 34 (perintah
+132).}
+
+\textbf{133.} Definisikan fungsi potongan; badan fungsi memakai x
+pangkat empat untuk x positif.
+
+\begin{verbatim}
+>function map f(x) ...
+$if x>0 then return x^4
+$else return x^2
+$endif
+$endfunction
+\end{verbatim}
+
+\textbf{134.} Gambar fungsi potongan.
+
+\begin{verbatim}
+>plot2d("f",-1,1,xl="x",yl="f(x)",grid=6);  ...
+\end{verbatim}
+
+\textbf{135.} Tandai tiga titik kunci.
+
+\begin{verbatim}
+>plot2d([-1,0,1],f([-1,0,1]),>points,>add); ...
+\end{verbatim}
+
+\textbf{136.} Label x³ tidak cocok dengan badan fungsi x⁴.
+
+\begin{verbatim}
+>label(latex("x^3"),0.72,f(0.72)); ...
+\end{verbatim}
+
+\textbf{137.} Label cabang x².
+
+\begin{verbatim}
+>label(latex("x^2"),-0.52,f(-0.52),pos="ll"); ...
+\end{verbatim}
+
+\textbf{138.} Mulai kotak teks rumus.
+
+\begin{verbatim}
+>textbox( ...
+\end{verbatim}
+
+\textbf{139.} Rumus x³ perlu dikoreksi menjadi x⁴ jika kode
+dipertahankan.
+
+\begin{verbatim}
+>  latex("f(x)=\begin{cases} x^3 & x>0 \\ x^2 & x \le 0\end{cases}"), ...
+\end{verbatim}
+
+\textbf{140.} Atur posisi kotak teks.
+
+\begin{verbatim}
+>  x=0.7,y=0.2):
+\end{verbatim}
+
+\includegraphics[width=4.1in,height=2.74208in]{./media/image63.png}
+
+\emph{Gambar 64. Keluaran referensi modul EMT4Plot2D, hlm. 35 (perintah
+140).}
+
+\subsection*{2.9 Interaksi pengguna}\label{interaksi-pengguna}
+\addcontentsline{toc}{subsection}{2.9 Interaksi pengguna}
+
+Interpolasi polinomial melalui titik data memenuhi
+\(p\left( x_{i} \right) = y_{i}\). Perubahan parameter atau titik dapat
+mengubah kurva secara langsung.
+
+Catatan berikut mengikuti urutan notebook. Jalankan blok utuh jika
+perintah berlanjut.
+
+\textbf{141.} Aktifkan zoom dan pergeseran pada kubik.
+
+\begin{verbatim}
+>plot2d({{"x^3-a*x",a=1}},>user,title="Press any key!"):
+\end{verbatim}
+
+\includegraphics[width=4.1in,height=2.74208in]{./media/image64.png}
+
+\emph{Gambar 65. Keluaran referensi modul EMT4Plot2D, hlm. 36 (perintah
+141).}
+
+\textbf{142.} Aktifkan interaksi pada sinus dengan amplitudo
+eksponensial.
+
+\begin{verbatim}
+>plot2d("exp(x)*sin(x)",user=true, ...
+\end{verbatim}
+
+\textbf{143.} Berikan petunjuk tombol dan akhiri perintah.
+
+\begin{verbatim}
+>  title="+/- or cursor keys (return to exit)"):
+\end{verbatim}
+
+\includegraphics[width=4.1in,height=2.73552in]{./media/image65.png}
+
+\emph{Gambar 66. Keluaran referensi modul EMT4Plot2D, hlm. 36 (perintah
+143).}
+
+\textbf{144.} Definisikan fungsi interpolasi dan penanda titik terpilih.
+
+\begin{verbatim}
+>function plotf(xp,yp,select) ...
+$  d=interp(xp,yp);
+$  plot2d("interpval(xp,d,x)";d,xp,r=2);
+$  plot2d(xp,yp,>points,>add);
+$  if select>0 then
+$    plot2d(xp[select],yp[select],color=red,>points,>add);
+$  endif;
+$  title("Drag one point, or press space or return!");
+$endfunction
+\end{verbatim}
+
+\textbf{145.} Buat lima titik acak dan geser dengan mouse.
+
+\begin{verbatim}
+>t=-1:0.5:1; dragpoints("plotf",t,random(size(t))-0.5):
+\end{verbatim}
+
+\includegraphics[width=4.1in,height=2.74208in]{./media/image66.png}
+
+\emph{Gambar 67. Keluaran referensi modul EMT4Plot2D, hlm. 37 (perintah
+145).}
+
+\textbf{146.} Definisikan grafik osilasi dengan parameter a dan b.
+
+\begin{verbatim}
+>function plotf([a,b]) := plot2d("exp(a*x)*cos(2pi*b*x)",0,2pi;a,b);
+\end{verbatim}
+
+\textbf{147.} Buat kontrol parameter a dan b.
+
+\begin{verbatim}
+>dragvalues("plotf",["a","b"],[-1,2],[[-2,2];[1,10]], ...
+\end{verbatim}
+
+\textbf{148.} Tampilkan judul kontrol.
+
+\begin{verbatim}
+>  heading="Drag these values:",hcolor=black):
+\end{verbatim}
+
+\includegraphics[width=4.1in,height=2.73552in]{./media/image67.png}
+
+\emph{Gambar 68. Keluaran referensi modul EMT4Plot2D, hlm. 38 (perintah
+148).}
+
+\textbf{149.} Definisikan grafik perbandingan kosinus dan Taylor.
+
+\begin{verbatim}
+>function plotf(n) ...
+$plot2d("cos(x)",0,2pi,>square,grid=6);
+$plot2d(&"taylor(cos(x),x,0,@n)",color=blue,>add);
+$textbox("Taylor polynomial of degree "+n,0.1,0.02,style="t",>left);
+$endfunction
+\end{verbatim}
+
+\textbf{150.} Pilih derajat Taylor secara interaktif.
+
+\begin{verbatim}
+>nd=dragvalues("plotf","degree",2,[0,20],20,y=0.8, ...
+\end{verbatim}
+
+\textbf{151.} Tampilkan petunjuk kontrol.
+
+\begin{verbatim}
+>   heading="Drag the value:"); ...
+\end{verbatim}
+
+\textbf{152.} Gambar hasil derajat terpilih.
+
+\begin{verbatim}
+>plotf(nd):
+\end{verbatim}
+
+\includegraphics[width=4.1in,height=2.74208in]{./media/image68.png}
+
+\emph{Gambar 69. Keluaran referensi modul EMT4Plot2D, hlm. 38 (perintah
+152).}
+
+\textbf{153.} Definisikan fungsi menggambar jejak mouse.
+
+\begin{verbatim}
+>function dragtest ...
+$  plot2d(none,r=1,title="Drag with the mouse, or press any key!");
+$  start=0;
+$  repeat
+$    {flag,m,time}=mousedrag();
+$    if flag==0 then return; endif;
+$    if flag==2 then
+$      hold on; mark(m[1],m[2]); hold off;
+$    endif;
+$  end
+$endfunction
+\end{verbatim}
+
+\textbf{154.} Jalankan percobaan jejak; keluar dengan tombol.
+
+\begin{verbatim}
+>dragtest // lihat hasilnya dan cobalah lakukan!
+\end{verbatim}
+
+\subsection*{2.10 Gaya grafik 2D}\label{gaya-grafik-2d}
+\addcontentsline{toc}{subsection}{2.10 Gaya grafik 2D}
+
+Kisi, bingkai dan ketebalan garis membantu pembacaan. Ekstrem lokal
+dapat dicari dari \(f'(x) = 0\); untuk \(x^{3} - x\) minimum lokal
+berada di \(x = 1/\sqrt{3}\).
+
+Catatan berikut mengikuti urutan notebook. Jalankan blok utuh jika
+perintah berlanjut.
+
+\textbf{155.} Pulihkan rasio.
+
+\begin{verbatim}
+>aspect();
+\end{verbatim}
+
+\textbf{156.} Siapkan 12 panel.
+
+\begin{verbatim}
+>figure(3,4); ...
+\end{verbatim}
+
+\textbf{157.} Panel tanpa kisi, bingkai atau sumbu.
+
+\begin{verbatim}
+> figure(1); plot2d("x^3-x",grid=0); ... // no grid, frame or axis
+\end{verbatim}
+
+\textbf{158.} Panel dengan sumbu.
+
+\begin{verbatim}
+> figure(2); plot2d("x^3-x",grid=1); ... // x-y-axis
+\end{verbatim}
+
+\textbf{159.} Panel kisi bawaan.
+
+\begin{verbatim}
+> figure(3); plot2d("x^3-x",grid=2); ... // default ticks
+\end{verbatim}
+
+\textbf{160.} Panel label sumbu di dalam.
+
+\begin{verbatim}
+> figure(4); plot2d("x^3-x",grid=3); ... // x-y- axis with labels inside
+\end{verbatim}
+
+\textbf{161.} Panel label tanpa tanda skala.
+
+\begin{verbatim}
+> figure(5); plot2d("x^3-x",grid=4); ... // no ticks, only labels
+\end{verbatim}
+
+\textbf{162.} Panel tanpa margin.
+
+\begin{verbatim}
+> figure(6); plot2d("x^3-x",grid=5); ... // default, but no margin
+\end{verbatim}
+
+\textbf{163.} Panel gaya sumbu sesuai grid 6.
+
+\begin{verbatim}
+> figure(7); plot2d("x^3-x",grid=6); ... // axes only
+\end{verbatim}
+
+\textbf{164.} Panel tanda skala pada sumbu.
+
+\begin{verbatim}
+> figure(8); plot2d("x^3-x",grid=7); ... // axes only, ticks at axis
+\end{verbatim}
+
+\textbf{165.} Panel tanda skala lebih rapat.
+
+\begin{verbatim}
+> figure(9); plot2d("x^3-x",grid=8); ... // axes only, finer ticks at axis
+\end{verbatim}
+
+\textbf{166.} Panel tanda skala kecil di dalam.
+
+\begin{verbatim}
+> figure(10); plot2d("x^3-x",grid=9); ... // default, small ticks inside
+\end{verbatim}
+
+\textbf{167.} Panel sumbu tanpa tanda skala.
+
+\begin{verbatim}
+> figure(11); plot2d("x^3-x",grid=10); ...// no ticks, axes only
+\end{verbatim}
+
+\textbf{168.} Tampilkan gabungan panel.
+
+\begin{verbatim}
+> figure(0):
+\end{verbatim}
+
+\includegraphics[width=4.1in,height=4.09356in]{./media/image69.png}
+
+\emph{Gambar 70. Keluaran referensi modul EMT4Plot2D, hlm. 40 (perintah
+168).}
+
+\textbf{169.} Atur rasio 1,5.
+
+\begin{verbatim}
+>aspect(1.5);
+\end{verbatim}
+
+\textbf{170.} Gambar kubik tanpa kisi.
+
+\begin{verbatim}
+>plot2d("x^3-x",grid=0); // plot
+\end{verbatim}
+
+\textbf{171.} Tambahkan bingkai dan kisi manual.
+
+\begin{verbatim}
+>frame; xgrid([-1,0,1]); ygrid(0): // add frame and grid
+\end{verbatim}
+
+\includegraphics[width=4.1in,height=2.74208in]{./media/image70.png}
+
+\emph{Gambar 71. Keluaran referensi modul EMT4Plot2D, hlm. 40 (perintah
+171).}
+
+\textbf{172.} Gambar eksponensial.
+
+\begin{verbatim}
+>plot2d("exp(x)",-1,1);
+\end{verbatim}
+
+\textbf{173.} Atur warna teks hitam.
+
+\begin{verbatim}
+>textcolor(black); // set the text color to black
+\end{verbatim}
+
+\textbf{174.} Tambahkan judul LaTeX.
+
+\begin{verbatim}
+>title(latex("y=e^x")); // title above the plot
+\end{verbatim}
+
+\textbf{175.} Beri label x.
+
+\begin{verbatim}
+>xlabel(latex("x")); // "x" for x-axis
+\end{verbatim}
+
+\textbf{176.} Beri label y vertikal.
+
+\begin{verbatim}
+>ylabel(latex("y"),>vertical); // vertical "y" for y-axis
+\end{verbatim}
+
+\textbf{177.} Tandai titik (0,1).
+
+\begin{verbatim}
+>label(latex("(0,1)"),0,1,color=blue): // label a point
+\end{verbatim}
+
+\includegraphics[width=4.1in,height=2.73552in]{./media/image71.png}
+
+\emph{Gambar 72. Keluaran referensi modul EMT4Plot2D, hlm. 41 (perintah
+177).}
+
+\textbf{178.} Gambar kubik tanpa kisi dan bingkai.
+
+\begin{verbatim}
+>plot2d("x^3-x",<grid,<frame);
+\end{verbatim}
+
+\textbf{179.} Tambahkan sumbu berpanah.
+
+\begin{verbatim}
+>xaxis(0,xx=-2:1,style="->"); yaxis(0,yy=-5:5,style="->"):
+\end{verbatim}
+
+\includegraphics[width=4.1in,height=2.73552in]{./media/image72.png}
+
+\emph{Gambar 73. Keluaran referensi modul EMT4Plot2D, hlm. 41 (perintah
+179).}
+
+\textbf{180.} Definisikan kubik simbolik.
+
+\begin{verbatim}
+>function f(x) &= x^3-x
+\end{verbatim}
+
+\textbf{181.} Gambar pada −1 sampai 1.
+
+\begin{verbatim}
+>plot2d(f,-1,1,>square);
+\end{verbatim}
+
+\textbf{182.} Cari minimum lokal sekitar 0,57735.
+
+\begin{verbatim}
+>x0=fmin(f,0,1); // compute point of minimum
+\end{verbatim}
+
+\textbf{183.} Beri label minimum lokal.
+
+\begin{verbatim}
+>label("Rel. Min.",x0,f(x0),pos="lc"): // add a label there
+\end{verbatim}
+
+\includegraphics[width=4.1in,height=2.74208in]{./media/image73.png}
+
+\emph{Gambar 74. Keluaran referensi modul EMT4Plot2D, hlm. 42 (perintah
+183).}
+
+\textbf{184.} Gambar fungsi kubik.
+
+\begin{verbatim}
+>plot2d(&f(x),-1,1,-2,2); // function
+\end{verbatim}
+
+\textbf{185.} Tambahkan turunan 3x²−1.
+
+\begin{verbatim}
+>plot2d(&diff(f(x),x),>add,style="--",color=red); // derivative
+\end{verbatim}
+
+\textbf{186.} Buat legenda fungsi dan turunan.
+
+\begin{verbatim}
+>labelbox(["f","f'"],["-","--"],[black,red]): // label box
+\end{verbatim}
+
+\includegraphics[width=4.1in,height=2.73552in]{./media/image74.png}
+
+\emph{Gambar 75. Keluaran referensi modul EMT4Plot2D, hlm. 42 (perintah
+186).}
+
+\textbf{187.} Bandingkan eksponensial dan garis singgung 1+x.
+
+\begin{verbatim}
+>plot2d(["exp(x)","1+x"],color=[black,blue],style=["-","-.-"]):
+\end{verbatim}
+
+\includegraphics[width=4.1in,height=2.73552in]{./media/image75.png}
+
+\emph{Gambar 76. Keluaran referensi modul EMT4Plot2D, hlm. 43 (perintah
+187).}
+
+\textbf{188.} Atur gaya kisi berpanah.
+
+\begin{verbatim}
+>gridstyle("->",color=gray,textcolor=gray,framecolor=gray);  ...
+\end{verbatim}
+
+\textbf{189.} Gambar kubik dengan sumbu.
+
+\begin{verbatim}
+> plot2d("x^3-x",grid=1);   ...
+\end{verbatim}
+
+\textbf{190.} Beri judul.
+
+\begin{verbatim}
+> settitle("y=x^3-x",color=black); ...
+\end{verbatim}
+
+\textbf{191.} Beri label x.
+
+\begin{verbatim}
+> label("x",2,0,pos="bc",color=gray);  ...
+\end{verbatim}
+
+\textbf{192.} Beri label y.
+
+\begin{verbatim}
+> label("y",0,6,pos="cl",color=gray); ...
+\end{verbatim}
+
+\textbf{193.} Pulihkan pengaturan.
+
+\begin{verbatim}
+> reset():
+\end{verbatim}
+
+\includegraphics[width=4.1in,height=4.1in]{./media/image76.png}
+
+\emph{Gambar 77. Keluaran referensi modul EMT4Plot2D, hlm. 43 (perintah
+193).}
+
+\textbf{194.} Gunakan seluruh jendela.
+
+\begin{verbatim}
+>fullwindow; ...
+\end{verbatim}
+
+\textbf{195.} Atur warna kisi dan teks.
+
+\begin{verbatim}
+> gridstyle(color=darkgray,textcolor=darkgray); ...
+\end{verbatim}
+
+\textbf{196.} Gambar eksponensial naik, konstan, dan turun.
+
+\begin{verbatim}
+> plot2d(["2^x","1","2^(-x)"],a=-2,b=2,c=0,d=4,<grid,color=4:6,<frame); ...
+\end{verbatim}
+
+\textbf{197.} Tambahkan sumbu x dan label.
+
+\begin{verbatim}
+> xaxis(0,-2:1,style="->"); xaxis(0,2,"x",<axis); ...
+\end{verbatim}
+
+\textbf{198.} Tambahkan sumbu y.
+
+\begin{verbatim}
+> yaxis(0,4,"y",style="->"); ...
+\end{verbatim}
+
+\textbf{199.} Tambahkan skala kiri.
+
+\begin{verbatim}
+> yaxis(-2,1:4,>left); ...
+\end{verbatim}
+
+\textbf{200.} Tambahkan skala kanan.
+
+\begin{verbatim}
+> yaxis(2,2^(-2:2),style=".",<left); ...
+\end{verbatim}
+
+\textbf{201.} Buat legenda tiga fungsi.
+
+\begin{verbatim}
+> labelbox(["2^x","1","2^-x"],colors=4:6,x=0.8,y=0.2); ...
+\end{verbatim}
+
+\textbf{202.} Pulihkan pengaturan.
+
+\begin{verbatim}
+> reset:
+\end{verbatim}
+
+\includegraphics[width=4.1in,height=4.1in]{./media/image77.png}
+
+\emph{Gambar 78. Keluaran referensi modul EMT4Plot2D, hlm. 44 (perintah
+202).}
+
+\textbf{203.} Atur rasio.
+
+\begin{verbatim}
+>aspect(1.5);
+\end{verbatim}
+
+\textbf{204.} Gambar sinus dan kosinus tanpa bingkai.
+
+\begin{verbatim}
+>plot2d(["sin(x)","cos(x)"],0,2pi,color=[red,green],<grid,<frame); ...
+\end{verbatim}
+
+\textbf{205.} Beri tanda skala dalam kelipatan π.
+
+\begin{verbatim}
+> xaxis(-1.1,(0:2)*pi,xt=["0",u"&pi;",u"2&pi;"],style="-",>ticks,>zero);  ...
+\end{verbatim}
+
+\textbf{206.} Tambahkan kisi vertikal.
+
+\begin{verbatim}
+> xgrid((0:0.5:2)*pi,<ticks); ...
+\end{verbatim}
+
+\textbf{207.} Tambahkan sumbu y dan kisi.
+
+\begin{verbatim}
+> yaxis(-0.1*pi,-1:0.2:1,style="-",>zero,>grid); ...
+\end{verbatim}
+
+\textbf{208.} Tambahkan legenda.
+
+\begin{verbatim}
+> labelbox(["sin","cos"],colors=[red,green],x=0.5,y=0.2,>left); ...
+\end{verbatim}
+
+\textbf{209.} Beri label sumbu dengan Unicode.
+
+\begin{verbatim}
+> xlabel(u"&phi;"); ylabel(u"f(&phi;)"):
+\end{verbatim}
+
+\includegraphics[width=4.1in,height=2.73552in]{./media/image78.png}
+
+\emph{Gambar 79. Keluaran referensi modul EMT4Plot2D, hlm. 45 (perintah
+209).}
+
+\subsection*{2.11 Plot data 2D}\label{plot-data-2d}
+\addcontentsline{toc}{subsection}{2.11 Plot data 2D}
+
+Data berpasangan \(\left( x_{i},y_{i} \right)\) dapat digambarkan
+sebagai pencar. Regresi linear meminimumkan
+\(\sum_{i}^{}\left( y_{i} - a - bx_{i} \right)^{2}\).
+
+Catatan berikut mengikuti urutan notebook. Jalankan blok utuh jika
+perintah berlanjut.
+
+\textbf{210.} Gambar data x exp(−x²) yang bersimetri ganjil.
+
+\begin{verbatim}
+>x=-10:0.1:10; y=exp(-x^2)*x; plot2d(x,y):
+\end{verbatim}
+
+\includegraphics[width=4.1in,height=2.73552in]{./media/image79.png}
+
+\emph{Gambar 80. Keluaran referensi modul EMT4Plot2D, hlm. 45 (perintah
+210).}
+
+\textbf{211.} Definisikan lima pasangan data.
+
+\begin{verbatim}
+>xdata=[1,1.5,2.5,3,4]; ydata=[3,3.1,2.8,2.9,2.7]; // data
+\end{verbatim}
+
+\textbf{212.} Gambar garis penghubung bertitik.
+
+\begin{verbatim}
+>plot2d(xdata,ydata,a=0.5,b=4.5,c=2.5,d=3.5,style="."); // lines
+\end{verbatim}
+
+\textbf{213.} Tambahkan penanda lingkaran.
+
+\begin{verbatim}
+>plot2d(xdata,ydata,>points,>add,style="o"): // add points
+\end{verbatim}
+
+\includegraphics[width=4.1in,height=2.74208in]{./media/image80.png}
+
+\emph{Gambar 81. Keluaran referensi modul EMT4Plot2D, hlm. 46 (perintah
+213).}
+
+\textbf{214.} Hitung koefisien regresi linear.
+
+\begin{verbatim}
+>p=polyfit(xdata,ydata,1); // get regression line
+\end{verbatim}
+
+\textbf{215.} Tambahkan garis regresi merah; kecenderungan menurun.
+
+\begin{verbatim}
+>plot2d("polyval(p,x)",>add,color=red): // add plot of line
+\end{verbatim}
+
+\includegraphics[width=4.1in,height=2.74208in]{./media/image81.png}
+
+\emph{Gambar 82. Keluaran referensi modul EMT4Plot2D, hlm. 46 (perintah
+215).}
+
+\subsection*{2.12 Daerah yang dibatasi
+kurva}\label{daerah-yang-dibatasi-kurva}
+\addcontentsline{toc}{subsection}{2.12 Daerah yang dibatasi kurva}
+
+Daerah bidang dapat dinyatakan dengan \(L \leq F(x,y) \leq U\). Luas
+antara dua kurva adalah \(\int_{a}^{b}\left| f(x) - g(x) \right|\, dx\).
+
+Catatan berikut mengikuti urutan notebook. Jalankan blok utuh jika
+perintah berlanjut.
+
+\textbf{216.} Buat parameter kurva.
+
+\begin{verbatim}
+>t=linspace(0,2pi,1000); // parameter for curve
+\end{verbatim}
+
+\textbf{217.} Hitung koordinat spiral yang membesar.
+
+\begin{verbatim}
+>x=sin(t)*exp(t/pi); y=cos(t)*exp(t/pi); // x(t) and y(t)
+\end{verbatim}
+
+\textbf{218.} Siapkan dua panel dan rasio.
+
+\begin{verbatim}
+>figure(1,2); aspect(16/9)
+\end{verbatim}
+
+\textbf{219.} Gambar spiral tanpa isian.
+
+\begin{verbatim}
+>figure(1); plot2d(x,y,r=10); // plot curve
+\end{verbatim}
+
+\textbf{220.} Gambar spiral dengan isian arsiran.
+
+\begin{verbatim}
+>figure(2); plot2d(x,y,r=10,>filled,style="/",fillcolor=red); // fill curve
+\end{verbatim}
+
+\textbf{221.} Tampilkan kedua panel.
+
+\begin{verbatim}
+>figure(0):
+\end{verbatim}
+
+\includegraphics[width=4.1in,height=2.30912in]{./media/image82.png}
+
+\emph{Gambar 83. Keluaran referensi modul EMT4Plot2D, hlm. 47 (perintah
+221).}
+
+\textbf{222.} Gambar elips dengan semisumbu 1 dan 0,5 serta arsiran.
+
+\begin{verbatim}
+>x=linspace(0,2pi,1000); plot2d(sin(x),cos(x)*0.5,r=1,>filled,style="/"):
+\end{verbatim}
+
+\includegraphics[width=4.1in,height=2.30256in]{./media/image83.png}
+
+\emph{Gambar 84. Keluaran referensi modul EMT4Plot2D, hlm. 47 (perintah
+222).}
+
+\textbf{223.} Buat parameter sudut untuk poligon.
+
+\begin{verbatim}
+>t=linspace(0,2pi,6); ...
+\end{verbatim}
+
+\textbf{224.} Gambar poligon beraturan dengan arsiran.
+
+\begin{verbatim}
+>plot2d(cos(t),sin(t),>filled,style="/",fillcolor=red,r=1.2):
+\end{verbatim}
+
+\includegraphics[width=4.1in,height=2.30912in]{./media/image84.png}
+
+\emph{Gambar 85. Keluaran referensi modul EMT4Plot2D, hlm. 48 (perintah
+224).}
+
+\textbf{225.} Gambar poligon dengan isian padat.
+
+\begin{verbatim}
+>t=linspace(0,2pi,6); plot2d(cos(t),sin(t),>filled,style="#"):
+\end{verbatim}
+
+\includegraphics[width=4.1in,height=2.30912in]{./media/image85.png}
+
+\emph{Gambar 86. Keluaran referensi modul EMT4Plot2D, hlm. 48 (perintah
+225).}
+
+\textbf{226.} Buat parameter untuk poligon berikutnya.
+
+\begin{verbatim}
+>t=linspace(0,2pi,7);  ...
+\end{verbatim}
+
+\textbf{227.} Gambar poligon beraturan enam sisi.
+
+\begin{verbatim}
+> plot2d(cos(t),sin(t),r=1,>filled,style="/",fillcolor=red):
+\end{verbatim}
+
+\includegraphics[width=4.1in,height=2.30256in]{./media/image86.png}
+
+\emph{Gambar 87. Keluaran referensi modul EMT4Plot2D, hlm. 49 (perintah
+227).}
+
+\textbf{228.} Definisikan matriks koefisien pertidaksamaan.
+
+\begin{verbatim}
+>A=[2,1;1,2;-1,0;0,-1];
+\end{verbatim}
+
+\textbf{229.} Definisikan maksimum empat bentuk linear.
+
+\begin{verbatim}
+>function f(x,y) := max([x,y].A');
+\end{verbatim}
+
+\textbf{230.} Arsir daerah maksimum antara 0 dan 3.
+
+\begin{verbatim}
+>plot2d("f",r=4,level=[0;3],color=green,n=111):
+\end{verbatim}
+
+\includegraphics[width=4.1in,height=2.30912in]{./media/image87.png}
+
+\emph{Gambar 88. Keluaran referensi modul EMT4Plot2D, hlm. 49 (perintah
+230).}
+
+\textbf{231.} Buat koordinat Lissajous 3:4.
+
+\begin{verbatim}
+>t=linspace(0,2pi,1000); x=cos(3*t); y=sin(4*t);
+\end{verbatim}
+
+\textbf{232.} Gambar kurva berisi tanpa kisi.
+
+\begin{verbatim}
+>plot2d(x,y,<grid,<frame,>filled):
+\end{verbatim}
+
+\includegraphics[width=4.1in,height=2.30256in]{./media/image88.png}
+
+\emph{Gambar 89. Keluaran referensi modul EMT4Plot2D, hlm. 50 (perintah
+232).}
+
+\textbf{233.} Buat parameter diskret.
+
+\begin{verbatim}
+>t=0:0.1:1; ...
+\end{verbatim}
+
+\textbf{234.} Gambar interval acak vertikal.
+
+\begin{verbatim}
+> plot2d(t,interval(t-random(size(t)),t+random(size(t))),style="|");  ...
+\end{verbatim}
+
+\textbf{235.} Tambahkan garis identitas.
+
+\begin{verbatim}
+> plot2d(t,t,add=true):
+\end{verbatim}
+
+\includegraphics[width=4.1in,height=2.30912in]{./media/image89.png}
+
+\emph{Gambar 90. Keluaran referensi modul EMT4Plot2D, hlm. 50 (perintah
+235).}
+
+\textbf{236.} Buat interval x dan evaluasi kubik interval.
+
+\begin{verbatim}
+>t=-1:0.01:1; x=~t-0.01,t+0.01~; y=x^3-x;
+\end{verbatim}
+
+\textbf{237.} Gambar selubung hasil interval.
+
+\begin{verbatim}
+>plot2d(t,y):
+\end{verbatim}
+
+\includegraphics[width=4.1in,height=2.30256in]{./media/image90.png}
+
+\emph{Gambar 91. Keluaran referensi modul EMT4Plot2D, hlm. 51 (perintah
+237).}
+
+\textbf{238.} Definisikan fungsi dua variabel.
+
+\begin{verbatim}
+>expr := "2*x^2+x*y+3*y^4+y"; // define an expression f(x,y)
+\end{verbatim}
+
+\textbf{239.} Arsir daerah level 0 sampai 1.
+
+\begin{verbatim}
+>plot2d(expr,level=[0;1],style="-",color=blue): // 0 <= f(x,y) <= 1
+\end{verbatim}
+
+\includegraphics[width=4.1in,height=2.30912in]{./media/image91.png}
+
+\emph{Gambar 92. Keluaran referensi modul EMT4Plot2D, hlm. 51 (perintah
+239).}
+
+\textbf{240.} Arsir daerah lemniskat.
+
+\begin{verbatim}
+>plot2d("(x^2+y^2)^2-x^2+y^2",r=1.2,level=[-1;0],style="/"):
+\end{verbatim}
+
+\includegraphics[width=4.1in,height=2.30256in]{./media/image92.png}
+
+\emph{Gambar 93. Keluaran referensi modul EMT4Plot2D, hlm. 52 (perintah
+240).}
+
+\textbf{241.} Gambar kurva parametrik tertutup dengan isian.
+
+\begin{verbatim}
+>plot2d("cos(x)","sin(x)^3",xmin=0,xmax=2pi,>filled,style="/"):
+\end{verbatim}
+
+\includegraphics[width=4.1in,height=2.30912in]{./media/image93.png}
+
+\emph{Gambar 94. Keluaran referensi modul EMT4Plot2D, hlm. 52 (perintah
+241).}
+
+\subsection*{2.13 Fungsi parametrik}\label{fungsi-parametrik}
+\addcontentsline{toc}{subsection}{2.13 Fungsi parametrik}
+
+Kurva parametrik ditentukan oleh \(\left( x(t),y(t) \right)\). Pada
+koordinat polar, \(x = r\cos t\) dan \(y = r\sin t\).
+
+Catatan berikut mengikuti urutan notebook. Jalankan blok utuh jika
+perintah berlanjut.
+
+\textbf{242.} Buat parameter 0 sampai 1.
+
+\begin{verbatim}
+>t=linspace(0,1,1000); ...
+\end{verbatim}
+
+\textbf{243.} Gambar spiral dengan radius t.
+
+\begin{verbatim}
+>plot2d(t*cos(2*pi*t),t*sin(2*pi*t),r=1):
+\end{verbatim}
+
+\includegraphics[width=4.1in,height=2.30256in]{./media/image94.png}
+
+\emph{Gambar 95. Keluaran referensi modul EMT4Plot2D, hlm. 53 (perintah
+243).}
+
+\textbf{244.} Gambar spiral yang sama melalui ekspresi.
+
+\begin{verbatim}
+>plot2d("x*cos(2*pi*x)","x*sin(2*pi*x)",xmin=0,xmax=1,r=1):
+\end{verbatim}
+
+\includegraphics[width=4.1in,height=2.30912in]{./media/image95.png}
+
+\emph{Gambar 96. Keluaran referensi modul EMT4Plot2D, hlm. 53 (perintah
+244).}
+
+\textbf{245.} Hitung spiral dengan radius menurun eksponensial.
+
+\begin{verbatim}
+>t=linspace(0,1,1000); r=exp(-t); x=r*cos(2pi*t); y=r*sin(2pi*t);
+\end{verbatim}
+
+\textbf{246.} Gambar spiral yang mengecil.
+
+\begin{verbatim}
+>plot2d(x,y,r=1):
+\end{verbatim}
+
+\includegraphics[width=4.1in,height=2.30256in]{./media/image96.png}
+
+\emph{Gambar 97. Keluaran referensi modul EMT4Plot2D, hlm. 53 (perintah
+246).}
+
+\textbf{247.} Buat radius periodik tiga lobus.
+
+\begin{verbatim}
+>t=linspace(0,2pi,1000); r=1+sin(3*t)/2; x=r*cos(t); y=r*sin(t); ...
+\end{verbatim}
+
+\textbf{248.} Gambar kurva polar berisi.
+
+\begin{verbatim}
+>plot2d(x,y,>filled,fillcolor=red,style="/",r=1.5):
+\end{verbatim}
+
+\includegraphics[width=4.1in,height=2.30912in]{./media/image97.png}
+
+\emph{Gambar 98. Keluaran referensi modul EMT4Plot2D, hlm. 54 (perintah
+248).}
+
+\subsection*{2.14 Bilangan kompleks}\label{bilangan-kompleks}
+\addcontentsline{toc}{subsection}{2.14 Bilangan kompleks}
+
+Bilangan kompleks \(z = x + iy = re^{it}\) digambarkan pada bidang
+real-imajiner. Rumus Euler adalah \(e^{it} = cost + i\sin t\).
+
+Catatan berikut mengikuti urutan notebook. Jalankan blok utuh jika
+perintah berlanjut.
+
+\textbf{249.} Bentuk kisi kompleks dalam cakram satuan.
+
+\begin{verbatim}
+>aspect(); r=linspace(0,1,50); a=linspace(0,2pi,80)'; z=r*exp(I*a);...
+\end{verbatim}
+
+\textbf{250.} Gambar kisi kompleks.
+
+\begin{verbatim}
+>plot2d(z,a=-1.25,b=1.25,c=-1.25,d=1.25,cgrid=10):
+\end{verbatim}
+
+\includegraphics[width=4.1in,height=4.09356in]{./media/image98.png}
+
+\emph{Gambar 99. Keluaran referensi modul EMT4Plot2D, hlm. 55 (perintah
+250).}
+
+\textbf{251.} Buat kisi kompleks lebih rapat.
+
+\begin{verbatim}
+>aspect(1.25); r=linspace(0,1,50); a=linspace(0,2pi,200)'; z=r*exp(I*a);
+\end{verbatim}
+
+\textbf{252.} Gambar citra kisi oleh eksponensial kompleks.
+
+\begin{verbatim}
+>plot2d(exp(z),cgrid=[40,10]):
+\end{verbatim}
+
+\includegraphics[width=4.1in,height=3.2813in]{./media/image99.png}
+
+\emph{Gambar 100. Keluaran referensi modul EMT4Plot2D, hlm. 55 (perintah
+252).}
+
+\textbf{253.} Buat kisi titik lebih jarang.
+
+\begin{verbatim}
+>r=linspace(0,1,10); a=linspace(0,2pi,40)'; z=r*exp(I*a);
+\end{verbatim}
+
+\textbf{254.} Tambahkan citra titik pada grafik.
+
+\begin{verbatim}
+>plot2d(exp(z),>points,>add):
+\end{verbatim}
+
+\includegraphics[width=4.1in,height=3.2813in]{./media/image100.png}
+
+\emph{Gambar 101. Keluaran referensi modul EMT4Plot2D, hlm. 56 (perintah
+254).}
+
+\textbf{255.} Buat parameter sudut.
+
+\begin{verbatim}
+>t=linspace(0,2pi,1000); ...
+\end{verbatim}
+
+\textbf{256.} Gambar jumlah dua eksponensial kompleks dengan frekuensi 1
+dan 4.
+
+\begin{verbatim}
+>plot2d(exp(I*t)+exp(4*I*t),r=2):
+\end{verbatim}
+
+\includegraphics[width=4.1in,height=3.2813in]{./media/image101.png}
+
+\emph{Gambar 102. Keluaran referensi modul EMT4Plot2D, hlm. 56 (perintah
+256).}
+
+\subsection*{2.15 Grafik statistik}\label{grafik-statistik}
+\addcontentsline{toc}{subsection}{2.15 Grafik statistik}
+
+Histogram merangkum frekuensi; distribusi binomial dengan peluang
+setengah memiliki massa \(P(X = k) = \binom{n}{k}/2^{n}\). Boxplot
+merangkum kuartil.
+
+Catatan berikut mengikuti urutan notebook. Jalankan blok utuh jika
+perintah berlanjut.
+
+\textbf{257.} Gambar lintasan jumlah kumulatif normal.
+
+\begin{verbatim}
+>plot2d(cumsum(randnormal(1,1000))):
+\end{verbatim}
+
+\includegraphics[width=4.1in,height=3.2878in]{./media/image102.png}
+
+\emph{Gambar 103. Keluaran referensi modul EMT4Plot2D, hlm. 57 (perintah
+257).}
+
+\textbf{258.} Gambar lintasan acak dua dimensi.
+
+\begin{verbatim}
+>X=cumsum(randnormal(2,1000)); plot2d(X[1],X[2]):
+\end{verbatim}
+
+\includegraphics[width=4.1in,height=3.2813in]{./media/image103.png}
+
+\emph{Gambar 104. Keluaran referensi modul EMT4Plot2D, hlm. 57 (perintah
+258).}
+
+\textbf{259.} Gambar batang jumlah kumulatif acak.
+
+\begin{verbatim}
+>columnsplot(cumsum(random(10)),style="/",color=blue):
+\end{verbatim}
+
+\includegraphics[width=4.1in,height=3.2813in]{./media/image104.png}
+
+\emph{Gambar 105. Keluaran referensi modul EMT4Plot2D, hlm. 58 (perintah
+259).}
+
+\textbf{260.} Definisikan nama bulan bagian awal.
+
+\begin{verbatim}
+>months=["Jan","Feb","Mar","Apr","May","Jun", ...
+\end{verbatim}
+
+\textbf{261.} Lengkapi nama bulan.
+
+\begin{verbatim}
+>  "Jul","Aug","Sep","Oct","Nov","Dec"];
+\end{verbatim}
+
+\textbf{262.} Definisikan 12 nilai.
+
+\begin{verbatim}
+>values=[10,12,12,18,22,28,30,26,22,18,12,8];
+\end{verbatim}
+
+\textbf{263.} Gambar batang bulanan merah.
+
+\begin{verbatim}
+>columnsplot(values,lab=months,color=red,style="-");
+\end{verbatim}
+
+\textbf{264.} Tambahkan judul suhu.
+
+\begin{verbatim}
+>title("Temperature"):
+\end{verbatim}
+
+\includegraphics[width=4.1in,height=3.2813in]{./media/image105.png}
+
+\emph{Gambar 106. Keluaran referensi modul EMT4Plot2D, hlm. 58 (perintah
+264).}
+
+\textbf{265.} Buat indeks 0 sampai 10.
+
+\begin{verbatim}
+>k=0:10;
+\end{verbatim}
+
+\textbf{266.} Gambar koefisien binomial sebagai batang.
+
+\begin{verbatim}
+>plot2d(k,bin(10,k),>bar):
+\end{verbatim}
+
+\includegraphics[width=4.1in,height=3.2813in]{./media/image106.png}
+
+\emph{Gambar 107. Keluaran referensi modul EMT4Plot2D, hlm. 59 (perintah
+266).}
+
+\textbf{267.} Bandingkan garis dan penanda koefisien.
+
+\begin{verbatim}
+>plot2d(k,bin(10,k)); plot2d(k,bin(10,k),>points,>add):
+\end{verbatim}
+
+\includegraphics[width=4.1in,height=3.2878in]{./media/image107.png}
+
+\emph{Gambar 108. Keluaran referensi modul EMT4Plot2D, hlm. 59 (perintah
+267).}
+
+\textbf{268.} Gambar pencar normal acak.
+
+\begin{verbatim}
+>plot2d(normal(1000),normal(1000),>points,grid=6,style=".."):
+\end{verbatim}
+
+\includegraphics[width=4.1in,height=3.2813in]{./media/image108.png}
+
+\emph{Gambar 109. Keluaran referensi modul EMT4Plot2D, hlm. 60 (perintah
+268).}
+
+\textbf{269.} Gambar distribusi sampel normal.
+
+\begin{verbatim}
+>plot2d(normal(1,1000),>distribution,style="O"):
+\end{verbatim}
+
+\includegraphics[width=4.1in,height=3.2813in]{./media/image109.png}
+
+\emph{Gambar 110. Keluaran referensi modul EMT4Plot2D, hlm. 60 (perintah
+269).}
+
+\textbf{270.} Gambar kepadatan normal dengan parameter 2,5 dan 0,5.
+
+\begin{verbatim}
+>plot2d("qnormal",0,5;2.5,0.5,>filled):
+\end{verbatim}
+
+\includegraphics[width=4.1in,height=3.2813in]{./media/image110.png}
+
+\emph{Gambar 111. Keluaran referensi modul EMT4Plot2D, hlm. 61 (perintah
+270).}
+
+\textbf{271.} Bangkitkan sampel eksponensial.
+
+\begin{verbatim}
+>w=randexponential(1,1000); // exponential distribution
+\end{verbatim}
+
+\textbf{272.} Gambar distribusi yang cenderung miring ke kanan.
+
+\begin{verbatim}
+>plot2d(w,>distribution): // or distribution=n with n intervals
+\end{verbatim}
+
+\includegraphics[width=4.1in,height=3.2878in]{./media/image111.png}
+
+\emph{Gambar 112. Keluaran referensi modul EMT4Plot2D, hlm. 61 (perintah
+272).}
+
+\textbf{273.} Bangkitkan sampel normal standar.
+
+\begin{verbatim}
+>w=normal(1000); // 0-1-normal distribution
+\end{verbatim}
+
+\textbf{274.} Hitung histogram dengan batas interval khusus.
+
+\begin{verbatim}
+>{x,y}=histo(w,10,v=[-6,-4,-2,-1,0,1,2,4,6]); // interval bounds v
+\end{verbatim}
+
+\textbf{275.} Gambar batang histogram.
+
+\begin{verbatim}
+>plot2d(x,y,>bar):
+\end{verbatim}
+
+\includegraphics[width=4.1in,height=3.2813in]{./media/image112.png}
+
+\emph{Gambar 113. Keluaran referensi modul EMT4Plot2D, hlm. 62 (perintah
+275).}
+
+\textbf{276.} Gambar seri kumulatif acak.
+
+\begin{verbatim}
+>statplot(1:10,cumsum(random(10)),"b"):
+\end{verbatim}
+
+\includegraphics[width=4.1in,height=3.2878in]{./media/image113.png}
+
+\emph{Gambar 114. Keluaran referensi modul EMT4Plot2D, hlm. 62 (perintah
+276).}
+
+\textbf{277.} Tentukan n dan indeks binomial.
+
+\begin{verbatim}
+>n=10; i=0:n; ...
+\end{verbatim}
+
+\textbf{278.} Gambar massa peluang binomial p=0,5.
+
+\begin{verbatim}
+>plot2d(i,bin(n,i)/2^n,a=0,b=10,c=0,d=0.3); ...
+\end{verbatim}
+
+\textbf{279.} Tambahkan penanda massa peluang.
+
+\begin{verbatim}
+>plot2d(i,bin(n,i)/2^n,points=true,style="ow",add=true,color=blue):
+\end{verbatim}
+
+\includegraphics[width=4.1in,height=3.2813in]{./media/image114.png}
+
+\emph{Gambar 115. Keluaran referensi modul EMT4Plot2D, hlm. 63 (perintah
+279).}
+
+\textbf{280.} Hitung koefisien binomial.
+
+\begin{verbatim}
+>n=10; k=bin(n,0:n); ...
+\end{verbatim}
+
+\textbf{281.} Gambar batang dengan batas setengah bilangan bulat.
+
+\begin{verbatim}
+>plot2d(-0.5:n+0.5,k,bar=true,fillcolor=lightgray):
+\end{verbatim}
+
+\includegraphics[width=4.1in,height=3.2813in]{./media/image115.png}
+
+\emph{Gambar 116. Keluaran referensi modul EMT4Plot2D, hlm. 63 (perintah
+281).}
+
+\textbf{282.} Gambar distribusi normal dengan 50 kelas.
+
+\begin{verbatim}
+>plot2d(normal(10000),distribution=50):
+\end{verbatim}
+
+\includegraphics[width=4.1in,height=3.2813in]{./media/image116.png}
+
+\emph{Gambar 117. Keluaran referensi modul EMT4Plot2D, hlm. 64 (perintah
+282).}
+
+\textbf{283.} Buat batas dan frekuensi binomial.
+
+\begin{verbatim}
+>k=0:10; m=bin(10,k); x=(0:11)-0.5; plot2d(x,m,>bar):
+\end{verbatim}
+
+\includegraphics[width=4.1in,height=3.2813in]{./media/image117.png}
+
+\emph{Gambar 118. Keluaran referensi modul EMT4Plot2D, hlm. 64 (perintah
+283).}
+
+\textbf{284.} Gambar diagram kolom.
+
+\begin{verbatim}
+>columnsplot(m,k):
+\end{verbatim}
+
+\includegraphics[width=4.1in,height=3.2813in]{./media/image118.png}
+
+\emph{Gambar 119. Keluaran referensi modul EMT4Plot2D, hlm. 65 (perintah
+284).}
+
+\textbf{285.} Gambar histogram data seragam pada 6 kelas.
+
+\begin{verbatim}
+>plot2d(random(600)*6,histogram=6):
+\end{verbatim}
+
+\includegraphics[width=4.1in,height=3.2813in]{./media/image119.png}
+
+\emph{Gambar 120. Keluaran referensi modul EMT4Plot2D, hlm. 65 (perintah
+285).}
+
+\textbf{286.} Gambar distribusi normal dengan arsiran.
+
+\begin{verbatim}
+>plot2d(normal(1,1000),distribution=10,style="\/"):
+\end{verbatim}
+
+\includegraphics[width=4.1in,height=3.2813in]{./media/image120.png}
+
+\emph{Gambar 121. Keluaran referensi modul EMT4Plot2D, hlm. 66 (perintah
+286).}
+
+\textbf{287.} Gambar distribusi bilangan bulat acak.
+
+\begin{verbatim}
+>plot2d(intrandom(1,1000,10),distribution=10,even=true):
+\end{verbatim}
+
+\includegraphics[width=4.1in,height=3.2878in]{./media/image121.png}
+
+\emph{Gambar 122. Keluaran referensi modul EMT4Plot2D, hlm. 66 (perintah
+287).}
+
+\textbf{288.} Hitung dan gambar frekuensi enam kategori.
+
+\begin{verbatim}
+>columnsplot(getmultiplicities(1:6,intrandom(1,6000,6))):
+\end{verbatim}
+
+\includegraphics[width=4.1in,height=3.2813in]{./media/image122.png}
+
+\emph{Gambar 123. Keluaran referensi modul EMT4Plot2D, hlm. 67 (perintah
+288).}
+
+\textbf{289.} Gambar distribusi sampel normal.
+
+\begin{verbatim}
+>plot2d(normal(1,1000),>distribution); ...
+\end{verbatim}
+
+\textbf{290.} Tambahkan kepadatan normal teoretis.
+
+\begin{verbatim}
+>  plot2d("qnormal(x)",color=red,thickness=2,>add):
+\end{verbatim}
+
+\includegraphics[width=4.1in,height=3.2878in]{./media/image123.png}
+
+\emph{Gambar 124. Keluaran referensi modul EMT4Plot2D, hlm. 67 (perintah
+290).}
+
+\textbf{291.} Gambar boxplot lima kelompok normal.
+
+\begin{verbatim}
+>M=normal(5,1000); boxplot(quartiles(M)):
+\end{verbatim}
+
+\includegraphics[width=4.1in,height=3.2813in]{./media/image124.png}
+
+\emph{Gambar 125. Keluaran referensi modul EMT4Plot2D, hlm. 68 (perintah
+291).}
+
+\subsection*{2.16 Fungsi implisit}\label{fungsi-implisit}
+\addcontentsline{toc}{subsection}{2.16 Fungsi implisit}
+
+Kurva implisit memenuhi \(F(x,y) = c\). Peta kontur menampilkan beberapa
+nilai \(c\), sedangkan interval level menandai daerah.
+
+Catatan berikut mengikuti urutan notebook. Jalankan blok utuh jika
+perintah berlanjut.
+
+\textbf{292.} Atur rasio aspek.
+
+\begin{verbatim}
+>aspect(1.5);
+\end{verbatim}
+
+\textbf{293.} Gambar kurva level nol dari persamaan kuadrat.
+
+\begin{verbatim}
+>plot2d("x^2+y^2-x*y-x",r=1.5,level=0,contourcolor=red):
+\end{verbatim}
+
+\includegraphics[width=4.1in,height=2.73552in]{./media/image125.png}
+
+\emph{Gambar 126. Keluaran referensi modul EMT4Plot2D, hlm. 69 (perintah
+293).}
+
+\textbf{294.} Definisikan fungsi dua variabel.
+
+\begin{verbatim}
+>expr := "2*x^2+x*y+3*y^4+y"; // define an expression f(x,y)
+\end{verbatim}
+
+\textbf{295.} Gambar himpunan solusi F=0.
+
+\begin{verbatim}
+>plot2d(expr,level=0): // Solutions of f(x,y)=0
+\end{verbatim}
+
+\includegraphics[width=4.1in,height=2.73552in]{./media/image126.png}
+
+\emph{Gambar 127. Keluaran referensi modul EMT4Plot2D, hlm. 69 (perintah
+295).}
+
+\textbf{296.} Gambar kontur bertingkat dengan warna nilai.
+
+\begin{verbatim}
+>plot2d(expr,level=0:0.5:20,>hue,contourcolor=white,n=200): // nice
+\end{verbatim}
+
+\includegraphics[width=4.1in,height=2.73552in]{./media/image127.png}
+
+\emph{Gambar 128. Keluaran referensi modul EMT4Plot2D, hlm. 70 (perintah
+296).}
+
+\textbf{297.} Gunakan palet spektral pada kontur.
+
+\begin{verbatim}
+>plot2d(expr,level=0:0.5:20,>hue,>spectral,n=200,grid=4): // nicer
+\end{verbatim}
+
+\includegraphics[width=4.1in,height=2.73552in]{./media/image128.png}
+
+\emph{Gambar 129. Keluaran referensi modul EMT4Plot2D, hlm. 70 (perintah
+297).}
+
+\textbf{298.} Buat kisi dan matriks nilai fungsi.
+
+\begin{verbatim}
+>x=-2:0.05:1; y=x'; z=expr(x,y);
+\end{verbatim}
+
+\textbf{299.} Gambar kontur nol matriks pada batas yang diberikan.
+
+\begin{verbatim}
+>plot2d(z,level=0,a=-1,b=2,c=-2,d=1,>hue):
+\end{verbatim}
+
+\includegraphics[width=4.1in,height=2.73552in]{./media/image129.png}
+
+\emph{Gambar 130. Keluaran referensi modul EMT4Plot2D, hlm. 71 (perintah
+299).}
+
+\textbf{300.} Gambar peta kontur x³−y².
+
+\begin{verbatim}
+>plot2d("x^3-y^2",>contour,>hue,>spectral):
+\end{verbatim}
+
+\includegraphics[width=4.1in,height=2.73552in]{./media/image130.png}
+
+\emph{Gambar 131. Keluaran referensi modul EMT4Plot2D, hlm. 71 (perintah
+300).}
+
+\textbf{301.} Tebalkan kontur nol merah; kurva cusp.
+
+\begin{verbatim}
+>plot2d("x^3-y^2",level=0,contourwidth=3,>add,contourcolor=red):
+\end{verbatim}
+
+\includegraphics[width=4.1in,height=2.73552in]{./media/image131.png}
+
+\emph{Gambar 132. Keluaran referensi modul EMT4Plot2D, hlm. 72 (perintah
+301).}
+
+\textbf{302.} Tambahkan gangguan normal pada matriks.
+
+\begin{verbatim}
+>z=z+normal(size(z))*0.2;
+\end{verbatim}
+
+\textbf{303.} Gambar kontur level 0,5 setelah gangguan.
+
+\begin{verbatim}
+>plot2d(z,level=0.5,a=-1,b=2,c=-2,d=1):
+\end{verbatim}
+
+\includegraphics[width=4.1in,height=2.73552in]{./media/image132.png}
+
+\emph{Gambar 133. Keluaran referensi modul EMT4Plot2D, hlm. 72 (perintah
+303).}
+
+\textbf{304.} Arsir sejumlah pita level sempit.
+
+\begin{verbatim}
+>plot2d(expr,level=[0:0.2:5;0.05:0.2:5.05],color=lightgray):
+\end{verbatim}
+
+\includegraphics[width=4.1in,height=2.73552in]{./media/image133.png}
+
+\emph{Gambar 134. Keluaran referensi modul EMT4Plot2D, hlm. 73 (perintah
+304).}
+
+\textbf{305.} Gambar level satu fungsi kubik dua variabel.
+
+\begin{verbatim}
+>plot2d("x^2+y^3+x*y",level=1,r=4,n=100):
+\end{verbatim}
+
+\includegraphics[width=4.1in,height=2.73552in]{./media/image134.png}
+
+\emph{Gambar 135. Keluaran referensi modul EMT4Plot2D, hlm. 73 (perintah
+305).}
+
+\textbf{306.} Gambar kontur kuadratik bertingkat.
+
+\begin{verbatim}
+>plot2d("x^2+2*y^2-x*y",level=0:0.1:10,n=100,contourcolor=white,>hue):
+\end{verbatim}
+
+\includegraphics[width=4.1in,height=2.73552in]{./media/image135.png}
+
+\emph{Gambar 136. Keluaran referensi modul EMT4Plot2D, hlm. 74 (perintah
+306).}
+
+\textbf{307.} Arsir daerah level 0 sampai 1.
+
+\begin{verbatim}
+>plot2d(expr,level=[0;1],style="-",color=blue): // 0 <= f(x,y) <= 1
+\end{verbatim}
+
+\includegraphics[width=4.1in,height=2.74208in]{./media/image136.png}
+
+\emph{Gambar 137. Keluaran referensi modul EMT4Plot2D, hlm. 74 (perintah
+307).}
+
+\textbf{308.} Arsir daerah superelips.
+
+\begin{verbatim}
+>plot2d("x^4+y^4",r=1.5,level=[0;1],color=blue,style="/"):
+\end{verbatim}
+
+\includegraphics[width=4.1in,height=2.73552in]{./media/image137.png}
+
+\emph{Gambar 138. Keluaran referensi modul EMT4Plot2D, hlm. 75 (perintah
+308).}
+
+\textbf{309.} Arsir tiga rentang level terpisah.
+
+\begin{verbatim}
+>plot2d("x^2+y^3+x*y",level=[0,2,4;1,3,5],style="/",r=2,n=100):
+\end{verbatim}
+
+\includegraphics[width=4.1in,height=2.73552in]{./media/image138.png}
+
+\emph{Gambar 139. Keluaran referensi modul EMT4Plot2D, hlm. 75 (perintah
+309).}
+
+\textbf{310.} Gambar pita level dengan lebar dl.
+
+\begin{verbatim}
+>plot2d("x^2+y^3+x*y",level=-10:20,r=2,style="-",dl=0.1,n=100):
+\end{verbatim}
+
+\includegraphics[width=4.1in,height=2.73552in]{./media/image139.png}
+
+\emph{Gambar 140. Keluaran referensi modul EMT4Plot2D, hlm. 76 (perintah
+310).}
+
+\textbf{311.} Gambar peta level sinus kali kosinus.
+
+\begin{verbatim}
+>plot2d("sin(x)*cos(y)",r=pi,>hue,>levels,n=100):
+\end{verbatim}
+
+\includegraphics[width=4.1in,height=2.73552in]{./media/image140.png}
+
+\emph{Gambar 141. Keluaran referensi modul EMT4Plot2D, hlm. 76 (perintah
+311).}
+
+\textbf{312.} Siapkan kurva implisit berbentuk hati.
+
+\begin{verbatim}
+>plot2d("(x^2+y^2-1)^3-x^2*y^3",r=1.3, ...
+\end{verbatim}
+
+\textbf{313.} Atur isian merah tanpa garis batas.
+
+\begin{verbatim}
+>  style="#",color=red,<outline, ...
+\end{verbatim}
+
+\textbf{314.} Arsir level −2 sampai 0.
+
+\begin{verbatim}
+>  level=[-2;0],n=100):
+\end{verbatim}
+
+\includegraphics[width=4.1in,height=2.73552in]{./media/image141.png}
+
+\emph{Gambar 142. Keluaran referensi modul EMT4Plot2D, hlm. 77 (perintah
+314).}
+
+\textbf{315.} Gambar level satu persamaan polinomial; komentar sumber
+menyebut 6, perlu diselaraskan.
+
+\begin{verbatim}
+>plot2d("x^3-x*y+x^2*y^2",r=6,level=1,n=100):
+\end{verbatim}
+
+\includegraphics[width=4.1in,height=2.74208in]{./media/image142.png}
+
+\emph{Gambar 143. Keluaran referensi modul EMT4Plot2D, hlm. 77 (perintah
+315).}
+
+\textbf{316.} Definisikan fungsi diagram bintang khusus.
+
+\begin{verbatim}
+>function starplot1 (v, style="/", color=green, lab=none) ...
+$  if !holding() then clg; endif;
+$  w=window(); window(0,0,1024,1024);
+$  h=holding(1);
+$  r=max(abs(v))*1.2;
+$  setplot(-r,r,-r,r);
+$  n=cols(v); t=linspace(0,2pi,n);
+$  v=v|v[1]; c=v*cos(t); s=v*sin(t);
+$  cl=barcolor(color); st=barstyle(style);
+$  loop 1 to n
+$    polygon([0,c[#],c[#+1]],[0,s[#],s[#+1]],1);
+$    if lab!=none then
+$      rlab=v[#]+r*0.1;
+$      {col,row}=toscreen(cos(t[#])*rlab,sin(t[#])*rlab);
+$      ctext(""+lab[#],col,row-textheight()/2);
+$    endif;
+$  end;
+$  barcolor(cl); barstyle(st);
+$  holding(h);
+$  window(w);
+$endfunction
+\end{verbatim}
+
+\textbf{317.} Uji diagram bintang dengan data acak.
+
+\begin{verbatim}
+>reset; starplot1(normal(1,10)+5,color=red,lab=1:10):
+\end{verbatim}
+
+\includegraphics[width=4.1in,height=4.1in]{./media/image143.png}
+
+\emph{Gambar 144. Keluaran referensi modul EMT4Plot2D, hlm. 78 (perintah
+317).}
+
+\textbf{318.} Definisikan grafik impuls logaritmik khusus.
+
+\begin{verbatim}
+>function logimpulseplot1 (x,y) ...
+$  {x0,y0}=makeimpulse(x,log(y)/log(10));
+$  plot2d(x0,y0,>bar,grid=0);
+$  h=holding(1);
+$  frame();
+$  xgrid(ticks(x));
+$  p=plot();
+$  for i=-10 to 10;
+$    if i<=p[4] and i>=p[3] then
+$       ygrid(i,yt="10^"+i);
+$    endif;
+$  end;
+$  holding(h);
+$endfunction
+\end{verbatim}
+
+\textbf{319.} Buat data eksponensial positif.
+
+\begin{verbatim}
+>aspect(1.5); x=1:10; y=-log(random(size(x)))*200; ...
+\end{verbatim}
+
+\textbf{320.} Gambar impuls dengan label pangkat sepuluh.
+
+\begin{verbatim}
+>logimpulseplot1(x,y):
+\end{verbatim}
+
+\includegraphics[width=4.1in,height=2.74208in]{./media/image144.png}
+
+\emph{Gambar 145. Keluaran referensi modul EMT4Plot2D, hlm. 79 (perintah
+320).}
+
+\textbf{321.} Definisikan animasi Lissajous dengan fase berubah.
+
+\begin{verbatim}
+>function animliss (n,m) ...
+$t=linspace(0,2pi,500);
+$f=0;
+$c=framecolor(0);
+$l=linewidth(2);
+$setplot(-1,1,-1,1);
+$repeat
+$  clg;
+$  plot(sin(n*t),cos(m*t+f));
+$  wait(0);
+$  if testkey() then break; endif;
+$  f=f+0.02;
+$end;
+$framecolor(c);
+$linewidth(l);
+$endfunction
+\end{verbatim}
+
+\textbf{322.} Jalankan animasi 2:3 dan hentikan dengan tombol.
+
+\begin{verbatim}
+>animliss(2,3); // lihat hasilnya, jika sudah puas, tekan ENTER
+\end{verbatim}
+
+\subsection*{2.17 Grafik logaritmik}\label{grafik-logaritmik}
+\addcontentsline{toc}{subsection}{2.17 Grafik logaritmik}
+
+Skala logaritmik menggunakan \(\log_{10}x\) atau \(\log_{10}y\) sehingga
+nilai pada sumbu log harus positif. Pada skala log-log, \(y = Cx^{p}\)
+menjadi garis lurus.
+
+Catatan berikut mengikuti urutan notebook. Jalankan blok utuh jika
+perintah berlanjut.
+
+\textbf{323.} Gambar fungsi eksponensial pada skala log y.
+
+\begin{verbatim}
+>plot2d("exp(x^3-x)*x^2",1,5,logplot=1):
+\end{verbatim}
+
+\includegraphics[width=4.1in,height=2.73552in]{./media/image145.png}
+
+\emph{Gambar 146. Keluaran referensi modul EMT4Plot2D, hlm. 80 (perintah
+323).}
+
+\textbf{324.} Gambar eksponensial berosilasi pada skala log y.
+
+\begin{verbatim}
+>plot2d("exp(x+sin(x))",0,100,logplot=1):
+\end{verbatim}
+
+\includegraphics[width=4.1in,height=2.73552in]{./media/image146.png}
+
+\emph{Gambar 147. Keluaran referensi modul EMT4Plot2D, hlm. 81 (perintah
+324).}
+
+\textbf{325.} Gambar fungsi yang sama pada skala log-log.
+
+\begin{verbatim}
+>plot2d("exp(x+sin(x))",10,100,logplot=2):
+\end{verbatim}
+
+\includegraphics[width=4.1in,height=2.73552in]{./media/image147.png}
+
+\emph{Gambar 148. Keluaran referensi modul EMT4Plot2D, hlm. 81 (perintah
+325).}
+
+\textbf{326.} Gambar gamma pada skala log y.
+
+\begin{verbatim}
+>plot2d("gamma(x)",1,10,logplot=1):
+\end{verbatim}
+
+\includegraphics[width=4.1in,height=2.73552in]{./media/image148.png}
+
+\emph{Gambar 149. Keluaran referensi modul EMT4Plot2D, hlm. 82 (perintah
+326).}
+
+\textbf{327.} Gambar logaritma dengan skala log x.
+
+\begin{verbatim}
+>plot2d("log(x*(2+sin(x/100)))",10,1000,logplot=3):
+\end{verbatim}
+
+\includegraphics[width=4.1in,height=2.73552in]{./media/image149.png}
+
+\emph{Gambar 150. Keluaran referensi modul EMT4Plot2D, hlm. 82 (perintah
+327).}
+
+\textbf{328.} Buat data pangkat sepuluh dan fungsi kuadrat.
+
+\begin{verbatim}
+>x=10^(1:20); y=x^2-x;
+\end{verbatim}
+
+\textbf{329.} Gambar data pada skala log-log.
+
+\begin{verbatim}
+>plot2d(x,y,logplot=2):
+\end{verbatim}
+
+\includegraphics[width=4.1in,height=2.73552in]{./media/image150.png}
+
+\emph{Gambar 151. Keluaran referensi modul EMT4Plot2D, hlm. 83 (perintah
+329).}
+
+\textbf{330.} Baris kosong; tidak ada operasi.
+
+\begin{verbatim}
+>
+\end{verbatim}
+
+\subsection*{2.18 Rujukan plot2d}\label{rujukan-plot2d}
+\addcontentsline{toc}{subsection}{2.18 Rujukan plot2d}
+
+Fungsi plot2d menerima ekspresi, data, parameter dan opsi tampilan;
+pemilihan argumen mengikuti jenis grafik.
+
+Catatan berikut mengikuti urutan notebook. Jalankan blok utuh jika
+perintah berlanjut.
+
+\section*{III. Contoh tambahan dan
+penyelesaian}\label{iii.-contoh-tambahan-dan-penyelesaian}
+\addcontentsline{toc}{section}{III. Contoh tambahan dan penyelesaian}
+
+Contoh berikut disusun sebagai latihan pengembangan, bukan kutipan buku
+yang sudah diverifikasi. Cantumkan sumber buku dan halaman setelah
+mencocokkannya.
+
+\subsection*{3.1 Fungsi kuadrat}\label{fungsi-kuadrat}
+\addcontentsline{toc}{subsection}{3.1 Fungsi kuadrat}
+
+Soal: gambarkan kurva berikut dan jelaskan karakteristiknya.
+
+\[f(x) = x^{2} - 4x + 3\]
+
+Penyelesaian dan interpretasi: Lengkapi kuadrat: \((x - 2)^{2} - 1\).
+Titik puncak \((2, - 1)\), akar 1 dan 3; parabola terbuka ke atas.
+
+Komentar LaTeX yang dapat disalin ke notebook:
+
+\begin{verbatim}
+% latex: f(x)=x^2-4x+3
+\end{verbatim}
+
+Perintah EMT (uji sebelum digunakan):
+
+\begin{verbatim}
+plot2d("x^2-4*x+3",-1,5):
+\end{verbatim}
+
+Visualisasi pembanding (Python); keluaran aktual EMT masih perlu
+diverifikasi.
+
+\includegraphics[width=4.1in,height=2.46in]{./media/image151.png}
+
+\emph{Gambar 152. Ilustrasi matematis contoh tambahan 1, bukan eksekusi
+EMT.}
+
+\subsection*{3.2 Fungsi kubik}\label{fungsi-kubik}
+\addcontentsline{toc}{subsection}{3.2 Fungsi kubik}
+
+Soal: gambarkan kurva berikut dan jelaskan karakteristiknya.
+
+\[f(x) = x^{3} - 3x + 2\]
+
+Penyelesaian dan interpretasi: Faktorkan \((x - 1)^{2}(x + 2)\). Akar −2
+dan 1; turunan \(3x^{2} - 3\) memberi maksimum lokal di −1 dan minimum
+lokal di 1.
+
+Komentar LaTeX yang dapat disalin ke notebook:
+
+\begin{verbatim}
+% latex: f(x)=x^3-3x+2
+\end{verbatim}
+
+Perintah EMT (uji sebelum digunakan):
+
+\begin{verbatim}
+plot2d("x^3-3*x+2",-3,3):
+\end{verbatim}
+
+Visualisasi pembanding (Python); keluaran aktual EMT masih perlu
+diverifikasi.
+
+\includegraphics[width=4.1in,height=2.46in]{./media/image152.png}
+
+\emph{Gambar 153. Ilustrasi matematis contoh tambahan 2, bukan eksekusi
+EMT.}
+
+\subsection*{3.3 Fungsi rasional}\label{fungsi-rasional}
+\addcontentsline{toc}{subsection}{3.3 Fungsi rasional}
+
+Soal: gambarkan kurva berikut dan jelaskan karakteristiknya.
+
+\[f(x) = \frac{x + 1}{x - 2}\]
+
+Penyelesaian dan interpretasi: Tulis \(1 + 3/(x - 2)\). Asimtot vertikal
+x=2 dan horizontal y=1; gambar dua cabang terpisah.
+
+Komentar LaTeX yang dapat disalin ke notebook:
+
+\begin{verbatim}
+% latex: f(x)=\frac{x+1}{x-2}
+\end{verbatim}
+
+Perintah EMT (uji sebelum digunakan):
+
+\begin{verbatim}
+plot2d("(x+1)/(x-2)",-4,1.9,-10,10);
+plot2d("(x+1)/(x-2)",2.1,6,>add):
+\end{verbatim}
+
+Visualisasi pembanding (Python); keluaran aktual EMT masih perlu
+diverifikasi.
+
+\includegraphics[width=4.1in,height=2.46in]{./media/image153.png}
+
+\emph{Gambar 154. Ilustrasi matematis contoh tambahan 3, bukan eksekusi
+EMT.}
+
+\subsection*{3.4 Eksponensial}\label{eksponensial}
+\addcontentsline{toc}{subsection}{3.4 Eksponensial}
+
+Soal: gambarkan kurva berikut dan jelaskan karakteristiknya.
+
+\[f(x) = 2^{x}\]
+
+Penyelesaian dan interpretasi: Fungsi naik, melalui (0,1), dan mendekati
+nol ketika x menuju negatif tak hingga.
+
+Komentar LaTeX yang dapat disalin ke notebook:
+
+\begin{verbatim}
+% latex: f(x)=2^x
+\end{verbatim}
+
+Perintah EMT (uji sebelum digunakan):
+
+\begin{verbatim}
+plot2d("2^x",-3,3):
+\end{verbatim}
+
+Visualisasi pembanding (Python); keluaran aktual EMT masih perlu
+diverifikasi.
+
+\includegraphics[width=4.1in,height=2.46in]{./media/image154.png}
+
+\emph{Gambar 155. Ilustrasi matematis contoh tambahan 4, bukan eksekusi
+EMT.}
+
+\subsection*{3.5 Trigonometri}\label{trigonometri}
+\addcontentsline{toc}{subsection}{3.5 Trigonometri}
+
+Soal: gambarkan kurva berikut dan jelaskan karakteristiknya.
+
+\[f(x) = 2\sin(3x)\]
+
+Penyelesaian dan interpretasi: Amplitudo 2 dan periode \(2\pi/3\). Pada
+interval 0 hingga 2π terdapat tiga periode.
+
+Komentar LaTeX yang dapat disalin ke notebook:
+
+\begin{verbatim}
+% latex: f(x)=2\sin(3x)
+\end{verbatim}
+
+Perintah EMT (uji sebelum digunakan):
+
+\begin{verbatim}
+plot2d("2*sin(3*x)",0,2*pi):
+\end{verbatim}
+
+Visualisasi pembanding (Python); keluaran aktual EMT masih perlu
+diverifikasi.
+
+\includegraphics[width=4.1in,height=2.46in]{./media/image155.png}
+
+\emph{Gambar 156. Ilustrasi matematis contoh tambahan 5, bukan eksekusi
+EMT.}
+
+\subsection*{3.6 Titik potong}\label{titik-potong}
+\addcontentsline{toc}{subsection}{3.6 Titik potong}
+
+Soal: gambarkan kurva berikut dan jelaskan karakteristiknya.
+
+\[y = x^{2},\quad y = 2x + 3\]
+
+Penyelesaian dan interpretasi: Samakan fungsi:
+\(x^{2} - 2x - 3 = (x - 3)(x + 1) = 0\). Titik potong (−1,1) dan (3,9).
+
+Komentar LaTeX yang dapat disalin ke notebook:
+
+\begin{verbatim}
+% latex: y=x^2,\quad y=2x+3
+\end{verbatim}
+
+Perintah EMT (uji sebelum digunakan):
+
+\begin{verbatim}
+plot2d(["x^2","2*x+3"],-3,5,-3,15);
+plot2d([-1,3],[1,9],>points,>add):
+\end{verbatim}
+
+Visualisasi pembanding (Python); keluaran aktual EMT masih perlu
+diverifikasi.
+
+\includegraphics[width=4.1in,height=2.46in]{./media/image156.png}
+
+\emph{Gambar 157. Ilustrasi matematis contoh tambahan 6, bukan eksekusi
+EMT.}
+
+\subsection*{3.7 Daerah antara kurva}\label{daerah-antara-kurva}
+\addcontentsline{toc}{subsection}{3.7 Daerah antara kurva}
+
+Soal: gambarkan kurva berikut dan jelaskan karakteristiknya.
+
+\[y = x,\quad y = x^{2}\]
+
+Penyelesaian dan interpretasi: Batas potong 0 dan 1. Luas
+\(\int_{0}^{1}\left( x - x^{2} \right)\, dx = 1/6\). Garis berada di
+atas parabola pada interval tersebut.
+
+Komentar LaTeX yang dapat disalin ke notebook:
+
+\begin{verbatim}
+% latex: y=x,\quad y=x^2
+\end{verbatim}
+
+Perintah EMT (uji sebelum digunakan):
+
+\begin{verbatim}
+plot2d(["x","x^2"],0,1):
+\end{verbatim}
+
+Visualisasi pembanding (Python); keluaran aktual EMT masih perlu
+diverifikasi.
+
+\includegraphics[width=4.1in,height=2.46in]{./media/image157.png}
+
+\emph{Gambar 158. Ilustrasi matematis contoh tambahan 7, bukan eksekusi
+EMT.}
+
+\subsection*{3.8 Elips parametrik}\label{elips-parametrik}
+\addcontentsline{toc}{subsection}{3.8 Elips parametrik}
+
+Soal: gambarkan kurva berikut dan jelaskan karakteristiknya.
+
+\[x = 3\cos t,\quad y = 2\sin t\]
+
+Penyelesaian dan interpretasi: Eliminasi parameter menghasilkan
+\(x^{2}/9 + y^{2}/4 = 1\). Semisumbu horizontal 3 dan vertikal 2.
+
+Komentar LaTeX yang dapat disalin ke notebook:
+
+\begin{verbatim}
+% latex: x=3\cos t,\quad y=2\sin t
+\end{verbatim}
+
+Perintah EMT (uji sebelum digunakan):
+
+\begin{verbatim}
+t=linspace(0,2*pi,1000);
+plot2d(3*cos(t),2*sin(t),>square):
+\end{verbatim}
+
+Visualisasi pembanding (Python); keluaran aktual EMT masih perlu
+diverifikasi.
+
+\includegraphics[width=4.1in,height=2.46in]{./media/image158.png}
+
+\emph{Gambar 159. Ilustrasi matematis contoh tambahan 8, bukan eksekusi
+EMT.}
+
+\subsection*{3.9 Kurva polar}\label{kurva-polar}
+\addcontentsline{toc}{subsection}{3.9 Kurva polar}
+
+Soal: gambarkan kurva berikut dan jelaskan karakteristiknya.
+
+\[r = 2\cos(3t)\]
+
+Penyelesaian dan interpretasi: Gunakan koordinat Kartesius dari radius
+dan sudut. Kurva mawar memiliki tiga kelopak dengan radius maksimum 2.
+
+Komentar LaTeX yang dapat disalin ke notebook:
+
+\begin{verbatim}
+% latex: r=2\cos(3t)
+\end{verbatim}
+
+Perintah EMT (uji sebelum digunakan):
+
+\begin{verbatim}
+t=linspace(0,2*pi,1000); r=2*cos(3*t);
+plot2d(r*cos(t),r*sin(t),>square):
+\end{verbatim}
+
+Visualisasi pembanding (Python); keluaran aktual EMT masih perlu
+diverifikasi.
+
+\includegraphics[width=4.1in,height=2.46in]{./media/image159.png}
+
+\emph{Gambar 160. Ilustrasi matematis contoh tambahan 9, bukan eksekusi
+EMT.}
+
+\subsection*{3.10 Kurva implisit}\label{kurva-implisit}
+\addcontentsline{toc}{subsection}{3.10 Kurva implisit}
+
+Soal: gambarkan kurva berikut dan jelaskan karakteristiknya.
+
+\[x^{2} + y^{2} = 9\]
+
+Penyelesaian dan interpretasi: Persamaan lingkaran berpusat di asal
+dengan radius 3.
+
+Komentar LaTeX yang dapat disalin ke notebook:
+
+\begin{verbatim}
+% latex: x^2+y^2=9
+\end{verbatim}
+
+Perintah EMT (uji sebelum digunakan):
+
+\begin{verbatim}
+plot2d("x^2+y^2",level=9,r=4):
+\end{verbatim}
+
+Visualisasi pembanding (Python); keluaran aktual EMT masih perlu
+diverifikasi.
+
+\includegraphics[width=4.1in,height=2.46in]{./media/image160.png}
+
+\emph{Gambar 161. Ilustrasi matematis contoh tambahan 10, bukan eksekusi
+EMT.}
+
+\section*{IV. Kesimpulan}\label{iv.-kesimpulan}
+\addcontentsline{toc}{section}{IV. Kesimpulan}
+
+Berdasarkan pembahasan yang telah dilakukan, Euler Math Toolbox (EMT)
+merupakan perangkat lunak yang dapat membantu proses visualisasi dan
+analisis berbagai jenis grafik dua dimensi melalui fungsi plot2d().
+Penggunaan EMT mempermudah pemahaman karakteristik fungsi, hubungan
+antarvariabel, serta pengaruh perubahan parameter terhadap bentuk
+grafik. Selain itu, pengaturan tampilan grafik dan penggunaan LaTeX
+mendukung penyajian hasil komputasi matematika secara lebih jelas,
+sistematis, dan informatif. Dengan demikian, EMT dapat menjadi sarana
+pembelajaran yang efektif dalam menghubungkan konsep matematika secara
+teoretis dengan representasi visual serta meningkatkan keterampilan
+dalam menyelesaikan permasalahan matematika berbasis komputasi.
+
+\end{document}
