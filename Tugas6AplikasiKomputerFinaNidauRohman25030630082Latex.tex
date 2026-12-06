@@ -1,0 +1,5257 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+%
+\documentclass[
+  11pt,
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\newenvironment{Shaded}{}{}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.49,0.56,0.16}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\BuiltInTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{#1}}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.53,0.00,0.00}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.56,0.13,0.00}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.73,0.13,0.13}{\textit{#1}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.02,0.16,0.49}{#1}}
+\newcommand{\ImportTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{\textbf{#1}}}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.40,0.40,0.40}{#1}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.74,0.48,0.00}{#1}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.73,0.40,0.53}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.10,0.09,0.49}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\usepackage{graphicx}
+\makeatletter
+\def\maxwidth{\ifdim\Gin@nat@width>\linewidth\linewidth\else\Gin@nat@width\fi}
+\def\maxheight{\ifdim\Gin@nat@height>\textheight\textheight\else\Gin@nat@height\fi}
+\makeatother
+% Scale images if necessary, so that they will not overflow the page
+% margins by default, and it is still possible to overwrite the defaults
+% using explicit options in \includegraphics[width, height, ...]{}
+\setkeys{Gin}{width=\maxwidth,height=\maxheight,keepaspectratio}
+% Set default figure placement to htbp
+\makeatletter
+\def\fps@figure{htbp}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\author{}
+\date{}
+
+\begin{document}
+
+\section{TUGAS 6 EULER MATH TOOLBOX (EMT) ---
+KALKULUS}\label{tugas-6-euler-math-toolbox-emt-kalkulus}
+
+\section{I. PENDAHULUAN}\label{i.-pendahuluan}
+
+Euler Math Toolbox (EMT) membantu mempelajari kalkulus melalui evaluasi
+numerik, manipulasi simbolik Maxima, serta visualisasi grafik. Praktikum
+ini membahas fungsi, limit, turunan, integral dan aplikasinya, barisan,
+deret, serta pendekatan Taylor. Tujuannya adalah menghubungkan teori
+dengan hasil komputasi dan memahami keterbatasan metode numerik maupun
+simbolik.
+
+\section{II. PEMBAHASAN}\label{ii.-pembahasan}
+
+\subsection{2.1 Landasan teori dan latihan
+tambahan}\label{landasan-teori-dan-latihan-tambahan}
+
+\subsubsection{Fungsi}\label{fungsi}
+
+\[f:A \rightarrow B\]
+
+\paragraph{1. Polinomial}\label{polinomial}
+
+\[f(x) = x^{3} - 2x + 1\]
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}function f(x) \&= x\^{}3{-}2*x+1}
+\NormalTok{\textgreater{}f(0)}
+\NormalTok{\textgreater{}f(0:2)}
+\NormalTok{\textgreater{}plot2d("f(x)",{-}3,3):}
+\end{Highlighting}
+\end{Shaded}
+
+\[\lbrack 1,0,5\rbrack\]
+
+Evaluasi vektor memberikan nilai fungsi pada setiap anggota input.
+Grafik memperlihatkan karakteristik fungsi pada interval yang dipilih.
+
+\includegraphics[width=5.1in,height=2.38in]{./media/image1.png}
+
+\emph{Grafik tambahan: Fungsi --- Polinomial (Python).}
+
+\paragraph{2. Rasional}\label{rasional}
+
+\[f(x) = \frac{1}{x + 1}\]
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}function f(x) \&= 1/(x+1)}
+\NormalTok{\textgreater{}f(0)}
+\NormalTok{\textgreater{}f(0:2)}
+\NormalTok{\textgreater{}plot2d("f(x)",0,5):}
+\end{Highlighting}
+\end{Shaded}
+
+\[\left\lbrack 1,\frac{1}{2},\frac{1}{3} \right\rbrack\]
+
+Evaluasi vektor memberikan nilai fungsi pada setiap anggota input.
+Grafik memperlihatkan karakteristik fungsi pada interval yang dipilih.
+
+\includegraphics[width=5.1in,height=2.38in]{./media/image2.png}
+
+\emph{Grafik tambahan: Fungsi --- Rasional (Python).}
+
+\paragraph{3. Trigonometri}\label{trigonometri}
+
+\[f(x) = sin(x)\]
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}function f(x) \&= sin(x)}
+\NormalTok{\textgreater{}f(0)}
+\NormalTok{\textgreater{}f(0:2)}
+\NormalTok{\textgreater{}plot2d("f(x)",{-}3,3):}
+\end{Highlighting}
+\end{Shaded}
+
+\[\left\lbrack 0,sin(1),sin(2) \right\rbrack\]
+
+Evaluasi vektor memberikan nilai fungsi pada setiap anggota input.
+Grafik memperlihatkan karakteristik fungsi pada interval yang dipilih.
+
+\includegraphics[width=5.1in,height=2.38in]{./media/image3.png}
+
+\emph{Grafik tambahan: Fungsi --- Trigonometri (Python).}
+
+\paragraph{4. Eksponensial}\label{eksponensial}
+
+\[f(x) = e^{x}\]
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}function f(x) \&= exp(x)}
+\NormalTok{\textgreater{}f(0)}
+\NormalTok{\textgreater{}f(0:2)}
+\NormalTok{\textgreater{}plot2d("f(x)",{-}2,3):}
+\end{Highlighting}
+\end{Shaded}
+
+\[\left\lbrack 1,e,e^{2} \right\rbrack\]
+
+Evaluasi vektor memberikan nilai fungsi pada setiap anggota input.
+Grafik memperlihatkan karakteristik fungsi pada interval yang dipilih.
+
+\includegraphics[width=5.1in,height=2.38in]{./media/image4.png}
+
+\emph{Grafik tambahan: Fungsi --- Eksponensial (Python).}
+
+\paragraph{5. Logaritma}\label{logaritma}
+
+\[f(x) = log(x)\]
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}function f(x) \&= log(x)}
+\NormalTok{\textgreater{}f(1)}
+\NormalTok{\textgreater{}f(1:3)}
+\NormalTok{\textgreater{}plot2d("f(x)",0.1,4):}
+\end{Highlighting}
+\end{Shaded}
+
+\[\left\lbrack 0,log(2),log(3) \right\rbrack\]
+
+Evaluasi vektor memberikan nilai fungsi pada setiap anggota input.
+Grafik memperlihatkan karakteristik fungsi pada interval yang dipilih.
+
+\includegraphics[width=5.1in,height=2.38in]{./media/image5.png}
+
+\emph{Grafik tambahan: Fungsi --- Logaritma (Python).}
+
+\subsubsection{Limit}\label{limit}
+
+\[\lim_{x \rightarrow a}f(x) = L\]
+
+\paragraph{1. Polinomial}\label{polinomial-1}
+
+\[f(x) = x^{3} - 2x + 1\]
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}$showev(\textquotesingle{}limit(x\^{}3{-}2*x+1,x,0))}
+\NormalTok{\textgreater{}$showev(\textquotesingle{}limit(x\^{}3{-}2*x+1,x,2))}
+\NormalTok{\textgreater{}$showev(\textquotesingle{}limit(x\^{}3{-}2*x+1,x,inf))}
+\NormalTok{\textgreater{}$showev(\textquotesingle{}limit(x\^{}3{-}2*x+1,x,minf))}
+\NormalTok{\textgreater{}plot2d("x\^{}3{-}2*x+1",{-}3,3):}
+\end{Highlighting}
+\end{Shaded}
+
+\[\lim_{x \rightarrow 0}f(x) = 1,\quad\lim_{x \rightarrow 2}f(x) = 5,\quad\lim_{x \rightarrow \infty}f(x) = \infty\]
+
+Pada titik domain yang kontinu, limit sama dengan nilai substitusi.
+Limit menuju tak hingga menggambarkan perilaku ujung grafik. Limit
+negatif tak hingga untuk logaritma tidak berlaku dalam domain real.
+
+\includegraphics[width=5.1in,height=2.38in]{./media/image1.png}
+
+\emph{Grafik tambahan: Limit --- Polinomial (Python).}
+
+\paragraph{2. Rasional}\label{rasional-1}
+
+\[f(x) = \frac{1}{x + 1}\]
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}$showev(\textquotesingle{}limit(1/(x+1),x,0))}
+\NormalTok{\textgreater{}$showev(\textquotesingle{}limit(1/(x+1),x,2))}
+\NormalTok{\textgreater{}$showev(\textquotesingle{}limit(1/(x+1),x,inf))}
+\NormalTok{\textgreater{}$showev(\textquotesingle{}limit(1/(x+1),x,minf))}
+\NormalTok{\textgreater{}plot2d("1/(x+1)",0,5):}
+\end{Highlighting}
+\end{Shaded}
+
+\[\lim_{x \rightarrow 0}f(x) = 1,\quad\lim_{x \rightarrow 2}f(x) = \frac{1}{3},\quad\lim_{x \rightarrow \infty}f(x) = 0\]
+
+Pada titik domain yang kontinu, limit sama dengan nilai substitusi.
+Limit menuju tak hingga menggambarkan perilaku ujung grafik. Limit
+negatif tak hingga untuk logaritma tidak berlaku dalam domain real.
+
+\includegraphics[width=5.1in,height=2.38in]{./media/image2.png}
+
+\emph{Grafik tambahan: Limit --- Rasional (Python).}
+
+\paragraph{3. Trigonometri}\label{trigonometri-1}
+
+\[f(x) = sin(x)\]
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}$showev(\textquotesingle{}limit(sin(x),x,0))}
+\NormalTok{\textgreater{}$showev(\textquotesingle{}limit(sin(x),x,2))}
+\NormalTok{\textgreater{}$showev(\textquotesingle{}limit(sin(x),x,inf))}
+\NormalTok{\textgreater{}$showev(\textquotesingle{}limit(sin(x),x,minf))}
+\NormalTok{\textgreater{}plot2d("sin(x)",{-}3,3):}
+\end{Highlighting}
+\end{Shaded}
+
+\[\lim_{x \rightarrow 0}f(x) = 0,\quad\lim_{x \rightarrow 2}f(x) = sin(2),\quad\lim_{x \rightarrow \infty}f(x) = \left\langle - 1,1 \right\rangle\]
+
+Pada titik domain yang kontinu, limit sama dengan nilai substitusi.
+Limit menuju tak hingga menggambarkan perilaku ujung grafik. Limit
+negatif tak hingga untuk logaritma tidak berlaku dalam domain real.
+
+\includegraphics[width=5.1in,height=2.38in]{./media/image3.png}
+
+\emph{Grafik tambahan: Limit --- Trigonometri (Python).}
+
+\paragraph{4. Eksponensial}\label{eksponensial-1}
+
+\[f(x) = e^{x}\]
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}$showev(\textquotesingle{}limit(exp(x),x,0))}
+\NormalTok{\textgreater{}$showev(\textquotesingle{}limit(exp(x),x,2))}
+\NormalTok{\textgreater{}$showev(\textquotesingle{}limit(exp(x),x,inf))}
+\NormalTok{\textgreater{}$showev(\textquotesingle{}limit(exp(x),x,minf))}
+\NormalTok{\textgreater{}plot2d("exp(x)",{-}2,3):}
+\end{Highlighting}
+\end{Shaded}
+
+\[\lim_{x \rightarrow 0}f(x) = 1,\quad\lim_{x \rightarrow 2}f(x) = e^{2},\quad\lim_{x \rightarrow \infty}f(x) = \infty\]
+
+Pada titik domain yang kontinu, limit sama dengan nilai substitusi.
+Limit menuju tak hingga menggambarkan perilaku ujung grafik. Limit
+negatif tak hingga untuk logaritma tidak berlaku dalam domain real.
+
+\includegraphics[width=5.1in,height=2.38in]{./media/image4.png}
+
+\emph{Grafik tambahan: Limit --- Eksponensial (Python).}
+
+\paragraph{5. Logaritma}\label{logaritma-1}
+
+\[f(x) = log(x)\]
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}$showev(\textquotesingle{}limit(log(x),x,1))}
+\NormalTok{\textgreater{}$showev(\textquotesingle{}limit(log(x),x,3))}
+\NormalTok{\textgreater{}$showev(\textquotesingle{}limit(log(x),x,inf))}
+\NormalTok{\textgreater{}$showev(\textquotesingle{}limit(log(x),x,minf))}
+\NormalTok{\textgreater{}plot2d("log(x)",0.1,4):}
+\end{Highlighting}
+\end{Shaded}
+
+\[\lim_{x \rightarrow 1}f(x) = 0,\quad\lim_{x \rightarrow 3}f(x) = log(3),\quad\lim_{x \rightarrow \infty}f(x) = \infty\]
+
+Pada titik domain yang kontinu, limit sama dengan nilai substitusi.
+Limit menuju tak hingga menggambarkan perilaku ujung grafik. Limit
+negatif tak hingga untuk logaritma tidak berlaku dalam domain real.
+
+\includegraphics[width=5.1in,height=2.38in]{./media/image5.png}
+
+\emph{Grafik tambahan: Limit --- Logaritma (Python).}
+
+\subsubsection{Turunan}\label{turunan}
+
+\[f'(x) = \lim_{h \rightarrow 0}\frac{f(x + h) - f(x)}{h}\]
+
+\paragraph{1. Polinomial}\label{polinomial-2}
+
+\[f(x) = x^{3} - 2x + 1\]
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}function f(x) \&= x\^{}3{-}2*x+1}
+\NormalTok{\textgreater{}$showev(\textquotesingle{}limit((f(x+h){-}f(x))/h,h,0))}
+\NormalTok{\textgreater{}$diff(f(x),x)}
+\NormalTok{\textgreater{}function df(x) \&= diff(f(x),x)}
+\NormalTok{\textgreater{}plot2d(["f(x)","df(x)"],{-}3,3):}
+\end{Highlighting}
+\end{Shaded}
+
+\[\frac{f(x + h) - f(x)}{h} = \frac{- 2h - x^{3} + (h + x)^{3}}{h}\]
+
+\[f'(x) = 3x^{2} - 2\]
+
+Limit hasil bagi selisih memberikan gradien sesaat; perintah diff
+simbolik memberikan hasil yang sama pada domain diferensiabilitas.
+
+\includegraphics[width=5.1in,height=2.38in]{./media/image6.png}
+
+\emph{Grafik tambahan: Turunan --- Polinomial (Python).}
+
+\paragraph{2. Rasional}\label{rasional-2}
+
+\[f(x) = \frac{1}{x + 1}\]
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}function f(x) \&= 1/(x+1)}
+\NormalTok{\textgreater{}$showev(\textquotesingle{}limit((f(x+h){-}f(x))/h,h,0))}
+\NormalTok{\textgreater{}$diff(f(x),x)}
+\NormalTok{\textgreater{}function df(x) \&= diff(f(x),x)}
+\NormalTok{\textgreater{}plot2d(["f(x)","df(x)"],0,5):}
+\end{Highlighting}
+\end{Shaded}
+
+\[\frac{f(x + h) - f(x)}{h} = - \frac{1}{(x + 1)(h + x + 1)}\]
+
+\[f'(x) = - \frac{1}{(x + 1)^{2}}\]
+
+Limit hasil bagi selisih memberikan gradien sesaat; perintah diff
+simbolik memberikan hasil yang sama pada domain diferensiabilitas.
+
+\includegraphics[width=5.1in,height=2.38in]{./media/image7.png}
+
+\emph{Grafik tambahan: Turunan --- Rasional (Python).}
+
+\paragraph{3. Trigonometri}\label{trigonometri-2}
+
+\[f(x) = sin(x)\]
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}function f(x) \&= sin(x)}
+\NormalTok{\textgreater{}$showev(\textquotesingle{}limit((f(x+h){-}f(x))/h,h,0))}
+\NormalTok{\textgreater{}$diff(f(x),x)}
+\NormalTok{\textgreater{}function df(x) \&= diff(f(x),x)}
+\NormalTok{\textgreater{}plot2d(["f(x)","df(x)"],{-}3,3):}
+\end{Highlighting}
+\end{Shaded}
+
+\[\frac{f(x + h) - f(x)}{h} = \frac{- sin(x) + sin(h + x)}{h}\]
+
+\[f'(x) = cos(x)\]
+
+Limit hasil bagi selisih memberikan gradien sesaat; perintah diff
+simbolik memberikan hasil yang sama pada domain diferensiabilitas.
+
+\includegraphics[width=5.1in,height=2.38in]{./media/image8.png}
+
+\emph{Grafik tambahan: Turunan --- Trigonometri (Python).}
+
+\paragraph{4. Eksponensial}\label{eksponensial-2}
+
+\[f(x) = e^{x}\]
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}function f(x) \&= exp(x)}
+\NormalTok{\textgreater{}$showev(\textquotesingle{}limit((f(x+h){-}f(x))/h,h,0))}
+\NormalTok{\textgreater{}$diff(f(x),x)}
+\NormalTok{\textgreater{}function df(x) \&= diff(f(x),x)}
+\NormalTok{\textgreater{}plot2d(["f(x)","df(x)"],{-}2,3):}
+\end{Highlighting}
+\end{Shaded}
+
+\[\frac{f(x + h) - f(x)}{h} = \frac{- e^{x} + e^{h + x}}{h}\]
+
+\[f'(x) = e^{x}\]
+
+Limit hasil bagi selisih memberikan gradien sesaat; perintah diff
+simbolik memberikan hasil yang sama pada domain diferensiabilitas.
+
+\includegraphics[width=5.1in,height=2.38in]{./media/image9.png}
+
+\emph{Grafik tambahan: Turunan --- Eksponensial (Python).}
+
+\paragraph{5. Logaritma}\label{logaritma-2}
+
+\[f(x) = log(x)\]
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}function f(x) \&= log(x)}
+\NormalTok{\textgreater{}$showev(\textquotesingle{}limit((f(x+h){-}f(x))/h,h,0))}
+\NormalTok{\textgreater{}$diff(f(x),x)}
+\NormalTok{\textgreater{}function df(x) \&= diff(f(x),x)}
+\NormalTok{\textgreater{}plot2d(["f(x)","df(x)"],0.1,4):}
+\end{Highlighting}
+\end{Shaded}
+
+\[\frac{f(x + h) - f(x)}{h} = \frac{- log(x) + log(h + x)}{h}\]
+
+\[f'(x) = \frac{1}{x}\]
+
+Limit hasil bagi selisih memberikan gradien sesaat; perintah diff
+simbolik memberikan hasil yang sama pada domain diferensiabilitas.
+
+\includegraphics[width=5.1in,height=2.38in]{./media/image10.png}
+
+\emph{Grafik tambahan: Turunan --- Logaritma (Python).}
+
+\subsubsection{Integral}\label{integral}
+
+\[\int_{a}^{b}f(x)\, dx = F(b) - F(a),\quad F' = f\]
+
+\paragraph{1. Polinomial}\label{polinomial-3}
+
+\[f(x) = x^{3} - 2x + 1\]
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}$showev(\textquotesingle{}integrate(x\^{}3{-}2*x+1,x))}
+\NormalTok{\textgreater{}$showev(\textquotesingle{}integrate(x\^{}3{-}2*x+1,x,0,2))}
+\NormalTok{\textgreater{}plot2d("x\^{}3{-}2*x+1",{-}3,3):}
+\end{Highlighting}
+\end{Shaded}
+
+\[\int f(x)\, dx = \frac{x^{4}}{4} - x^{2} + x + C\]
+
+\[\int_{0}^{2}f(x)\, dx = 2\]
+
+Antiturunan dievaluasi pada batas atas dan bawah. Arsiran menunjukkan
+daerah integrasi; nilai integral merupakan luas bertanda.
+
+\includegraphics[width=5.1in,height=2.38in]{./media/image11.png}
+
+\emph{Grafik tambahan: Integral --- Polinomial (Python).}
+
+\paragraph{2. Rasional}\label{rasional-3}
+
+\[f(x) = \frac{1}{x + 1}\]
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}$showev(\textquotesingle{}integrate(1/(x+1),x))}
+\NormalTok{\textgreater{}$showev(\textquotesingle{}integrate(1/(x+1),x,0,2))}
+\NormalTok{\textgreater{}plot2d("1/(x+1)",0,5):}
+\end{Highlighting}
+\end{Shaded}
+
+\[\int f(x)\, dx = log(x + 1) + C\]
+
+\[\int_{0}^{2}f(x)\, dx = log(3)\]
+
+Antiturunan dievaluasi pada batas atas dan bawah. Arsiran menunjukkan
+daerah integrasi; nilai integral merupakan luas bertanda.
+
+\includegraphics[width=5.1in,height=2.38in]{./media/image12.png}
+
+\emph{Grafik tambahan: Integral --- Rasional (Python).}
+
+\paragraph{3. Trigonometri}\label{trigonometri-3}
+
+\[f(x) = sin(x)\]
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}$showev(\textquotesingle{}integrate(sin(x),x))}
+\NormalTok{\textgreater{}$showev(\textquotesingle{}integrate(sin(x),x,0,2))}
+\NormalTok{\textgreater{}plot2d("sin(x)",{-}3,3):}
+\end{Highlighting}
+\end{Shaded}
+
+\[\int f(x)\, dx = - cos(x) + C\]
+
+\[\int_{0}^{2}f(x)\, dx = 1 - cos(2)\]
+
+Antiturunan dievaluasi pada batas atas dan bawah. Arsiran menunjukkan
+daerah integrasi; nilai integral merupakan luas bertanda.
+
+\includegraphics[width=5.1in,height=2.38in]{./media/image13.png}
+
+\emph{Grafik tambahan: Integral --- Trigonometri (Python).}
+
+\paragraph{4. Eksponensial}\label{eksponensial-3}
+
+\[f(x) = e^{x}\]
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}$showev(\textquotesingle{}integrate(exp(x),x))}
+\NormalTok{\textgreater{}$showev(\textquotesingle{}integrate(exp(x),x,0,2))}
+\NormalTok{\textgreater{}plot2d("exp(x)",{-}2,3):}
+\end{Highlighting}
+\end{Shaded}
+
+\[\int f(x)\, dx = e^{x} + C\]
+
+\[\int_{0}^{2}f(x)\, dx = - 1 + e^{2}\]
+
+Antiturunan dievaluasi pada batas atas dan bawah. Arsiran menunjukkan
+daerah integrasi; nilai integral merupakan luas bertanda.
+
+\includegraphics[width=5.1in,height=2.38in]{./media/image14.png}
+
+\emph{Grafik tambahan: Integral --- Eksponensial (Python).}
+
+\paragraph{5. Logaritma}\label{logaritma-3}
+
+\[f(x) = log(x)\]
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}$showev(\textquotesingle{}integrate(log(x),x))}
+\NormalTok{\textgreater{}$showev(\textquotesingle{}integrate(log(x),x,1,3))}
+\NormalTok{\textgreater{}plot2d("log(x)",0.1,4):}
+\end{Highlighting}
+\end{Shaded}
+
+\[\int f(x)\, dx = x\log(x) - x + C\]
+
+\[\int_{1}^{3}f(x)\, dx = - 2 + 3\log(3)\]
+
+Antiturunan dievaluasi pada batas atas dan bawah. Arsiran menunjukkan
+daerah integrasi; nilai integral merupakan luas bertanda.
+
+\includegraphics[width=5.1in,height=2.38in]{./media/image15.png}
+
+\emph{Grafik tambahan: Integral --- Logaritma (Python).}
+
+\subsubsection{Komposisi dan fungsi dua
+variabel}\label{komposisi-dan-fungsi-dua-variabel}
+
+\[(f \circ g)(x) = f\left( g(x) \right),\quad f(x) = x^{2},\quad g(x) = x + 1\]
+
+\[(f \circ g)(x) = (x + 1)^{2},\quad(g \circ f)(x) = x^{2} + 1\]
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}function f(x) := x\^{}2}
+\NormalTok{\textgreater{}function g(x) := x+1}
+\NormalTok{\textgreater{}plot2d(["f(x)","g(x)","f(g(x))","g(f(x))"],{-}3,3):}
+\NormalTok{\textgreater{}function z(x,y) := x\^{}2+y\^{}2}
+\NormalTok{\textgreater{}z(1,2)}
+\NormalTok{\textgreater{}z(0:3,2)}
+\NormalTok{\textgreater{}plot3d("x\^{}2+y\^{}2",{-}2,2,{-}2,2):}
+\end{Highlighting}
+\end{Shaded}
+
+\[z(1,2) = 5,\quad z\left( \lbrack 0,1,2,3\rbrack,2 \right) = \lbrack 4,5,8,13\rbrack\]
+
+\includegraphics[width=5.1in,height=2.55in]{./media/image16.png}
+
+\emph{Komposisi fungsi (Python).}
+
+\includegraphics[width=5.1in,height=2.55in]{./media/image17.png}
+
+\emph{Paraboloid dua variabel (Python).}
+
+\subsubsection{Integral non-elementer}\label{integral-non-elementer}
+
+\[\int_{0}^{1}e^{- x^{2}}\, dx \approx 0.7468241328\]
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}function f(x) := exp({-}x\^{}2)}
+\NormalTok{\textgreater{}integrate(f,0,1)}
+\end{Highlighting}
+\end{Shaded}
+
+\includegraphics[width=5.1in,height=2.295in]{./media/image18.png}
+
+\emph{Daerah integrasi numerik (Python).}
+
+Antiturunan tidak elementer; kuadratur numerik memberikan hampiran
+integral tentu.
+
+\[\int_{0}^{1}\sin\left( x^{2} \right)\, dx \approx 0.3102683017\]
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}function f(x) := sin(x\^{}2)}
+\NormalTok{\textgreater{}integrate(f,0,1)}
+\end{Highlighting}
+\end{Shaded}
+
+\includegraphics[width=5.1in,height=2.295in]{./media/image19.png}
+
+\emph{Daerah integrasi numerik (Python).}
+
+Antiturunan tidak elementer; kuadratur numerik memberikan hampiran
+integral tentu.
+
+\[\int_{0}^{1}e^{x^{2}}\, dx \approx 1.4626517459\]
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}function f(x) := exp(x\^{}2)}
+\NormalTok{\textgreater{}integrate(f,0,1)}
+\end{Highlighting}
+\end{Shaded}
+
+\includegraphics[width=5.1in,height=2.295in]{./media/image20.png}
+
+\emph{Daerah integrasi numerik (Python).}
+
+Antiturunan tidak elementer; kuadratur numerik memberikan hampiran
+integral tentu.
+
+\subsubsection{Aplikasi integral, kurvatur, barisan dan
+deret}\label{aplikasi-integral-kurvatur-barisan-dan-deret}
+
+\paragraph{Luas}\label{luas}
+
+\[\int_{0}^{1}\left( x - x^{2} \right)\, dx = \frac{1}{6}\]
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}$showev(\textquotesingle{}integrate(x{-}x\^{}2,x,0,1))}
+\end{Highlighting}
+\end{Shaded}
+
+Kurva atas adalah y=x pada interval tersebut.
+
+\paragraph{Panjang kurva}\label{panjang-kurva}
+
+\[\int_{0}^{3}\sqrt{1 + 2^{2}}\, dx = 3\sqrt{5}\]
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}$showev(\textquotesingle{}integrate(sqrt(5),x,0,3))}
+\end{Highlighting}
+\end{Shaded}
+
+Panjang garis sama dengan jarak kedua ujung.
+
+\paragraph{Kurvatur}\label{kurvatur}
+
+\[\kappa = \frac{|f''|}{\left( 1 + (f')^{2} \right)^{3/2}},\quad\kappa_{lingkaran} = 1/r\]
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}$1/4}
+\end{Highlighting}
+\end{Shaded}
+
+Lingkaran berjari-jari 4 memiliki kelengkungan 1/4.
+
+\paragraph{Barisan}\label{barisan}
+
+\[\lim_{n \rightarrow \infty}\frac{2n + 1}{n + 3} = 2\]
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}$showev(\textquotesingle{}limit((2*n+1)/(n+3),n,inf))}
+\end{Highlighting}
+\end{Shaded}
+
+Pembagian dengan n menunjukkan limit rasio koefisien utama.
+
+\paragraph{Deret}\label{deret}
+
+\[\sum_{n = 0}^{\infty}(1/3)^{n} = 3/2\]
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}$ev(sum((1/3)\^{}n,n,0,inf),simpsum=true)}
+\end{Highlighting}
+\end{Shaded}
+
+Rasio 1/3 memiliki nilai mutlak kurang dari satu.
+
+\paragraph{Taylor}\label{taylor}
+
+\[\sin x \approx x - \frac{x^{3}}{6} + \frac{x^{5}}{120}\]
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}$taylor(sin(x),x,0,5)}
+\end{Highlighting}
+\end{Shaded}
+
+Polinomial Maclaurin mendekati sinus di sekitar nol.
+
+\subsubsection{Eksplorasi ketelitian
+numerik}\label{eksplorasi-ketelitian-numerik}
+
+\[\Delta x = \pi/n,\quad I_{n} = \Delta x\sum_{k = 1}^{n}e^{- (k\Delta x)^{2}}\]
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}n=1000; h=pi/n; t=(1:n)*h; h*sum(exp({-}t\^{}2))}
+\end{Highlighting}
+\end{Shaded}
+
+n = 32: hampiran 0.8371339533.
+
+n = 315: hampiran 0.8812326594.
+
+n = 3142: hampiran 0.8857191498.
+
+\[L = \int_{- 1}^{1}\sqrt{1 + 4x^{2}}\, dx = \sqrt{5} + \frac{arsinh(2)}{2}\]
+
+Jarak 0.2: panjang poligon 2.9519195703.
+
+Jarak 0.1: panjang poligon 2.9563947950.
+
+Jarak 0.05: panjang poligon 2.9575130241.
+
+Jarak 0.01: panjang poligon 2.9578708079.
+
+Hampiran panjang poligon meningkat menuju panjang eksak 2,9578857151.
+Untuk Gaussian, nilai eksak dapat dinyatakan dengan erf; tidak tepat
+menyatakan bahwa antiturunannya tidak ada.
+
+\subsection{2.2 Analisis perintah notebook secara
+berurutan}\label{analisis-perintah-notebook-secara-berurutan}
+
+Bagian berikut mencatat perintah asli yang tidak kosong, hasil tersimpan
+yang tersedia, serta catatan interpretasi. Perintah yang tidak memiliki
+keluaran tersimpan harus diverifikasi di EMT. Rumus keluaran LaTeX
+ditampilkan sebagai persamaan Word.
+
+\subsubsection{Mendefinisikan Fungsi}\label{mendefinisikan-fungsi}
+
+\textbf{Perintah 1.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}function f(x) := 2*x\^{}2+exp(sin(x)) // fungsi numerik}
+\end{Highlighting}
+\end{Shaded}
+
+Keluaran teks tidak tersimpan; lihat grafik sumber bila perintah
+visualisasi, atau jalankan ulang di EMT.
+
+Catatan: Perintah mendefinisikan fungsi untuk dipakai pada langkah
+berikutnya. Operator := bersifat numerik, \&= simbolik yang dapat
+dievaluasi, dan \&\&= simbolik murni; map mendukung evaluasi vektor.
+
+\textbf{Perintah 2.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}f(0), f(1), f(pi)}
+\NormalTok{1}
+\NormalTok{4.31977682472}
+\NormalTok{20.7392088022}
+\end{Highlighting}
+\end{Shaded}
+
+Catatan: Evaluasi menggunakan definisi dan variabel yang telah dibentuk
+pada langkah sebelumnya. Nilai tersimpan menunjukkan hasil substitusi
+atau keadaan komputasi pada tahap ini.
+
+\textbf{Perintah 3.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}f(a) // tidak dapat dihitung nilainya}
+\NormalTok{Variable or function a not found.}
+\NormalTok{Error in:}
+\NormalTok{f(a) // tidak dapat dihitung nilainya ...}
+\NormalTok{   \^{}}
+\end{Highlighting}
+\end{Shaded}
+
+\[g(x) = \frac{\sqrt{x^{2} - 3x}}{x + 1}.\]
+
+Catatan: Keluaran menunjukkan kegagalan evaluasi. Periksa domain real,
+definisi variabel, atau asumsi simbolik sebelum mengulang perintah.
+
+\textbf{Perintah 4.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}function g(x) := sqrt(x\^{}2{-}3*x)/(x+1)}
+\end{Highlighting}
+\end{Shaded}
+
+Keluaran teks tidak tersimpan; lihat grafik sumber bila perintah
+visualisasi, atau jalankan ulang di EMT.
+
+Catatan: Perintah mendefinisikan fungsi untuk dipakai pada langkah
+berikutnya. Operator := bersifat numerik, \&= simbolik yang dapat
+dievaluasi, dan \&\&= simbolik murni; map mendukung evaluasi vektor.
+
+\textbf{Perintah 5.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}g(3)}
+\NormalTok{0}
+\end{Highlighting}
+\end{Shaded}
+
+Catatan: Evaluasi menggunakan definisi dan variabel yang telah dibentuk
+pada langkah sebelumnya. Nilai tersimpan menunjukkan hasil substitusi
+atau keadaan komputasi pada tahap ini.
+
+\textbf{Perintah 6.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}g(0)}
+\NormalTok{0}
+\end{Highlighting}
+\end{Shaded}
+
+Catatan: Evaluasi menggunakan definisi dan variabel yang telah dibentuk
+pada langkah sebelumnya. Nilai tersimpan menunjukkan hasil substitusi
+atau keadaan komputasi pada tahap ini.
+
+\textbf{Perintah 7.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}g(1) // kompleks, tidak dapat dihitung oleh fungsi numerik}
+\NormalTok{Floating point error!}
+\NormalTok{Error in sqrt}
+\NormalTok{Try "trace errors" to inspect local variables after errors.}
+\NormalTok{g:}
+\NormalTok{    useglobal; return sqrt(x\^{}2{-}3*x)/(x+1)}
+\NormalTok{Error in:}
+\NormalTok{g(1) ...}
+\NormalTok{    \^{}}
+\end{Highlighting}
+\end{Shaded}
+
+Catatan: Keluaran menunjukkan kegagalan evaluasi. Periksa domain real,
+definisi variabel, atau asumsi simbolik sebelum mengulang perintah.
+
+\textbf{Perintah 8.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}f(g(5)) // komposisi fungsi}
+\NormalTok{2.20920171961}
+\end{Highlighting}
+\end{Shaded}
+
+Catatan: Evaluasi menggunakan definisi dan variabel yang telah dibentuk
+pada langkah sebelumnya. Nilai tersimpan menunjukkan hasil substitusi
+atau keadaan komputasi pada tahap ini.
+
+\textbf{Perintah 9.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}g(f(5))}
+\NormalTok{0.950898070639}
+\end{Highlighting}
+\end{Shaded}
+
+Catatan: Evaluasi menggunakan definisi dan variabel yang telah dibentuk
+pada langkah sebelumnya. Nilai tersimpan menunjukkan hasil substitusi
+atau keadaan komputasi pada tahap ini.
+
+\textbf{Perintah 10.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}function h(x) := f(g(x)) // definisi komposisi fungsi }
+\end{Highlighting}
+\end{Shaded}
+
+Keluaran teks tidak tersimpan; lihat grafik sumber bila perintah
+visualisasi, atau jalankan ulang di EMT.
+
+Catatan: Perintah mendefinisikan fungsi untuk dipakai pada langkah
+berikutnya. Operator := bersifat numerik, \&= simbolik yang dapat
+dievaluasi, dan \&\&= simbolik murni; map mendukung evaluasi vektor.
+
+\textbf{Perintah 11.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}h(5) // sama dengan f(g(5))}
+\NormalTok{2.20920171961}
+\end{Highlighting}
+\end{Shaded}
+
+\[h(x) = f\left( g(x) \right)\]
+
+\[u(x) = g\left( f(x) \right)\]
+
+Catatan: Evaluasi menggunakan definisi dan variabel yang telah dibentuk
+pada langkah sebelumnya. Nilai tersimpan menunjukkan hasil substitusi
+atau keadaan komputasi pada tahap ini.
+
+\textbf{Perintah 12.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}f(0:10) // nilai{-}nilai f(0), f(1), f(2), ..., f(10)}
+\NormalTok{[1,  4.31978,  10.4826,  19.1516,  32.4692,  50.3833,  72.7562,  99.929,  130.69,}
+\NormalTok{163.51,  200.58]}
+\end{Highlighting}
+\end{Shaded}
+
+Catatan: Perintah membentuk data atau mengatur parameter perhitungan;
+periksa panjang vektor, batas dan jarak antar elemen.
+
+\textbf{Perintah 13.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}fmap(0:10) // sama dengan f(0:10), berlaku untuk semua fungsi}
+\NormalTok{[1,  4.31978,  10.4826,  19.1516,  32.4692,  50.3833,  72.7562,  99.929,  130.69,}
+\NormalTok{163.51,  200.58]}
+\end{Highlighting}
+\end{Shaded}
+
+Catatan: Perintah membentuk data atau mengatur parameter perhitungan;
+periksa panjang vektor, batas dan jarak antar elemen.
+
+\textbf{Perintah 14.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}gmap(200:210)}
+\NormalTok{[0.987534,  0.987596,  0.987657,  0.987718,  0.987778,  0.987837,  0.987896,  0.987954,  0.988012,  0.988069,  0.988126]}
+\end{Highlighting}
+\end{Shaded}
+
+\[f(x) = \left\{ \begin{matrix}
+x^{3} & x > 0 \\
+x^{2} & x \leq 0.
+\end{matrix} \right.\ \]
+
+Catatan: Perintah membentuk data atau mengatur parameter perhitungan;
+periksa panjang vektor, batas dan jarak antar elemen.
+
+\textbf{Perintah 15.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}function map f(x) ...}
+\NormalTok{  if x\textgreater{}0 then return x\^{}3}
+\NormalTok{  else return x\^{}2}
+\NormalTok{  endif;}
+\NormalTok{endfunction}
+\end{Highlighting}
+\end{Shaded}
+
+Keluaran teks tidak tersimpan; lihat grafik sumber bila perintah
+visualisasi, atau jalankan ulang di EMT.
+
+Catatan: Perintah mendefinisikan fungsi untuk dipakai pada langkah
+berikutnya. Operator := bersifat numerik, \&= simbolik yang dapat
+dievaluasi, dan \&\&= simbolik murni; map mendukung evaluasi vektor.
+
+\textbf{Perintah 16.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}f(1)}
+\NormalTok{1}
+\end{Highlighting}
+\end{Shaded}
+
+Catatan: Evaluasi menggunakan definisi dan variabel yang telah dibentuk
+pada langkah sebelumnya. Nilai tersimpan menunjukkan hasil substitusi
+atau keadaan komputasi pada tahap ini.
+
+\textbf{Perintah 17.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}f({-}2)}
+\NormalTok{4}
+\end{Highlighting}
+\end{Shaded}
+
+Catatan: Evaluasi menggunakan definisi dan variabel yang telah dibentuk
+pada langkah sebelumnya. Nilai tersimpan menunjukkan hasil substitusi
+atau keadaan komputasi pada tahap ini.
+
+\textbf{Perintah 18.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}f({-}5:5)}
+\NormalTok{[25,  16,  9,  4,  1,  0,  1,  8,  27,  64,  125]}
+\end{Highlighting}
+\end{Shaded}
+
+Catatan: Perintah membentuk data atau mengatur parameter perhitungan;
+periksa panjang vektor, batas dan jarak antar elemen.
+
+\textbf{Perintah 19.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}aspect(1.5); plot2d("f(x)",{-}5,5):}
+\end{Highlighting}
+\end{Shaded}
+
+Keluaran teks tidak tersimpan; lihat grafik sumber bila perintah
+visualisasi, atau jalankan ulang di EMT.
+
+Catatan: Perintah membentuk visualisasi dari ekspresi atau data yang
+sudah dihitung. Opsi add menumpuk kurva, sedangkan points menandai
+titik; grafik harus diperiksa terhadap domain dan skala.
+
+\textbf{Perintah 20.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}function f(x) \&= 2*E\^{}x // fungsi simbolik}
+\NormalTok{x}
+\NormalTok{                                                                2 E}
+\end{Highlighting}
+\end{Shaded}
+
+Catatan: Perintah mendefinisikan fungsi untuk dipakai pada langkah
+berikutnya. Operator := bersifat numerik, \&= simbolik yang dapat
+dievaluasi, dan \&\&= simbolik murni; map mendukung evaluasi vektor.
+
+\textbf{Perintah 21.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}$f(a) // nilai fungsi secara simbolik}
+\end{Highlighting}
+\end{Shaded}
+
+\[2\, e^{a}\]
+
+Catatan: Evaluasi menggunakan definisi dan variabel yang telah dibentuk
+pada langkah sebelumnya. Nilai tersimpan menunjukkan hasil substitusi
+atau keadaan komputasi pada tahap ini.
+
+\textbf{Perintah 22.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}f(E) // nilai fungsi berupa bilangan desimal}
+\NormalTok{30.308524483}
+\end{Highlighting}
+\end{Shaded}
+
+Catatan: Evaluasi menggunakan definisi dan variabel yang telah dibentuk
+pada langkah sebelumnya. Nilai tersimpan menunjukkan hasil substitusi
+atau keadaan komputasi pada tahap ini.
+
+\textbf{Perintah 23.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}$f(E), $float(\%)}
+\end{Highlighting}
+\end{Shaded}
+
+\[30.30852448295852\]
+
+Catatan: Konversi float menampilkan bentuk desimal dari ekspresi
+simbolik sebelumnya; ketelitian terbatas oleh representasi numerik.
+
+\textbf{Perintah 24.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}function g(x) \&= 3*x+1}
+\NormalTok{3 x + 1}
+\end{Highlighting}
+\end{Shaded}
+
+Catatan: Perintah mendefinisikan fungsi untuk dipakai pada langkah
+berikutnya. Operator := bersifat numerik, \&= simbolik yang dapat
+dievaluasi, dan \&\&= simbolik murni; map mendukung evaluasi vektor.
+
+\textbf{Perintah 25.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}function h(x) \&= f(g(x)) // komposisi fungsi}
+\NormalTok{3 x + 1}
+\NormalTok{                                                             2 E}
+\end{Highlighting}
+\end{Shaded}
+
+Catatan: Perintah mendefinisikan fungsi untuk dipakai pada langkah
+berikutnya. Operator := bersifat numerik, \&= simbolik yang dapat
+dievaluasi, dan \&\&= simbolik murni; map mendukung evaluasi vektor.
+
+\textbf{Perintah 26.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}plot2d("h(x)",{-}1,1):}
+\end{Highlighting}
+\end{Shaded}
+
+Keluaran teks tidak tersimpan; lihat grafik sumber bila perintah
+visualisasi, atau jalankan ulang di EMT.
+
+Catatan: Perintah membentuk visualisasi dari ekspresi atau data yang
+sudah dihitung. Opsi add menumpuk kurva, sedangkan points menandai
+titik; grafik harus diperiksa terhadap domain dan skala.
+
+\subsubsection{Menghitung Limit}\label{menghitung-limit}
+
+\textbf{Perintah 27.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}$showev(\textquotesingle{}limit(sqrt(x\^{}2{-}3*x)/(x+1),x,inf))}
+\end{Highlighting}
+\end{Shaded}
+
+\[\lim_{x \rightarrow \infty}\frac{\sqrt{x^{2} - 3\, x}}{x + 1} = 1\]
+
+Catatan: Nilai limit menggambarkan perilaku fungsi saat variabel
+mendekati titik atau tak hingga, bukan selalu nilai fungsi di titik itu.
+Jika hasil ind, und, atau infinity muncul, periksa osilasi, domain dan
+limit satu sisi.
+
+\textbf{Perintah 28.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}$limit((x\^{}3{-}13*x\^{}2+51*x{-}63)/(x\^{}3{-}4*x\^{}2{-}3*x+18),x,3)}
+\end{Highlighting}
+\end{Shaded}
+
+\[- \frac{4}{5}\]
+
+\[\lim_{x \rightarrow 3}\frac{x^{3} - 13\, x^{2} + 51\, x - 63}{x^{3} - 4\, x^{2} - 3\, x + 18} = - \frac{4}{5}\]
+
+Catatan: Nilai limit menggambarkan perilaku fungsi saat variabel
+mendekati titik atau tak hingga, bukan selalu nilai fungsi di titik itu.
+Jika hasil ind, und, atau infinity muncul, periksa osilasi, domain dan
+limit satu sisi.
+
+\textbf{Perintah 29.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}aspect(1.5); plot2d("(x\^{}3{-}13*x\^{}2+51*x{-}63)/(x\^{}3{-}4*x\^{}2{-}3*x+18)",0,4); plot2d(3,{-}4/5,\textgreater{}points,style="ow",\textgreater{}add):}
+\end{Highlighting}
+\end{Shaded}
+
+Keluaran teks tidak tersimpan; lihat grafik sumber bila perintah
+visualisasi, atau jalankan ulang di EMT.
+
+Catatan: Perintah membentuk visualisasi dari ekspresi atau data yang
+sudah dihitung. Opsi add menumpuk kurva, sedangkan points menandai
+titik; grafik harus diperiksa terhadap domain dan skala.
+
+\textbf{Perintah 30.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}$limit(2*x*sin(x)/(1{-}cos(x)),x,0)}
+\end{Highlighting}
+\end{Shaded}
+
+\[4\]
+
+\[2\,\left( \lim_{x \rightarrow 0}\frac{x\,\sin x}{1 - cosx} \right) = 4\]
+
+Catatan: Nilai limit menggambarkan perilaku fungsi saat variabel
+mendekati titik atau tak hingga, bukan selalu nilai fungsi di titik itu.
+Jika hasil ind, und, atau infinity muncul, periksa osilasi, domain dan
+limit satu sisi.
+
+\textbf{Perintah 31.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}plot2d("2*x*sin(x)/(1{-}cos(x))",{-}pi,pi); plot2d(0,4,\textgreater{}points,style="ow",\textgreater{}add):}
+\end{Highlighting}
+\end{Shaded}
+
+Keluaran teks tidak tersimpan; lihat grafik sumber bila perintah
+visualisasi, atau jalankan ulang di EMT.
+
+Catatan: Perintah membentuk visualisasi dari ekspresi atau data yang
+sudah dihitung. Opsi add menumpuk kurva, sedangkan points menandai
+titik; grafik harus diperiksa terhadap domain dan skala.
+
+\textbf{Perintah 32.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}$limit(cot(7*h)/cot(5*h),h,0)}
+\end{Highlighting}
+\end{Shaded}
+
+\[\frac{5}{7}\]
+
+\[\lim_{h \rightarrow 0}\frac{\cot(7\, h)}{\cot(5\, h)} = \frac{5}{7}\]
+
+Catatan: Nilai limit menggambarkan perilaku fungsi saat variabel
+mendekati titik atau tak hingga, bukan selalu nilai fungsi di titik itu.
+Jika hasil ind, und, atau infinity muncul, periksa osilasi, domain dan
+limit satu sisi.
+
+\textbf{Perintah 33.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}plot2d("cot(7*x)/cot(5*x)",{-}0.001,0.001); plot2d(0,5/7,\textgreater{}points,style="ow",\textgreater{}add):}
+\end{Highlighting}
+\end{Shaded}
+
+Keluaran teks tidak tersimpan; lihat grafik sumber bila perintah
+visualisasi, atau jalankan ulang di EMT.
+
+Catatan: Perintah membentuk visualisasi dari ekspresi atau data yang
+sudah dihitung. Opsi add menumpuk kurva, sedangkan points menandai
+titik; grafik harus diperiksa terhadap domain dan skala.
+
+\textbf{Perintah 34.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}$showev(\textquotesingle{}limit(((x/8)\^{}(1/3){-}1)/(x{-}8),x,8))}
+\end{Highlighting}
+\end{Shaded}
+
+\[\lim_{x \rightarrow 8}\frac{\frac{x^{\frac{1}{3}}}{2} - 1}{x - 8} = \frac{1}{24}\]
+
+Catatan: Nilai limit menggambarkan perilaku fungsi saat variabel
+mendekati titik atau tak hingga, bukan selalu nilai fungsi di titik itu.
+Jika hasil ind, und, atau infinity muncul, periksa osilasi, domain dan
+limit satu sisi.
+
+\textbf{Perintah 35.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}$showev(\textquotesingle{}limit(1/(2*x{-}1),x,0))}
+\end{Highlighting}
+\end{Shaded}
+
+\[\lim_{x \rightarrow 0}\frac{1}{2\, x - 1} = - 1\]
+
+Catatan: Nilai limit menggambarkan perilaku fungsi saat variabel
+mendekati titik atau tak hingga, bukan selalu nilai fungsi di titik itu.
+Jika hasil ind, und, atau infinity muncul, periksa osilasi, domain dan
+limit satu sisi.
+
+\textbf{Perintah 36.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}$showev(\textquotesingle{}limit((x\^{}2{-}3*x{-}10)/(x{-}5),x,5))}
+\end{Highlighting}
+\end{Shaded}
+
+\[\lim_{x \rightarrow 5}\frac{x^{2} - 3\, x - 10}{x - 5} = 7\]
+
+Catatan: Nilai limit menggambarkan perilaku fungsi saat variabel
+mendekati titik atau tak hingga, bukan selalu nilai fungsi di titik itu.
+Jika hasil ind, und, atau infinity muncul, periksa osilasi, domain dan
+limit satu sisi.
+
+\textbf{Perintah 37.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}$showev(\textquotesingle{}limit(sqrt(x\^{}2+x){-}x,x,inf))}
+\end{Highlighting}
+\end{Shaded}
+
+\[\lim_{x \rightarrow \infty}\sqrt{x^{2} + x} - x = \frac{1}{2}\]
+
+Catatan: Nilai limit menggambarkan perilaku fungsi saat variabel
+mendekati titik atau tak hingga, bukan selalu nilai fungsi di titik itu.
+Jika hasil ind, und, atau infinity muncul, periksa osilasi, domain dan
+limit satu sisi.
+
+\textbf{Perintah 38.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}$showev(\textquotesingle{}limit(abs(x{-}1)/(x{-}1),x,1,minus))}
+\end{Highlighting}
+\end{Shaded}
+
+\[\lim_{x \uparrow 1}\frac{|x - 1|}{x - 1} = - 1\]
+
+Catatan: Nilai limit menggambarkan perilaku fungsi saat variabel
+mendekati titik atau tak hingga, bukan selalu nilai fungsi di titik itu.
+Jika hasil ind, und, atau infinity muncul, periksa osilasi, domain dan
+limit satu sisi.
+
+\textbf{Perintah 39.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}$showev(\textquotesingle{}limit(sin(x)/x,x,0))}
+\end{Highlighting}
+\end{Shaded}
+
+\[\lim_{x \rightarrow 0}\frac{\sin x}{x} = 1\]
+
+Catatan: Nilai limit menggambarkan perilaku fungsi saat variabel
+mendekati titik atau tak hingga, bukan selalu nilai fungsi di titik itu.
+Jika hasil ind, und, atau infinity muncul, periksa osilasi, domain dan
+limit satu sisi.
+
+\textbf{Perintah 40.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}plot2d("sin(x)/x",{-}pi,pi); plot2d(0,1,\textgreater{}points,style="ow",\textgreater{}add):}
+\end{Highlighting}
+\end{Shaded}
+
+Keluaran teks tidak tersimpan; lihat grafik sumber bila perintah
+visualisasi, atau jalankan ulang di EMT.
+
+Catatan: Perintah membentuk visualisasi dari ekspresi atau data yang
+sudah dihitung. Opsi add menumpuk kurva, sedangkan points menandai
+titik; grafik harus diperiksa terhadap domain dan skala.
+
+\textbf{Perintah 41.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}$showev(\textquotesingle{}limit(sin(x\^{}3)/x,x,0))}
+\end{Highlighting}
+\end{Shaded}
+
+\[\lim_{x \rightarrow 0}\frac{\sin x^{3}}{x} = 0\]
+
+Catatan: Nilai limit menggambarkan perilaku fungsi saat variabel
+mendekati titik atau tak hingga, bukan selalu nilai fungsi di titik itu.
+Jika hasil ind, und, atau infinity muncul, periksa osilasi, domain dan
+limit satu sisi.
+
+\textbf{Perintah 42.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}$showev(\textquotesingle{}limit(log(x), x, minf))}
+\end{Highlighting}
+\end{Shaded}
+
+\$\$\textbackslash lim\_\{x\textbackslash rightarrow
+-\textbackslash infty \}\{\textbackslash log x\}=\{\textbackslash it
+infinity\}\$\$
+
+Catatan: Nilai limit menggambarkan perilaku fungsi saat variabel
+mendekati titik atau tak hingga, bukan selalu nilai fungsi di titik itu.
+Jika hasil ind, und, atau infinity muncul, periksa osilasi, domain dan
+limit satu sisi.
+
+\textbf{Perintah 43.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}$showev(\textquotesingle{}limit(({-}2)\^{}x,x, inf))}
+\end{Highlighting}
+\end{Shaded}
+
+\$\$\textbackslash lim\_\{x\textbackslash rightarrow
+\textbackslash infty
+\}\{\textbackslash left(-2\textbackslash right)\^{}\{x\}\}=\{\textbackslash it
+infinity\}\$\$
+
+Catatan: Nilai limit menggambarkan perilaku fungsi saat variabel
+mendekati titik atau tak hingga, bukan selalu nilai fungsi di titik itu.
+Jika hasil ind, und, atau infinity muncul, periksa osilasi, domain dan
+limit satu sisi.
+
+\textbf{Perintah 44.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}$showev(\textquotesingle{}limit(t{-}sqrt(2{-}t),t,2,minus))}
+\end{Highlighting}
+\end{Shaded}
+
+\[\lim_{t \uparrow 2}t - \sqrt{2 - t} = 2\]
+
+Catatan: Nilai limit menggambarkan perilaku fungsi saat variabel
+mendekati titik atau tak hingga, bukan selalu nilai fungsi di titik itu.
+Jika hasil ind, und, atau infinity muncul, periksa osilasi, domain dan
+limit satu sisi.
+
+\textbf{Perintah 45.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}$showev(\textquotesingle{}limit(t{-}sqrt(2{-}t),t,2,plus))}
+\end{Highlighting}
+\end{Shaded}
+
+\[\lim_{t \downarrow 2}t - \sqrt{2 - t} = 2\]
+
+Catatan: Nilai limit menggambarkan perilaku fungsi saat variabel
+mendekati titik atau tak hingga, bukan selalu nilai fungsi di titik itu.
+Jika hasil ind, und, atau infinity muncul, periksa osilasi, domain dan
+limit satu sisi.
+
+\textbf{Perintah 46.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}$showev(\textquotesingle{}limit(t{-}sqrt(2{-}t),t,5,plus)) // Perhatikan hasilnya}
+\end{Highlighting}
+\end{Shaded}
+
+\[\lim_{t \downarrow 5}t - \sqrt{2 - t} = 5 - \sqrt{3}\, i\]
+
+Catatan: Nilai limit menggambarkan perilaku fungsi saat variabel
+mendekati titik atau tak hingga, bukan selalu nilai fungsi di titik itu.
+Jika hasil ind, und, atau infinity muncul, periksa osilasi, domain dan
+limit satu sisi.
+
+\textbf{Perintah 47.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}plot2d("x{-}sqrt(2{-}x)",0,2):}
+\end{Highlighting}
+\end{Shaded}
+
+Keluaran teks tidak tersimpan; lihat grafik sumber bila perintah
+visualisasi, atau jalankan ulang di EMT.
+
+Catatan: Perintah membentuk visualisasi dari ekspresi atau data yang
+sudah dihitung. Opsi add menumpuk kurva, sedangkan points menandai
+titik; grafik harus diperiksa terhadap domain dan skala.
+
+\textbf{Perintah 48.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}$showev(\textquotesingle{}limit((x\^{}2{-}9)/(2*x\^{}2{-}5*x{-}3),x,3))}
+\end{Highlighting}
+\end{Shaded}
+
+\[\lim_{x \rightarrow 3}\frac{x^{2} - 9}{2\, x^{2} - 5\, x - 3} = \frac{6}{7}\]
+
+Catatan: Nilai limit menggambarkan perilaku fungsi saat variabel
+mendekati titik atau tak hingga, bukan selalu nilai fungsi di titik itu.
+Jika hasil ind, und, atau infinity muncul, periksa osilasi, domain dan
+limit satu sisi.
+
+\textbf{Perintah 49.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}$showev(\textquotesingle{}limit((1{-}cos(x))/x,x,0))}
+\end{Highlighting}
+\end{Shaded}
+
+\[\lim_{x \rightarrow 0}\frac{1 - cosx}{x} = 0\]
+
+Catatan: Nilai limit menggambarkan perilaku fungsi saat variabel
+mendekati titik atau tak hingga, bukan selalu nilai fungsi di titik itu.
+Jika hasil ind, und, atau infinity muncul, periksa osilasi, domain dan
+limit satu sisi.
+
+\textbf{Perintah 50.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}$showev(\textquotesingle{}limit((x\^{}2+abs(x))/(x\^{}2{-}abs(x)),x,0))}
+\end{Highlighting}
+\end{Shaded}
+
+\[\lim_{x \rightarrow 0}\frac{|x| + x^{2}}{x^{2} - |x|} = - 1\]
+
+Catatan: Nilai limit menggambarkan perilaku fungsi saat variabel
+mendekati titik atau tak hingga, bukan selalu nilai fungsi di titik itu.
+Jika hasil ind, und, atau infinity muncul, periksa osilasi, domain dan
+limit satu sisi.
+
+\textbf{Perintah 51.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}$showev(\textquotesingle{}limit((1+1/x)\^{}x,x,inf))}
+\end{Highlighting}
+\end{Shaded}
+
+\[\lim_{x \rightarrow \infty}\left( \frac{1}{x} + 1 \right)^{x} = e\]
+
+Catatan: Nilai limit menggambarkan perilaku fungsi saat variabel
+mendekati titik atau tak hingga, bukan selalu nilai fungsi di titik itu.
+Jika hasil ind, und, atau infinity muncul, periksa osilasi, domain dan
+limit satu sisi.
+
+\textbf{Perintah 52.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}plot2d("(1+1/x)\^{}x",0,1000):}
+\end{Highlighting}
+\end{Shaded}
+
+Keluaran teks tidak tersimpan; lihat grafik sumber bila perintah
+visualisasi, atau jalankan ulang di EMT.
+
+Catatan: Perintah membentuk visualisasi dari ekspresi atau data yang
+sudah dihitung. Opsi add menumpuk kurva, sedangkan points menandai
+titik; grafik harus diperiksa terhadap domain dan skala.
+
+\textbf{Perintah 53.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}$showev(\textquotesingle{}limit((1+k/x)\^{}x,x,inf))}
+\end{Highlighting}
+\end{Shaded}
+
+\[\lim_{x \rightarrow \infty}\left( \frac{k}{x} + 1 \right)^{x} = e^{k}\]
+
+Catatan: Nilai limit menggambarkan perilaku fungsi saat variabel
+mendekati titik atau tak hingga, bukan selalu nilai fungsi di titik itu.
+Jika hasil ind, und, atau infinity muncul, periksa osilasi, domain dan
+limit satu sisi.
+
+\textbf{Perintah 54.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}$showev(\textquotesingle{}limit((1+x)\^{}(1/x),x,0))}
+\end{Highlighting}
+\end{Shaded}
+
+\[\lim_{x \rightarrow 0}(x + 1)^{\frac{1}{x}} = e\]
+
+Catatan: Nilai limit menggambarkan perilaku fungsi saat variabel
+mendekati titik atau tak hingga, bukan selalu nilai fungsi di titik itu.
+Jika hasil ind, und, atau infinity muncul, periksa osilasi, domain dan
+limit satu sisi.
+
+\textbf{Perintah 55.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}$showev(\textquotesingle{}limit((x/(x+k))\^{}x,x,inf))}
+\end{Highlighting}
+\end{Shaded}
+
+\[\lim_{x \rightarrow \infty}\left( \frac{x}{x + k} \right)^{x} = e^{- k}\]
+
+Catatan: Nilai limit menggambarkan perilaku fungsi saat variabel
+mendekati titik atau tak hingga, bukan selalu nilai fungsi di titik itu.
+Jika hasil ind, und, atau infinity muncul, periksa osilasi, domain dan
+limit satu sisi.
+
+\textbf{Perintah 56.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}$showev(\textquotesingle{}limit((E\^{}x{-}E\^{}2)/(x{-}2),x,2))}
+\end{Highlighting}
+\end{Shaded}
+
+\[\lim_{x \rightarrow 2}\frac{e^{x} - e^{2}}{x - 2} = e^{2}\]
+
+Catatan: Nilai limit menggambarkan perilaku fungsi saat variabel
+mendekati titik atau tak hingga, bukan selalu nilai fungsi di titik itu.
+Jika hasil ind, und, atau infinity muncul, periksa osilasi, domain dan
+limit satu sisi.
+
+\textbf{Perintah 57.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}$showev(\textquotesingle{}limit(sin(1/x),x,0))}
+\end{Highlighting}
+\end{Shaded}
+
+\$\$\textbackslash lim\_\{x\textbackslash rightarrow
+0\}\{\textbackslash sin
+\textbackslash left(\textbackslash frac\{1\}\{x\}\textbackslash right)\}=\{\textbackslash it
+ind\}\$\$
+
+Catatan: Nilai limit menggambarkan perilaku fungsi saat variabel
+mendekati titik atau tak hingga, bukan selalu nilai fungsi di titik itu.
+Jika hasil ind, und, atau infinity muncul, periksa osilasi, domain dan
+limit satu sisi.
+
+\textbf{Perintah 58.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}$showev(\textquotesingle{}limit(sin(1/x),x,inf))}
+\end{Highlighting}
+\end{Shaded}
+
+\[\lim_{x \rightarrow \infty}\sin\left( \frac{1}{x} \right) = 0\]
+
+Catatan: Nilai limit menggambarkan perilaku fungsi saat variabel
+mendekati titik atau tak hingga, bukan selalu nilai fungsi di titik itu.
+Jika hasil ind, und, atau infinity muncul, periksa osilasi, domain dan
+limit satu sisi.
+
+\textbf{Perintah 59.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}plot2d("sin(1/x)",{-}0.001,0.001):}
+\end{Highlighting}
+\end{Shaded}
+
+Keluaran teks tidak tersimpan; lihat grafik sumber bila perintah
+visualisasi, atau jalankan ulang di EMT.
+
+Catatan: Perintah membentuk visualisasi dari ekspresi atau data yang
+sudah dihitung. Opsi add menumpuk kurva, sedangkan points menandai
+titik; grafik harus diperiksa terhadap domain dan skala.
+
+\subsubsection{Turunan Fungsi}\label{turunan-fungsi}
+
+\textbf{Perintah 60.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}$showev(\textquotesingle{}limit(((x+h)\^{}2{-}x\^{}2)/h,h,0)) // turunan x\^{}2}
+\end{Highlighting}
+\end{Shaded}
+
+\[\lim_{h \rightarrow 0}\frac{(x + h)^{2} - x^{2}}{h} = 2\, x\]
+
+Catatan: Nilai limit menggambarkan perilaku fungsi saat variabel
+mendekati titik atau tak hingga, bukan selalu nilai fungsi di titik itu.
+Jika hasil ind, und, atau infinity muncul, periksa osilasi, domain dan
+limit satu sisi.
+
+\textbf{Perintah 61.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}p \&= expand((x+h)\^{}2{-}x\^{}2)|simplify; $p //pembilang dijabarkan dan disederhanakan}
+\end{Highlighting}
+\end{Shaded}
+
+\[2\, h\, x + h^{2}\]
+
+Catatan: Manipulasi aljabar mengubah bentuk ekspresi tanpa mengubah
+nilainya pada domain yang sah; bentuk sederhana memudahkan evaluasi.
+
+\textbf{Perintah 62.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}q \&=ratsimp(p/h); $q // ekspresi yang akan dihitung limitnya disederhanakan}
+\end{Highlighting}
+\end{Shaded}
+
+\[2\, x + h\]
+
+Catatan: Manipulasi aljabar mengubah bentuk ekspresi tanpa mengubah
+nilainya pada domain yang sah; bentuk sederhana memudahkan evaluasi.
+
+\textbf{Perintah 63.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}$limit(q,h,0) // nilai limit sebagai turunan}
+\end{Highlighting}
+\end{Shaded}
+
+\[2\, x\]
+
+Catatan: Nilai limit menggambarkan perilaku fungsi saat variabel
+mendekati titik atau tak hingga, bukan selalu nilai fungsi di titik itu.
+Jika hasil ind, und, atau infinity muncul, periksa osilasi, domain dan
+limit satu sisi.
+
+\textbf{Perintah 64.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}$showev(\textquotesingle{}limit(((x+h)\^{}n{-}x\^{}n)/h,h,0)) // turunan x\^{}n}
+\end{Highlighting}
+\end{Shaded}
+
+\[\lim_{h \rightarrow 0}\frac{(x + h)^{n} - x^{n}}{h} = n\, x^{n - 1}\]
+
+Catatan: Nilai limit menggambarkan perilaku fungsi saat variabel
+mendekati titik atau tak hingga, bukan selalu nilai fungsi di titik itu.
+Jika hasil ind, und, atau infinity muncul, periksa osilasi, domain dan
+limit satu sisi.
+
+\textbf{Perintah 65.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}$showev(\textquotesingle{}limit((sin(x+h){-}sin(x))/h,h,0)) // turunan sin(x)}
+\end{Highlighting}
+\end{Shaded}
+
+\[\lim_{h \rightarrow 0}\frac{\sin(x + h) - sinx}{h} = cosx\]
+
+Catatan: Nilai limit menggambarkan perilaku fungsi saat variabel
+mendekati titik atau tak hingga, bukan selalu nilai fungsi di titik itu.
+Jika hasil ind, und, atau infinity muncul, periksa osilasi, domain dan
+limit satu sisi.
+
+\textbf{Perintah 66.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}$showev(\textquotesingle{}limit((log(x+h){-}log(x))/h,h,0)) // turunan log(x)}
+\end{Highlighting}
+\end{Shaded}
+
+\[\lim_{h \rightarrow 0}\frac{\log(x + h) - logx}{h} = \frac{1}{x}\]
+
+Catatan: Nilai limit menggambarkan perilaku fungsi saat variabel
+mendekati titik atau tak hingga, bukan selalu nilai fungsi di titik itu.
+Jika hasil ind, und, atau infinity muncul, periksa osilasi, domain dan
+limit satu sisi.
+
+\textbf{Perintah 67.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}$showev(\textquotesingle{}limit((1/(x+h){-}1/x)/h,h,0)) // turunan 1/x}
+\end{Highlighting}
+\end{Shaded}
+
+\[\lim_{h \rightarrow 0}\frac{\frac{1}{x + h} - \frac{1}{x}}{h} = - \frac{1}{x^{2}}\]
+
+Catatan: Nilai limit menggambarkan perilaku fungsi saat variabel
+mendekati titik atau tak hingga, bukan selalu nilai fungsi di titik itu.
+Jika hasil ind, und, atau infinity muncul, periksa osilasi, domain dan
+limit satu sisi.
+
+\textbf{Perintah 68.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}$showev(\textquotesingle{}limit((E\^{}(x+h){-}E\^{}x)/h,h,0)) // turunan f(x)=e\^{}x}
+\NormalTok{Answering "Is x an integer?" with "integer"}
+\NormalTok{Answering "Is x an integer?" with "integer"}
+\NormalTok{Answering "Is x an integer?" with "integer"}
+\NormalTok{Answering "Is x an integer?" with "integer"}
+\NormalTok{Answering "Is x an integer?" with "integer"}
+\NormalTok{Maxima is asking}
+\NormalTok{Acceptable answers are: yes, y, Y, no, n, N, unknown, uk}
+\NormalTok{Is x an integer?}
+\NormalTok{Use assume!}
+\NormalTok{Error in:}
+\NormalTok{ $showev(\textquotesingle{}limit((E\^{}(x+h){-}E\^{}x)/h,h,0)) // turunan f(x)=e\^{}x ...}
+\NormalTok{                                     \^{}}
+\end{Highlighting}
+\end{Shaded}
+
+\[\lim_{h \rightarrow 0}\frac{e^{x + h} - e^{x}}{h}.\]
+
+Catatan: Keluaran menunjukkan kegagalan evaluasi. Periksa domain real,
+definisi variabel, atau asumsi simbolik sebelum mengulang perintah.
+
+\textbf{Perintah 69.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}$showev(\textquotesingle{}limit((E\^{}h{-}1)/h,h,0))}
+\end{Highlighting}
+\end{Shaded}
+
+\[\lim_{h \rightarrow 0}\frac{e^{h} - 1}{h} = 1\]
+
+Catatan: Nilai limit menggambarkan perilaku fungsi saat variabel
+mendekati titik atau tak hingga, bukan selalu nilai fungsi di titik itu.
+Jika hasil ind, und, atau infinity muncul, periksa osilasi, domain dan
+limit satu sisi.
+
+\textbf{Perintah 70.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}$showev(\textquotesingle{}factor(E\^{}(x+h){-}E\^{}x))}
+\end{Highlighting}
+\end{Shaded}
+
+\$\$\{\textbackslash it
+factor\}\textbackslash left(e\^{}\{x+h\}-e\^{}\{x\}\textbackslash right)=\textbackslash left(e\^{}\{h\}-1\textbackslash right)\textbackslash,e\^{}\{x\}\$\$
+
+Catatan: Manipulasi aljabar mengubah bentuk ekspresi tanpa mengubah
+nilainya pada domain yang sah; bentuk sederhana memudahkan evaluasi.
+
+\textbf{Perintah 71.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}$showev(\textquotesingle{}limit(factor((E\^{}(x+h){-}E\^{}x)/h),h,0)) // turunan f(x)=e\^{}x}
+\end{Highlighting}
+\end{Shaded}
+
+\[\left( \lim_{h \rightarrow 0}\frac{e^{h} - 1}{h} \right)\, e^{x} = e^{x}\]
+
+Catatan: Nilai limit menggambarkan perilaku fungsi saat variabel
+mendekati titik atau tak hingga, bukan selalu nilai fungsi di titik itu.
+Jika hasil ind, und, atau infinity muncul, periksa osilasi, domain dan
+limit satu sisi.
+
+\textbf{Perintah 72.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}function f(x) \&= x\^{}x}
+\NormalTok{x}
+\NormalTok{                                                                 x}
+\end{Highlighting}
+\end{Shaded}
+
+Catatan: Perintah mendefinisikan fungsi untuk dipakai pada langkah
+berikutnya. Operator := bersifat numerik, \&= simbolik yang dapat
+dievaluasi, dan \&\&= simbolik murni; map mendukung evaluasi vektor.
+
+\textbf{Perintah 73.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}$showev(\textquotesingle{}limit(f(x),x,0))}
+\end{Highlighting}
+\end{Shaded}
+
+\[\lim_{x \rightarrow 0}x^{x} = 1\]
+
+\[y = x^{x}.\]
+
+Catatan: Nilai limit menggambarkan perilaku fungsi saat variabel
+mendekati titik atau tak hingga, bukan selalu nilai fungsi di titik itu.
+Jika hasil ind, und, atau infinity muncul, periksa osilasi, domain dan
+limit satu sisi.
+
+\textbf{Perintah 74.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}$showev(\textquotesingle{}limit((f(x+h){-}f(x))/h,h,0)) // turunan f(x)=x\^{}x}
+\end{Highlighting}
+\end{Shaded}
+
+\$\$\textbackslash lim\_\{h\textbackslash rightarrow
+0\}\{\textbackslash frac\{\textbackslash left(x+h\textbackslash right)\^{}\{x+h\}-x\^{}\{x\}\}\{h\}\}=
+\{\textbackslash it infinity\}\$\$
+
+\[\lim_{h \rightarrow 0}\frac{(x + h)^{x + h} - x^{x}}{h}.\]
+
+Catatan: Nilai limit menggambarkan perilaku fungsi saat variabel
+mendekati titik atau tak hingga, bukan selalu nilai fungsi di titik itu.
+Jika hasil ind, und, atau infinity muncul, periksa osilasi, domain dan
+limit satu sisi.
+
+\textbf{Perintah 75.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}\&assume(x\textgreater{}0); $showev(\textquotesingle{}limit((f(x+h){-}f(x))/h,h,0)) // turunan f(x)=x\^{}x}
+\end{Highlighting}
+\end{Shaded}
+
+\[\lim_{h \rightarrow 0}\frac{(x + h)^{x + h} - x^{x}}{h} = x^{x}\,\left( \log x + 1 \right)\]
+
+Catatan: Nilai limit menggambarkan perilaku fungsi saat variabel
+mendekati titik atau tak hingga, bukan selalu nilai fungsi di titik itu.
+Jika hasil ind, und, atau infinity muncul, periksa osilasi, domain dan
+limit satu sisi.
+
+\textbf{Perintah 76.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}\&forget(x\textgreater{}0) // jangan lupa, lupakan asumsi untuk kembali ke semula}
+\NormalTok{[x \textgreater{} 0]}
+\end{Highlighting}
+\end{Shaded}
+
+Catatan: Perintah mengatur keadaan simbolik Maxima. Asumsi membatasi
+domain; penghapusan mencegah pengaruh pada contoh berikutnya.
+
+\textbf{Perintah 77.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}\&forget(x\textless{}0)}
+\NormalTok{[x \textless{} 0]}
+\end{Highlighting}
+\end{Shaded}
+
+Catatan: Perintah mengatur keadaan simbolik Maxima. Asumsi membatasi
+domain; penghapusan mencegah pengaruh pada contoh berikutnya.
+
+\textbf{Perintah 78.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}\&facts()}
+\NormalTok{[]}
+\end{Highlighting}
+\end{Shaded}
+
+Catatan: Perintah mengatur keadaan simbolik Maxima. Asumsi membatasi
+domain; penghapusan mencegah pengaruh pada contoh berikutnya.
+
+\textbf{Perintah 79.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}$showev(\textquotesingle{}limit((asin(x+h){-}asin(x))/h,h,0)) // turunan arcsin(x)}
+\end{Highlighting}
+\end{Shaded}
+
+\[\lim_{h \rightarrow 0}\frac{\arcsin(x + h) - arcsinx}{h} = \frac{1}{\sqrt{1 - x^{2}}}\]
+
+Catatan: Nilai limit menggambarkan perilaku fungsi saat variabel
+mendekati titik atau tak hingga, bukan selalu nilai fungsi di titik itu.
+Jika hasil ind, und, atau infinity muncul, periksa osilasi, domain dan
+limit satu sisi.
+
+\textbf{Perintah 80.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}$showev(\textquotesingle{}limit((tan(x+h){-}tan(x))/h,h,0)) // turunan tan(x)}
+\end{Highlighting}
+\end{Shaded}
+
+\[\lim_{h \rightarrow 0}\frac{\tan(x + h) - tanx}{h} = \frac{1}{\cos^{2}x}\]
+
+Catatan: Nilai limit menggambarkan perilaku fungsi saat variabel
+mendekati titik atau tak hingga, bukan selalu nilai fungsi di titik itu.
+Jika hasil ind, und, atau infinity muncul, periksa osilasi, domain dan
+limit satu sisi.
+
+\textbf{Perintah 81.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}function f(x) \&= sinh(x) // definisikan f(x)=sinh(x)}
+\NormalTok{sinh(x)}
+\end{Highlighting}
+\end{Shaded}
+
+Catatan: Perintah mendefinisikan fungsi untuk dipakai pada langkah
+berikutnya. Operator := bersifat numerik, \&= simbolik yang dapat
+dievaluasi, dan \&\&= simbolik murni; map mendukung evaluasi vektor.
+
+\textbf{Perintah 82.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}function df(x) \&= limit((f(x+h){-}f(x))/h,h,0); $df(x) // df(x) = f\textquotesingle{}(x)}
+\end{Highlighting}
+\end{Shaded}
+
+\[\frac{e^{- x}\,\left( e^{2\, x} + 1 \right)}{2}\]
+
+\[\frac{e^{x} + e^{- x}}{2} = cosh(x).\]
+
+Catatan: Nilai limit menggambarkan perilaku fungsi saat variabel
+mendekati titik atau tak hingga, bukan selalu nilai fungsi di titik itu.
+Jika hasil ind, und, atau infinity muncul, periksa osilasi, domain dan
+limit satu sisi.
+
+\textbf{Perintah 83.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}plot2d(["f(x)","df(x)"],{-}pi,pi,color=[blue,red]):}
+\end{Highlighting}
+\end{Shaded}
+
+Keluaran teks tidak tersimpan; lihat grafik sumber bila perintah
+visualisasi, atau jalankan ulang di EMT.
+
+Catatan: Perintah membentuk visualisasi dari ekspresi atau data yang
+sudah dihitung. Opsi add menumpuk kurva, sedangkan points menandai
+titik; grafik harus diperiksa terhadap domain dan skala.
+
+\textbf{Perintah 84.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}function f(x) \&= sin(3*x\^{}5+7)\^{}2}
+\NormalTok{2    5}
+\NormalTok{                                                          sin (3 x  + 7)}
+\end{Highlighting}
+\end{Shaded}
+
+Catatan: Perintah mendefinisikan fungsi untuk dipakai pada langkah
+berikutnya. Operator := bersifat numerik, \&= simbolik yang dapat
+dievaluasi, dan \&\&= simbolik murni; map mendukung evaluasi vektor.
+
+\textbf{Perintah 85.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}diff(f,3), diffc(f,3)}
+\NormalTok{1198.32948904}
+\NormalTok{1198.72863721}
+\end{Highlighting}
+\end{Shaded}
+
+Catatan: Diferensiasi mengukur laju perubahan; orde turunan dan variabel
+harus sesuai. Turunan numerik dapat memiliki galat pembulatan dan
+pemotongan.
+
+\textbf{Perintah 86.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}$showev(\textquotesingle{}diff(f(x),x))}
+\end{Highlighting}
+\end{Shaded}
+
+\[\frac{d}{d\, x}\,\sin^{2}\left( 3\, x^{5} + 7 \right) = 30\, x^{4}\,\cos\left( 3\, x^{5} + 7 \right)\,\sin\left( 3\, x^{5} + 7 \right)\]
+
+Catatan: Diferensiasi mengukur laju perubahan; orde turunan dan variabel
+harus sesuai. Turunan numerik dapat memiliki galat pembulatan dan
+pemotongan.
+
+\textbf{Perintah 87.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}$\% with x=3}
+\end{Highlighting}
+\end{Shaded}
+
+\$\$\{\textbackslash it
+\textbackslash\%at\}\textbackslash left(\textbackslash frac\{d\}\{d\textbackslash,x\}\textbackslash,\textbackslash sin
+\^{}2\textbackslash left(3\textbackslash,x\^{}5+7\textbackslash right) ,
+x=3 \textbackslash right)=2430\textbackslash,\textbackslash cos
+736\textbackslash,\textbackslash sin 736\$\$
+
+Catatan: Evaluasi menggunakan definisi dan variabel yang telah dibentuk
+pada langkah sebelumnya. Nilai tersimpan menunjukkan hasil substitusi
+atau keadaan komputasi pada tahap ini.
+
+\textbf{Perintah 88.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}$float(\%)}
+\end{Highlighting}
+\end{Shaded}
+
+\$\$\{\textbackslash it
+\textbackslash\%at\}\textbackslash left(\textbackslash frac\{d\}\{d\textbackslash,x\}\textbackslash,\textbackslash sin
+\^{}2\textbackslash left(3.0\textbackslash,x\^{}5+7.0\textbackslash right)
+, x=3.0\textbackslash right)=1198.728637211748\$\$
+
+Catatan: Konversi float menampilkan bentuk desimal dari ekspresi
+simbolik sebelumnya; ketelitian terbatas oleh representasi numerik.
+
+\textbf{Perintah 89.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}plot2d(f,0,3.1):}
+\end{Highlighting}
+\end{Shaded}
+
+Keluaran teks tidak tersimpan; lihat grafik sumber bila perintah
+visualisasi, atau jalankan ulang di EMT.
+
+Catatan: Perintah membentuk visualisasi dari ekspresi atau data yang
+sudah dihitung. Opsi add menumpuk kurva, sedangkan points menandai
+titik; grafik harus diperiksa terhadap domain dan skala.
+
+\textbf{Perintah 90.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}function f(x) \&=5*cos(2*x){-}2*x*sin(2*x) // mendifinisikan fungsi f}
+\NormalTok{5 cos(2 x) {-} 2 x sin(2 x)}
+\end{Highlighting}
+\end{Shaded}
+
+Catatan: Perintah mendefinisikan fungsi untuk dipakai pada langkah
+berikutnya. Operator := bersifat numerik, \&= simbolik yang dapat
+dievaluasi, dan \&\&= simbolik murni; map mendukung evaluasi vektor.
+
+\textbf{Perintah 91.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}function df(x) \&=diff(f(x),x) // fd(x) = f\textquotesingle{}(x)}
+\NormalTok{({-} 12 sin(2 x)) {-} 4 x cos(2 x)}
+\end{Highlighting}
+\end{Shaded}
+
+Catatan: Diferensiasi mengukur laju perubahan; orde turunan dan variabel
+harus sesuai. Turunan numerik dapat memiliki galat pembulatan dan
+pemotongan.
+
+\textbf{Perintah 92.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}$\textquotesingle{}f(1)=f(1), $float(f(1)), $\textquotesingle{}f(2)=f(2), $float(f(2)) // nilai f(1) dan f(2)}
+\end{Highlighting}
+\end{Shaded}
+
+\[- 0.2410081230863468\]
+
+Catatan: Konversi float menampilkan bentuk desimal dari ekspresi
+simbolik sebelumnya; ketelitian terbatas oleh representasi numerik.
+
+\textbf{Perintah 93.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}xp=solve("df(x)",1,2,0) // solusi f\textquotesingle{}(x)=0 pada interval [1, 2]}
+\NormalTok{1.35822987384}
+\end{Highlighting}
+\end{Shaded}
+
+Catatan: Perintah mencari akar persamaan. Hasil perlu disubstitusikan
+kembali dan dipilih sesuai interval atau domain persoalan.
+
+\textbf{Perintah 94.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}df(xp), f(xp) // cek bahwa f\textquotesingle{}(xp)=0 dan nilai ekstrim di titik tersebut}
+\NormalTok{0}
+\NormalTok{{-}5.67530133759}
+\end{Highlighting}
+\end{Shaded}
+
+Catatan: Evaluasi menggunakan definisi dan variabel yang telah dibentuk
+pada langkah sebelumnya. Nilai tersimpan menunjukkan hasil substitusi
+atau keadaan komputasi pada tahap ini.
+
+\textbf{Perintah 95.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}plot2d(["f(x)","df(x)"],0,2*pi,color=[blue,red]): //grafik fungsi dan turunannya}
+\end{Highlighting}
+\end{Shaded}
+
+Keluaran teks tidak tersimpan; lihat grafik sumber bila perintah
+visualisasi, atau jalankan ulang di EMT.
+
+Catatan: Perintah membentuk visualisasi dari ekspresi atau data yang
+sudah dihitung. Opsi add menumpuk kurva, sedangkan points menandai
+titik; grafik harus diperiksa terhadap domain dan skala.
+
+\subsubsection{Integral}\label{integral-1}
+
+\textbf{Perintah 96.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}$showev(\textquotesingle{}integrate(x\^{}n,x))}
+\NormalTok{Answering "Is n equal to {-}1?" with "no"}
+\end{Highlighting}
+\end{Shaded}
+
+\[\int x^{n}\mspace{6mu} dx = \frac{x^{n + 1}}{n + 1}\]
+
+Catatan: Integrasi simbolik menghasilkan bentuk eksak jika tersedia;
+integrasi numerik memberikan hampiran. Untuk integral tentu, batas dan
+tanda integran menentukan hasil; keluaran yang masih berupa integral
+bukan bukti divergensi.
+
+\textbf{Perintah 97.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}$showev(\textquotesingle{}integrate(1/(1+x),x))}
+\end{Highlighting}
+\end{Shaded}
+
+\[\int\frac{1}{x + 1}\mspace{6mu} dx = log(x + 1)\]
+
+Catatan: Integrasi simbolik menghasilkan bentuk eksak jika tersedia;
+integrasi numerik memberikan hampiran. Untuk integral tentu, batas dan
+tanda integran menentukan hasil; keluaran yang masih berupa integral
+bukan bukti divergensi.
+
+\textbf{Perintah 98.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}$showev(\textquotesingle{}integrate(1/(1+x\^{}2),x))}
+\end{Highlighting}
+\end{Shaded}
+
+\[\int\frac{1}{x^{2} + 1}\mspace{6mu} dx = arctanx\]
+
+Catatan: Integrasi simbolik menghasilkan bentuk eksak jika tersedia;
+integrasi numerik memberikan hampiran. Untuk integral tentu, batas dan
+tanda integran menentukan hasil; keluaran yang masih berupa integral
+bukan bukti divergensi.
+
+\textbf{Perintah 99.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}$showev(\textquotesingle{}integrate(1/sqrt(1{-}x\^{}2),x))}
+\end{Highlighting}
+\end{Shaded}
+
+\[\int\frac{1}{\sqrt{1 - x^{2}}}\mspace{6mu} dx = arcsinx\]
+
+Catatan: Integrasi simbolik menghasilkan bentuk eksak jika tersedia;
+integrasi numerik memberikan hampiran. Untuk integral tentu, batas dan
+tanda integran menentukan hasil; keluaran yang masih berupa integral
+bukan bukti divergensi.
+
+\textbf{Perintah 100.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}$showev(\textquotesingle{}integrate(sin(x),x,0,pi))}
+\end{Highlighting}
+\end{Shaded}
+
+\[\int_{0}^{\pi}{\sin x\mspace{6mu} dx} = 2\]
+
+Catatan: Integrasi simbolik menghasilkan bentuk eksak jika tersedia;
+integrasi numerik memberikan hampiran. Untuk integral tentu, batas dan
+tanda integran menentukan hasil; keluaran yang masih berupa integral
+bukan bukti divergensi.
+
+\textbf{Perintah 101.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}plot2d("sin(x)",0,2*pi):}
+\end{Highlighting}
+\end{Shaded}
+
+Keluaran teks tidak tersimpan; lihat grafik sumber bila perintah
+visualisasi, atau jalankan ulang di EMT.
+
+Catatan: Perintah membentuk visualisasi dari ekspresi atau data yang
+sudah dihitung. Opsi add menumpuk kurva, sedangkan points menandai
+titik; grafik harus diperiksa terhadap domain dan skala.
+
+\textbf{Perintah 102.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}$showev(\textquotesingle{}integrate(sin(x),x,a,b))}
+\end{Highlighting}
+\end{Shaded}
+
+\[\int_{a}^{b}{\sin x\mspace{6mu} dx} = cosa - cosb\]
+
+Catatan: Integrasi simbolik menghasilkan bentuk eksak jika tersedia;
+integrasi numerik memberikan hampiran. Untuk integral tentu, batas dan
+tanda integran menentukan hasil; keluaran yang masih berupa integral
+bukan bukti divergensi.
+
+\textbf{Perintah 103.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}$showev(\textquotesingle{}integrate(x\^{}n,x,a,b))}
+\NormalTok{Answering "Is n positive, negative or zero?" with "positive"}
+\end{Highlighting}
+\end{Shaded}
+
+\[\int_{a}^{b}{x^{n}\mspace{6mu} dx} = \frac{b^{n + 1}}{n + 1} - \frac{a^{n + 1}}{n + 1}\]
+
+Catatan: Integrasi simbolik menghasilkan bentuk eksak jika tersedia;
+integrasi numerik memberikan hampiran. Untuk integral tentu, batas dan
+tanda integran menentukan hasil; keluaran yang masih berupa integral
+bukan bukti divergensi.
+
+\textbf{Perintah 104.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}$showev(\textquotesingle{}integrate(x\^{}2*sqrt(2*x+1),x))}
+\end{Highlighting}
+\end{Shaded}
+
+\[\int x^{2}\,\sqrt{2\, x + 1}\mspace{6mu} dx = \frac{(2\, x + 1)^{\frac{7}{2}}}{28} - \frac{(2\, x + 1)^{\frac{5}{2}}}{10} + \frac{(2\, x + 1)^{\frac{3}{2}}}{12}\]
+
+Catatan: Integrasi simbolik menghasilkan bentuk eksak jika tersedia;
+integrasi numerik memberikan hampiran. Untuk integral tentu, batas dan
+tanda integran menentukan hasil; keluaran yang masih berupa integral
+bukan bukti divergensi.
+
+\textbf{Perintah 105.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}$showev(\textquotesingle{}integrate(x\^{}2*sqrt(2*x+1),x,0,2))}
+\end{Highlighting}
+\end{Shaded}
+
+\[\int_{0}^{2}{x^{2}\,\sqrt{2\, x + 1}\mspace{6mu} dx} = \frac{2\, 5^{\frac{5}{2}}}{21} - \frac{2}{105}\]
+
+Catatan: Integrasi simbolik menghasilkan bentuk eksak jika tersedia;
+integrasi numerik memberikan hampiran. Untuk integral tentu, batas dan
+tanda integran menentukan hasil; keluaran yang masih berupa integral
+bukan bukti divergensi.
+
+\textbf{Perintah 106.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}$ratsimp(\%)}
+\end{Highlighting}
+\end{Shaded}
+
+\[\int_{0}^{2}{x^{2}\,\sqrt{2\, x + 1}\mspace{6mu} dx} = \frac{2\, 5^{\frac{7}{2}} - 2}{105}\]
+
+Catatan: Manipulasi aljabar mengubah bentuk ekspresi tanpa mengubah
+nilainya pada domain yang sah; bentuk sederhana memudahkan evaluasi.
+
+\textbf{Perintah 107.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}$showev(\textquotesingle{}integrate((sin(sqrt(x)+a)*E\^{}sqrt(x))/sqrt(x),x,0,pi\^{}2))}
+\end{Highlighting}
+\end{Shaded}
+
+\[\int_{0}^{\pi^{2}}{\frac{\sin\left( \sqrt{x} + a \right)\, e^{\sqrt{x}}}{\sqrt{x}}\mspace{6mu} dx} = \left( - e^{\pi} - 1 \right)\,\sin a + \left( e^{\pi} + 1 \right)\,\cos a\]
+
+Catatan: Integrasi simbolik menghasilkan bentuk eksak jika tersedia;
+integrasi numerik memberikan hampiran. Untuk integral tentu, batas dan
+tanda integran menentukan hasil; keluaran yang masih berupa integral
+bukan bukti divergensi.
+
+\textbf{Perintah 108.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}$factor(\%)}
+\end{Highlighting}
+\end{Shaded}
+
+\[\int_{0}^{\pi^{2}}{\frac{\sin\left( \sqrt{x} + a \right)\, e^{\sqrt{x}}}{\sqrt{x}}\mspace{6mu} dx} = \left( - e^{\pi} - 1 \right)\,\left( \sin a - cosa \right)\]
+
+Catatan: Manipulasi aljabar mengubah bentuk ekspresi tanpa mengubah
+nilainya pada domain yang sah; bentuk sederhana memudahkan evaluasi.
+
+\textbf{Perintah 109.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}function map f(x) \&= E\^{}({-}x\^{}2)}
+\NormalTok{2}
+\NormalTok{                                                  {-} x}
+\NormalTok{                                                 E}
+\end{Highlighting}
+\end{Shaded}
+
+Catatan: Perintah mendefinisikan fungsi untuk dipakai pada langkah
+berikutnya. Operator := bersifat numerik, \&= simbolik yang dapat
+dievaluasi, dan \&\&= simbolik murni; map mendukung evaluasi vektor.
+
+\textbf{Perintah 110.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}$showev(\textquotesingle{}integrate(f(x),x))}
+\end{Highlighting}
+\end{Shaded}
+
+\[\int e^{- x^{2}}\mspace{6mu} dx = \frac{\sqrt{\pi}\, erf(x)}{2}\]
+
+\[erf(x) = \int\frac{e^{- x^{2}}}{\sqrt{\pi}}\ dx.\]
+
+\[\int_{0}^{\pi}{f(x)\mspace{6mu} dx}\]
+
+Catatan: Integrasi simbolik menghasilkan bentuk eksak jika tersedia;
+integrasi numerik memberikan hampiran. Untuk integral tentu, batas dan
+tanda integran menentukan hasil; keluaran yang masih berupa integral
+bukan bukti divergensi.
+
+\textbf{Perintah 111.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}x=0:0.1:pi{-}0.1; plot2d(x,f(x+0.1),\textgreater{}bar); plot2d("f(x)",0,pi,\textgreater{}add):}
+\end{Highlighting}
+\end{Shaded}
+
+\[\int_{0}^{\pi}{e^{- x^{2}}\mspace{6mu} dx}\]
+
+Catatan: Perintah membentuk visualisasi dari ekspresi atau data yang
+sudah dihitung. Opsi add menumpuk kurva, sedangkan points menandai
+titik; grafik harus diperiksa terhadap domain dan skala.
+
+\textbf{Perintah 112.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}t \&= makelist(a,a,0,pi{-}0.1,0.1); // t sebagai list untuk menyimpan nilai{-}nilai x}
+\end{Highlighting}
+\end{Shaded}
+
+Keluaran teks tidak tersimpan; lihat grafik sumber bila perintah
+visualisasi, atau jalankan ulang di EMT.
+
+Catatan: Perintah membentuk data atau mengatur parameter perhitungan;
+periksa panjang vektor, batas dan jarak antar elemen.
+
+\textbf{Perintah 113.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}fx \&= makelist(f(t[i]+0.1),i,1,length(t)); // simpan nilai{-}nilai f(x)}
+\end{Highlighting}
+\end{Shaded}
+
+Keluaran teks tidak tersimpan; lihat grafik sumber bila perintah
+visualisasi, atau jalankan ulang di EMT.
+
+Catatan: Perintah membentuk data atau mengatur parameter perhitungan;
+periksa panjang vektor, batas dan jarak antar elemen.
+
+\textbf{Perintah 114.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}// jangan menggunakan x sebagai list, kecuali Anda pakar Maxima!}
+\end{Highlighting}
+\end{Shaded}
+
+\[\int_{0}^{\pi}{e^{- x^{2}}\mspace{6mu} dx} = 0.8362196102528469\]
+
+Catatan: Evaluasi menggunakan definisi dan variabel yang telah dibentuk
+pada langkah sebelumnya. Nilai tersimpan menunjukkan hasil substitusi
+atau keadaan komputasi pada tahap ini.
+
+\textbf{Perintah 115.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}0.1*sum(f(x+0.1)) // cek langsung dengan perhitungan numerik EMT}
+\NormalTok{0.836219610253}
+\end{Highlighting}
+\end{Shaded}
+
+Catatan: Penjumlahan menggabungkan suku pada indeks yang ditentukan.
+Untuk deret tak hingga, konvergensi perlu dibuktikan sebelum menafsirkan
+jumlah.
+
+\textbf{Perintah 116.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}$showev(\textquotesingle{}integrate(f(x),x,0,inf))}
+\end{Highlighting}
+\end{Shaded}
+
+\[\int_{0}^{\infty}{e^{- x^{2}}\mspace{6mu} dx} = \frac{\sqrt{\pi}}{2}\]
+
+Catatan: Integrasi simbolik menghasilkan bentuk eksak jika tersedia;
+integrasi numerik memberikan hampiran. Untuk integral tentu, batas dan
+tanda integran menentukan hasil; keluaran yang masih berupa integral
+bukan bukti divergensi.
+
+\textbf{Perintah 117.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}function f(x) \&= x\^{}x}
+\NormalTok{x}
+\NormalTok{                                             x}
+\end{Highlighting}
+\end{Shaded}
+
+Catatan: Perintah mendefinisikan fungsi untuk dipakai pada langkah
+berikutnya. Operator := bersifat numerik, \&= simbolik yang dapat
+dievaluasi, dan \&\&= simbolik murni; map mendukung evaluasi vektor.
+
+\textbf{Perintah 118.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}$showev(\textquotesingle{}integrate(f(x),x,0,1))}
+\end{Highlighting}
+\end{Shaded}
+
+\[\int_{0}^{1}{x^{x}\mspace{6mu} dx} = \int_{0}^{1}{x^{x}\mspace{6mu} dx}\]
+
+Catatan: Integrasi simbolik menghasilkan bentuk eksak jika tersedia;
+integrasi numerik memberikan hampiran. Untuk integral tentu, batas dan
+tanda integran menentukan hasil; keluaran yang masih berupa integral
+bukan bukti divergensi.
+
+\textbf{Perintah 119.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}x=0:0.1:1{-}0.01; plot2d(x,f(x+0.01),\textgreater{}bar); plot2d("f(x)",0,1,\textgreater{}add):}
+\end{Highlighting}
+\end{Shaded}
+
+Keluaran teks tidak tersimpan; lihat grafik sumber bila perintah
+visualisasi, atau jalankan ulang di EMT.
+
+Catatan: Perintah membentuk visualisasi dari ekspresi atau data yang
+sudah dihitung. Opsi add menumpuk kurva, sedangkan points menandai
+titik; grafik harus diperiksa terhadap domain dan skala.
+
+\textbf{Perintah 120.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}t \&= makelist(a,a,0,1{-}0.01,0.01);}
+\end{Highlighting}
+\end{Shaded}
+
+Keluaran teks tidak tersimpan; lihat grafik sumber bila perintah
+visualisasi, atau jalankan ulang di EMT.
+
+Catatan: Perintah membentuk data atau mengatur parameter perhitungan;
+periksa panjang vektor, batas dan jarak antar elemen.
+
+\textbf{Perintah 121.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}fx \&= makelist(f(t[i]+0.01),i,1,length(t));}
+\end{Highlighting}
+\end{Shaded}
+
+\[\int_{0}^{1}{x^{x}\mspace{6mu} dx} = 0.7834935879025506\]
+
+Catatan: Perintah membentuk data atau mengatur parameter perhitungan;
+periksa panjang vektor, batas dan jarak antar elemen.
+
+\textbf{Perintah 122.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}function f(x) \&= sin(3*x\^{}5+7)\^{}2}
+\NormalTok{2    5}
+\NormalTok{                                                          sin (3 x  + 7)}
+\end{Highlighting}
+\end{Shaded}
+
+Catatan: Perintah mendefinisikan fungsi untuk dipakai pada langkah
+berikutnya. Operator := bersifat numerik, \&= simbolik yang dapat
+dievaluasi, dan \&\&= simbolik murni; map mendukung evaluasi vektor.
+
+\textbf{Perintah 123.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}integrate(f,0,1)}
+\NormalTok{0.542581176074}
+\end{Highlighting}
+\end{Shaded}
+
+Catatan: Integrasi simbolik menghasilkan bentuk eksak jika tersedia;
+integrasi numerik memberikan hampiran. Untuk integral tentu, batas dan
+tanda integran menentukan hasil; keluaran yang masih berupa integral
+bukan bukti divergensi.
+
+\textbf{Perintah 124.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}\&showev(\textquotesingle{}integrate(f(x),x,0,1))}
+\NormalTok{1                           1              pi}
+\NormalTok{        /                      gamma({-}) sin(14) sin({-}{-})}
+\NormalTok{        [     2    5                 5              10        4/5                  1          4/5                  1}
+\NormalTok{        I  sin (3 x  + 7) dx = {-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-} {-} (((6    gamma\_incomplete({-}, 6 I) + 6    gamma\_incomplete({-}, {-} 6 I))}
+\NormalTok{        ]                                  1/5                                     5                               5}
+\NormalTok{        /                              10 6}
+\NormalTok{         0}
+\NormalTok{                                    4/5                    1          4/5                    1                       pi}
+\NormalTok{                        sin(14) + (6    I gamma\_incomplete({-}, 6 I) {-} 6    I gamma\_incomplete({-}, {-} 6 I)) cos(14)) sin({-}{-}) {-} 60)/120}
+\NormalTok{                                                           5                                 5                       10}
+\end{Highlighting}
+\end{Shaded}
+
+Catatan: Integrasi simbolik menghasilkan bentuk eksak jika tersedia;
+integrasi numerik memberikan hampiran. Untuk integral tentu, batas dan
+tanda integran menentukan hasil; keluaran yang masih berupa integral
+bukan bukti divergensi.
+
+\textbf{Perintah 125.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}\&float(\%)}
+\NormalTok{1.0}
+\NormalTok{        /}
+\NormalTok{        [       2      5}
+\NormalTok{        I    sin (3.0 x  + 7.0) dx = 0.09820784258795788 {-} 0.008333333333333333}
+\NormalTok{        ]}
+\NormalTok{        /}
+\NormalTok{         0.0}
+\NormalTok{ (0.3090169943749474 (0.1367372182078336 (4.192962712629476 I gamma\_\_\_\_incomplete(0.2, 6.0 I)}
+\NormalTok{ {-} 4.192962712629476 I gamma\_\_\_\_incomplete(0.2, {-} 6.0 I)) + 0.9906073556948704}
+\NormalTok{ (4.192962712629476 gamma\_\_\_\_incomplete(0.2, 6.0 I) + 4.192962712629476 gamma\_\_\_\_incomplete(0.2, {-} 6.0 I))) {-} 60.0)}
+\end{Highlighting}
+\end{Shaded}
+
+Catatan: Konversi float menampilkan bentuk desimal dari ekspresi
+simbolik sebelumnya; ketelitian terbatas oleh representasi numerik.
+
+\textbf{Perintah 126.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}$showev(\textquotesingle{}integrate(x*exp({-}x),x,0,1)) // Integral tentu (eksak)}
+\end{Highlighting}
+\end{Shaded}
+
+\[\int_{0}^{1}{x\, e^{- x}\mspace{6mu} dx} = 1 - 2\, e^{- 1}\]
+
+Catatan: Integrasi simbolik menghasilkan bentuk eksak jika tersedia;
+integrasi numerik memberikan hampiran. Untuk integral tentu, batas dan
+tanda integran menentukan hasil; keluaran yang masih berupa integral
+bukan bukti divergensi.
+
+\subsubsection{Aplikasi Integral Tentu}\label{aplikasi-integral-tentu}
+
+\textbf{Perintah 127.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}plot2d("x\^{}3{-}x",{-}0.1,1.1); plot2d("{-}x\^{}2",\textgreater{}add);  ...}
+\end{Highlighting}
+\end{Shaded}
+
+Keluaran teks tidak tersimpan; lihat grafik sumber bila perintah
+visualisasi, atau jalankan ulang di EMT.
+
+Catatan: Perintah membentuk visualisasi dari ekspresi atau data yang
+sudah dihitung. Opsi add menumpuk kurva, sedangkan points menandai
+titik; grafik harus diperiksa terhadap domain dan skala.
+
+\textbf{Perintah 128.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}b=solve("x\^{}3{-}x+x\^{}2",0.5); x=linspace(0,b,200); xi=flipx(x); ...}
+\end{Highlighting}
+\end{Shaded}
+
+Keluaran teks tidak tersimpan; lihat grafik sumber bila perintah
+visualisasi, atau jalankan ulang di EMT.
+
+Catatan: Perintah mencari akar persamaan. Hasil perlu disubstitusikan
+kembali dan dipilih sesuai interval atau domain persoalan.
+
+\textbf{Perintah 129.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}plot2d(x|xi,x\^{}3{-}x|{-}xi\^{}2,\textgreater{}filled,style="|",fillcolor=1,\textgreater{}add): // Plot daerah antara 2 kurva}
+\end{Highlighting}
+\end{Shaded}
+
+Keluaran teks tidak tersimpan; lihat grafik sumber bila perintah
+visualisasi, atau jalankan ulang di EMT.
+
+Catatan: Perintah membentuk visualisasi dari ekspresi atau data yang
+sudah dihitung. Opsi add menumpuk kurva, sedangkan points menandai
+titik; grafik harus diperiksa terhadap domain dan skala.
+
+\textbf{Perintah 130.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}a=solve("x\^{}3{-}x+x\^{}2",0), b=solve("x\^{}3{-}x+x\^{}2",1) // absis titik{-}titik potong kedua kurva}
+\NormalTok{0}
+\NormalTok{0.61803398875}
+\end{Highlighting}
+\end{Shaded}
+
+Catatan: Perintah mencari akar persamaan. Hasil perlu disubstitusikan
+kembali dan dipilih sesuai interval atau domain persoalan.
+
+\textbf{Perintah 131.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}integrate("({-}x\^{}2){-}(x\^{}3{-}x)",a,b) // luas daerah yang diarsir}
+\NormalTok{0.0758191713542}
+\end{Highlighting}
+\end{Shaded}
+
+Catatan: Integrasi simbolik menghasilkan bentuk eksak jika tersedia;
+integrasi numerik memberikan hampiran. Untuk integral tentu, batas dan
+tanda integran menentukan hasil; keluaran yang masih berupa integral
+bukan bukti divergensi.
+
+\textbf{Perintah 132.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}a \&= solve(({-}x\^{}2){-}(x\^{}3{-}x),x); $a // menentukan absis titik potong kedua kurva secara eksak}
+\end{Highlighting}
+\end{Shaded}
+
+\[\left\lbrack x = \frac{- \sqrt{5} - 1}{2},x = \frac{\sqrt{5} - 1}{2},x = 0 \right\rbrack\]
+
+Catatan: Perintah mencari akar persamaan. Hasil perlu disubstitusikan
+kembali dan dipilih sesuai interval atau domain persoalan.
+
+\textbf{Perintah 133.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}$showev(\textquotesingle{}integrate({-}x\^{}2{-}x\^{}3+x,x,0,(sqrt(5){-}1)/2)) // Nilai integral secara eksak}
+\end{Highlighting}
+\end{Shaded}
+
+\[\int_{0}^{\frac{\sqrt{5} - 1}{2}}{- x^{3} - x^{2} + x\mspace{6mu} dx} = \frac{13 - 5^{\frac{3}{2}}}{24}\]
+
+Catatan: Integrasi simbolik menghasilkan bentuk eksak jika tersedia;
+integrasi numerik memberikan hampiran. Untuk integral tentu, batas dan
+tanda integran menentukan hasil; keluaran yang masih berupa integral
+bukan bukti divergensi.
+
+\textbf{Perintah 134.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}$float(\%)}
+\end{Highlighting}
+\end{Shaded}
+
+\[\int_{0.0}^{0.6180339887498949}{- 1.0\, x^{3} - 1.0\, x^{2} + x\mspace{6mu} dx} = 0.07581917135421037\]
+
+Catatan: Konversi float menampilkan bentuk desimal dari ekspresi
+simbolik sebelumnya; ketelitian terbatas oleh representasi numerik.
+
+\subsubsection{Panjang Kurva}\label{panjang-kurva-1}
+
+\textbf{Perintah 135.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}t=linspace(0,2pi,1000); r=1+sin(3*t)/2; x=r*cos(t); y=r*sin(t); ...}
+\end{Highlighting}
+\end{Shaded}
+
+Keluaran teks tidak tersimpan; lihat grafik sumber bila perintah
+visualisasi, atau jalankan ulang di EMT.
+
+Catatan: Perintah membentuk data atau mengatur parameter perhitungan;
+periksa panjang vektor, batas dan jarak antar elemen.
+
+\textbf{Perintah 136.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}plot2d(x,y,\textgreater{}filled,fillcolor=red,style="/",r=1.5): // Kita gambar kurvanya terlebih dahulu}
+\end{Highlighting}
+\end{Shaded}
+
+Keluaran teks tidak tersimpan; lihat grafik sumber bila perintah
+visualisasi, atau jalankan ulang di EMT.
+
+Catatan: Perintah membentuk visualisasi dari ekspresi atau data yang
+sudah dihitung. Opsi add menumpuk kurva, sedangkan points menandai
+titik; grafik harus diperiksa terhadap domain dan skala.
+
+\textbf{Perintah 137.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}function r(t) \&= 1+sin(3*t)/2; $\textquotesingle{}r(t)=r(t)}
+\end{Highlighting}
+\end{Shaded}
+
+\[r(t) = \frac{\sin(3\, t)}{2} + 1\]
+
+Catatan: Perintah mendefinisikan fungsi untuk dipakai pada langkah
+berikutnya. Operator := bersifat numerik, \&= simbolik yang dapat
+dievaluasi, dan \&\&= simbolik murni; map mendukung evaluasi vektor.
+
+\textbf{Perintah 138.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}function fx(t) \&= r(t)*cos(t); $\textquotesingle{}fx(t)=fx(t)}
+\end{Highlighting}
+\end{Shaded}
+
+\$\$\{\textbackslash it
+fx\}\textbackslash left(t\textbackslash right)=\textbackslash cos
+t\textbackslash,\textbackslash left(\textbackslash frac\{\textbackslash sin
+\textbackslash left(3\textbackslash,t\textbackslash right)\}\{
+2\}+1\textbackslash right)\$\$
+
+Catatan: Perintah mendefinisikan fungsi untuk dipakai pada langkah
+berikutnya. Operator := bersifat numerik, \&= simbolik yang dapat
+dievaluasi, dan \&\&= simbolik murni; map mendukung evaluasi vektor.
+
+\textbf{Perintah 139.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}function fy(t) \&= r(t)*sin(t); $\textquotesingle{}fy(t)=fy(t)}
+\end{Highlighting}
+\end{Shaded}
+
+\$\$\{\textbackslash it
+fy\}\textbackslash left(t\textbackslash right)=\textbackslash sin
+t\textbackslash,\textbackslash left(\textbackslash frac\{\textbackslash sin
+\textbackslash left(3\textbackslash,t\textbackslash right)\}\{
+2\}+1\textbackslash right)\$\$
+
+Catatan: Perintah mendefinisikan fungsi untuk dipakai pada langkah
+berikutnya. Operator := bersifat numerik, \&= simbolik yang dapat
+dievaluasi, dan \&\&= simbolik murni; map mendukung evaluasi vektor.
+
+\textbf{Perintah 140.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}function ds(t) \&= trigreduce(radcan(sqrt(diff(fx(t),t)\^{}2+diff(fy(t),t)\^{}2))); $\textquotesingle{}ds(t)=ds(t)}
+\end{Highlighting}
+\end{Shaded}
+
+\$\$\{\textbackslash it
+ds\}\textbackslash left(t\textbackslash right)=\textbackslash frac\{\textbackslash sqrt\{4\textbackslash,\textbackslash cos
+\textbackslash left(6\textbackslash,t\textbackslash right)+4\textbackslash,
+\textbackslash sin
+\textbackslash left(3\textbackslash,t\textbackslash right)+9\}\}\{2\}\$\$
+
+Catatan: Diferensiasi mengukur laju perubahan; orde turunan dan variabel
+harus sesuai. Turunan numerik dapat memiliki galat pembulatan dan
+pemotongan.
+
+\textbf{Perintah 141.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}$integrate(ds(x),x,0,2*pi) //panjang (keliling) kurva}
+\end{Highlighting}
+\end{Shaded}
+
+\[\frac{\int_{0}^{2\,\pi}{\sqrt{4\,\cos(6\, x) + 4\,\sin(3\, x) + 9}\mspace{6mu} dx}}{2}\]
+
+Catatan: Integrasi simbolik menghasilkan bentuk eksak jika tersedia;
+integrasi numerik memberikan hampiran. Untuk integral tentu, batas dan
+tanda integran menentukan hasil; keluaran yang masih berupa integral
+bukan bukti divergensi.
+
+\textbf{Perintah 142.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}integrate("ds(x)",0,2*pi)}
+\NormalTok{9.0749467823}
+\end{Highlighting}
+\end{Shaded}
+
+\[x = e^{ax}\cos x,\ y = e^{ax}\sin x.\]
+
+Catatan: Integrasi simbolik menghasilkan bentuk eksak jika tersedia;
+integrasi numerik memberikan hampiran. Untuk integral tentu, batas dan
+tanda integran menentukan hasil; keluaran yang masih berupa integral
+bukan bukti divergensi.
+
+\textbf{Perintah 143.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}a=0.1; plot2d("exp(a*x)*cos(x)","exp(a*x)*sin(x)",r=2,xmin=0,xmax=2*pi):}
+\end{Highlighting}
+\end{Shaded}
+
+Keluaran teks tidak tersimpan; lihat grafik sumber bila perintah
+visualisasi, atau jalankan ulang di EMT.
+
+Catatan: Perintah membentuk visualisasi dari ekspresi atau data yang
+sudah dihitung. Opsi add menumpuk kurva, sedangkan points menandai
+titik; grafik harus diperiksa terhadap domain dan skala.
+
+\textbf{Perintah 144.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}\&kill(a) // hapus expresi a}
+\NormalTok{done}
+\end{Highlighting}
+\end{Shaded}
+
+Catatan: Perintah mengatur keadaan simbolik Maxima. Asumsi membatasi
+domain; penghapusan mencegah pengaruh pada contoh berikutnya.
+
+\textbf{Perintah 145.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}function fx(t) \&= exp(a*t)*cos(t); $\textquotesingle{}fx(t)=fx(t)}
+\end{Highlighting}
+\end{Shaded}
+
+\$\$\{\textbackslash it
+fx\}\textbackslash left(t\textbackslash right)=e\^{}\{a\textbackslash,t\}\textbackslash,\textbackslash cos
+t\$\$
+
+Catatan: Perintah mendefinisikan fungsi untuk dipakai pada langkah
+berikutnya. Operator := bersifat numerik, \&= simbolik yang dapat
+dievaluasi, dan \&\&= simbolik murni; map mendukung evaluasi vektor.
+
+\textbf{Perintah 146.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}function fy(t) \&= exp(a*t)*sin(t); $\textquotesingle{}fy(t)=fy(t)}
+\end{Highlighting}
+\end{Shaded}
+
+\$\$\{\textbackslash it
+fy\}\textbackslash left(t\textbackslash right)=e\^{}\{a\textbackslash,t\}\textbackslash,\textbackslash sin
+t\$\$
+
+Catatan: Perintah mendefinisikan fungsi untuk dipakai pada langkah
+berikutnya. Operator := bersifat numerik, \&= simbolik yang dapat
+dievaluasi, dan \&\&= simbolik murni; map mendukung evaluasi vektor.
+
+\textbf{Perintah 147.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}function df(t) \&= trigreduce(radcan(sqrt(diff(fx(t),t)\^{}2+diff(fy(t),t)\^{}2))); $\textquotesingle{}df(t)=df(t)}
+\end{Highlighting}
+\end{Shaded}
+
+\$\$\{\textbackslash it
+df\}\textbackslash left(t\textbackslash right)=\textbackslash sqrt\{a\^{}2+1\}\textbackslash,e\^{}\{a\textbackslash,t\}\$\$
+
+Catatan: Diferensiasi mengukur laju perubahan; orde turunan dan variabel
+harus sesuai. Turunan numerik dapat memiliki galat pembulatan dan
+pemotongan.
+
+\textbf{Perintah 148.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}S \&=integrate(df(t),t,0,2*\%pi); $S // panjang kurva (spiral)}
+\end{Highlighting}
+\end{Shaded}
+
+\[\sqrt{a^{2} + 1}\,\left( \frac{e^{2\,\pi\, a}}{a} - \frac{1}{a} \right)\]
+
+Catatan: Integrasi simbolik menghasilkan bentuk eksak jika tersedia;
+integrasi numerik memberikan hampiran. Untuk integral tentu, batas dan
+tanda integran menentukan hasil; keluaran yang masih berupa integral
+bukan bukti divergensi.
+
+\textbf{Perintah 149.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}S(a=0.1) // Panjang kurva untuk a=0.1}
+\NormalTok{8.78817491636}
+\end{Highlighting}
+\end{Shaded}
+
+Catatan: Evaluasi menggunakan definisi dan variabel yang telah dibentuk
+pada langkah sebelumnya. Nilai tersimpan menunjukkan hasil substitusi
+atau keadaan komputasi pada tahap ini.
+
+\textbf{Perintah 150.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}plot2d("x\^{}2",xmin={-}1,xmax=1):}
+\end{Highlighting}
+\end{Shaded}
+
+Keluaran teks tidak tersimpan; lihat grafik sumber bila perintah
+visualisasi, atau jalankan ulang di EMT.
+
+Catatan: Perintah membentuk visualisasi dari ekspresi atau data yang
+sudah dihitung. Opsi add menumpuk kurva, sedangkan points menandai
+titik; grafik harus diperiksa terhadap domain dan skala.
+
+\textbf{Perintah 151.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}$showev(\textquotesingle{}integrate(sqrt(1+diff(x\^{}2,x)\^{}2),x,{-}1,1))}
+\end{Highlighting}
+\end{Shaded}
+
+\$\$\textbackslash int\_\{-1\}\^{}\{1\}\{\textbackslash sqrt\{4\textbackslash,x\^{}2+1\}\textbackslash;dx\}=\textbackslash frac\{\{\textbackslash rm
+asinh\}\textbackslash; 2+2\textbackslash,\textbackslash sqrt\{5
+\}\}\{2\}\$\$
+
+Catatan: Integrasi simbolik menghasilkan bentuk eksak jika tersedia;
+integrasi numerik memberikan hampiran. Untuk integral tentu, batas dan
+tanda integran menentukan hasil; keluaran yang masih berupa integral
+bukan bukti divergensi.
+
+\textbf{Perintah 152.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}$float(\%)}
+\end{Highlighting}
+\end{Shaded}
+
+\[\int_{- 1.0}^{1.0}{\sqrt{4.0\, x^{2} + 1.0}\mspace{6mu} dx} = 2.957885715089195\]
+
+Catatan: Konversi float menampilkan bentuk desimal dari ekspresi
+simbolik sebelumnya; ketelitian terbatas oleh representasi numerik.
+
+\textbf{Perintah 153.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}x={-}1:0.2:1; y=x\^{}2; plot2d(x,y);  ...}
+\end{Highlighting}
+\end{Shaded}
+
+Keluaran teks tidak tersimpan; lihat grafik sumber bila perintah
+visualisasi, atau jalankan ulang di EMT.
+
+Catatan: Perintah membentuk visualisasi dari ekspresi atau data yang
+sudah dihitung. Opsi add menumpuk kurva, sedangkan points menandai
+titik; grafik harus diperiksa terhadap domain dan skala.
+
+\textbf{Perintah 154.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}  plot2d(x,y,points=1,style="o\#",add=1):}
+\end{Highlighting}
+\end{Shaded}
+
+Keluaran teks tidak tersimpan; lihat grafik sumber bila perintah
+visualisasi, atau jalankan ulang di EMT.
+
+Catatan: Perintah membentuk visualisasi dari ekspresi atau data yang
+sudah dihitung. Opsi add menumpuk kurva, sedangkan points menandai
+titik; grafik harus diperiksa terhadap domain dan skala.
+
+\textbf{Perintah 155.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}i=1:cols(x){-}1; sum(sqrt((x[i+1]{-}x[i])\^{}2+(y[i+1]{-}y[i])\^{}2))}
+\NormalTok{2.95191957027}
+\end{Highlighting}
+\end{Shaded}
+
+\[x^{3} + y^{3} - 3xy = 0.\]
+
+Catatan: Penjumlahan menggabungkan suku pada indeks yang ditentukan.
+Untuk deret tak hingga, konvergensi perlu dibuktikan sebelum menafsirkan
+jumlah.
+
+\subsubsection{Koordinat Kartesius}\label{koordinat-kartesius}
+
+\textbf{Perintah 156.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}z \&= x\^{}3+y\^{}3{-}3*x*y; $z}
+\end{Highlighting}
+\end{Shaded}
+
+\[y^{3} - 3\, x\, y + x^{3}\]
+
+Catatan: Evaluasi menggunakan definisi dan variabel yang telah dibentuk
+pada langkah sebelumnya. Nilai tersimpan menunjukkan hasil substitusi
+atau keadaan komputasi pada tahap ini.
+
+\textbf{Perintah 157.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}plot2d(z,r=2,level=0,n=100):}
+\end{Highlighting}
+\end{Shaded}
+
+Keluaran teks tidak tersimpan; lihat grafik sumber bila perintah
+visualisasi, atau jalankan ulang di EMT.
+
+Catatan: Perintah membentuk visualisasi dari ekspresi atau data yang
+sudah dihitung. Opsi add menumpuk kurva, sedangkan points menandai
+titik; grafik harus diperiksa terhadap domain dan skala.
+
+\textbf{Perintah 158.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}plot2d(z,a=0,b=2,c=0,d=2,level=[{-}10;0],n=100,contourwidth=3,style="/"):}
+\end{Highlighting}
+\end{Shaded}
+
+Keluaran teks tidak tersimpan; lihat grafik sumber bila perintah
+visualisasi, atau jalankan ulang di EMT.
+
+Catatan: Perintah membentuk visualisasi dari ekspresi atau data yang
+sudah dihitung. Opsi add menumpuk kurva, sedangkan points menandai
+titik; grafik harus diperiksa terhadap domain dan skala.
+
+\textbf{Perintah 159.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}$z with y=l*x, sol \&= solve(\%,x); $sol}
+\end{Highlighting}
+\end{Shaded}
+
+\[\left\lbrack x = \frac{3\, l}{l^{3} + 1},x = 0 \right\rbrack\]
+
+Catatan: Perintah mencari akar persamaan. Hasil perlu disubstitusikan
+kembali dan dipilih sesuai interval atau domain persoalan.
+
+\textbf{Perintah 160.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}function f(l) \&= rhs(sol[1]); $\textquotesingle{}f(l)=f(l)}
+\end{Highlighting}
+\end{Shaded}
+
+\[f(l) = \frac{3\, l}{l^{3} + 1}\]
+
+Catatan: Perintah mendefinisikan fungsi untuk dipakai pada langkah
+berikutnya. Operator := bersifat numerik, \&= simbolik yang dapat
+dievaluasi, dan \&\&= simbolik murni; map mendukung evaluasi vektor.
+
+\textbf{Perintah 161.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}plot2d(\&f(x),\&x*f(x),xmin={-}0.5,xmax=2,a=0,b=2,c=0,d=2,r=1.5):}
+\end{Highlighting}
+\end{Shaded}
+
+\[ds = \sqrt{f'(l)^{2} + \left( lf'(l) + f(l) \right)^{2}}.\]
+
+Catatan: Perintah membentuk visualisasi dari ekspresi atau data yang
+sudah dihitung. Opsi add menumpuk kurva, sedangkan points menandai
+titik; grafik harus diperiksa terhadap domain dan skala.
+
+\textbf{Perintah 162.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}function ds(l) \&= ratsimp(sqrt(diff(f(l),l)\^{}2+diff(l*f(l),l)\^{}2)); $\textquotesingle{}ds(l)=ds(l)}
+\end{Highlighting}
+\end{Shaded}
+
+\$\$\{\textbackslash it
+ds\}\textbackslash left(l\textbackslash right)=\textbackslash frac\{\textbackslash sqrt\{9\textbackslash,l\^{}8+36\textbackslash,l\^{}6-36\textbackslash,l\^{}5-36\textbackslash,l\^{}3+
+36\textbackslash,l\^{}2+9\}\}\{\textbackslash sqrt\{l\^{}\{12\}+4\textbackslash,l\^{}9+6\textbackslash,l\^{}6+4\textbackslash,l\^{}3+1\}\}\$\$
+
+Catatan: Diferensiasi mengukur laju perubahan; orde turunan dan variabel
+harus sesuai. Turunan numerik dapat memiliki galat pembulatan dan
+pemotongan.
+
+\textbf{Perintah 163.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}$integrate(ds(l),l,0,1)}
+\end{Highlighting}
+\end{Shaded}
+
+\[\int_{0}^{1}{\frac{\sqrt{9\, l^{8} + 36\, l^{6} - 36\, l^{5} - 36\, l^{3} + 36\, l^{2} + 9}}{\sqrt{l^{12} + 4\, l^{9} + 6\, l^{6} + 4\, l^{3} + 1}}\mspace{6mu} dl}\]
+
+Catatan: Integrasi simbolik menghasilkan bentuk eksak jika tersedia;
+integrasi numerik memberikan hampiran. Untuk integral tentu, batas dan
+tanda integran menentukan hasil; keluaran yang masih berupa integral
+bukan bukti divergensi.
+
+\textbf{Perintah 164.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}2*integrate("ds(x)",0,1)}
+\NormalTok{4.91748872168}
+\end{Highlighting}
+\end{Shaded}
+
+Catatan: Integrasi simbolik menghasilkan bentuk eksak jika tersedia;
+integrasi numerik memberikan hampiran. Untuk integral tentu, batas dan
+tanda integran menentukan hasil; keluaran yang masih berupa integral
+bukan bukti divergensi.
+
+\textbf{Perintah 165.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}2*romberg(\&ds(x),0,1)// perintah Euler lain untuk menghitung nilai hampiran integral yang sama}
+\NormalTok{4.91748872168}
+\end{Highlighting}
+\end{Shaded}
+
+Catatan: Integrasi simbolik menghasilkan bentuk eksak jika tersedia;
+integrasi numerik memberikan hampiran. Untuk integral tentu, batas dan
+tanda integran menentukan hasil; keluaran yang masih berupa integral
+bukan bukti divergensi.
+
+\textbf{Perintah 166.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}function panjangkurva(fx,fy,a,b) ...}
+\NormalTok{ds=mxm("sqrt(diff(@fx,x)\^{}2+diff(@fy,x)\^{}2)");}
+\NormalTok{return romberg(ds,a,b);}
+\NormalTok{endfunction}
+\end{Highlighting}
+\end{Shaded}
+
+Keluaran teks tidak tersimpan; lihat grafik sumber bila perintah
+visualisasi, atau jalankan ulang di EMT.
+
+Catatan: Perintah mendefinisikan fungsi untuk dipakai pada langkah
+berikutnya. Operator := bersifat numerik, \&= simbolik yang dapat
+dievaluasi, dan \&\&= simbolik murni; map mendukung evaluasi vektor.
+
+\textbf{Perintah 167.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}panjangkurva("x","x\^{}2",{-}1,1) // cek untuk menghitung panjang kurva parabola sebelumnya}
+\NormalTok{2.95788571509}
+\end{Highlighting}
+\end{Shaded}
+
+Catatan: Evaluasi menggunakan definisi dan variabel yang telah dibentuk
+pada langkah sebelumnya. Nilai tersimpan menunjukkan hasil substitusi
+atau keadaan komputasi pada tahap ini.
+
+\textbf{Perintah 168.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}2*panjangkurva(mxm("f(x)"),mxm("x*f(x)"),0,1) // cek contoh terakhir, bandingkan hasilnya!}
+\NormalTok{4.91748872168}
+\end{Highlighting}
+\end{Shaded}
+
+Catatan: Evaluasi menggunakan definisi dan variabel yang telah dibentuk
+pada langkah sebelumnya. Nilai tersimpan menunjukkan hasil substitusi
+atau keadaan komputasi pada tahap ini.
+
+\textbf{Perintah 169.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}plot2d("x*cos(x)","x*sin(x)",xmin=0,xmax=2*pi,square=1):}
+\end{Highlighting}
+\end{Shaded}
+
+Keluaran teks tidak tersimpan; lihat grafik sumber bila perintah
+visualisasi, atau jalankan ulang di EMT.
+
+Catatan: Perintah membentuk visualisasi dari ekspresi atau data yang
+sudah dihitung. Opsi add menumpuk kurva, sedangkan points menandai
+titik; grafik harus diperiksa terhadap domain dan skala.
+
+\textbf{Perintah 170.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}panjangkurva("x*cos(x)","x*sin(x)",0,2*pi)}
+\NormalTok{21.2562941482}
+\end{Highlighting}
+\end{Shaded}
+
+Catatan: Evaluasi menggunakan definisi dan variabel yang telah dibentuk
+pada langkah sebelumnya. Nilai tersimpan menunjukkan hasil substitusi
+atau keadaan komputasi pada tahap ini.
+
+\textbf{Perintah 171.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}\&kill(ds,x,fx,fy)}
+\NormalTok{done}
+\end{Highlighting}
+\end{Shaded}
+
+Catatan: Perintah mengatur keadaan simbolik Maxima. Asumsi membatasi
+domain; penghapusan mencegah pengaruh pada contoh berikutnya.
+
+\textbf{Perintah 172.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}function ds(fx,fy) \&\&= sqrt(diff(fx,x)\^{}2+diff(fy,x)\^{}2)}
+\NormalTok{2              2}
+\NormalTok{                                                sqrt(diff (fy, x) + diff (fx, x))}
+\end{Highlighting}
+\end{Shaded}
+
+Catatan: Diferensiasi mengukur laju perubahan; orde turunan dan variabel
+harus sesuai. Turunan numerik dapat memiliki galat pembulatan dan
+pemotongan.
+
+\textbf{Perintah 173.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}sol \&= ds(x*cos(x),x*sin(x)); $sol // Kita gunakan untuk menghitung panjang kurva terakhir di atas}
+\end{Highlighting}
+\end{Shaded}
+
+\[\sqrt{\left( \cos x - x\,\sin x \right)^{2} + \left( \sin x + x\,\cos x \right)^{2}}\]
+
+Catatan: Evaluasi menggunakan definisi dan variabel yang telah dibentuk
+pada langkah sebelumnya. Nilai tersimpan menunjukkan hasil substitusi
+atau keadaan komputasi pada tahap ini.
+
+\textbf{Perintah 174.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}$sol | trigreduce | expand, $integrate(\%,x,0,2*pi), \%()}
+\NormalTok{21.2562941482}
+\end{Highlighting}
+\end{Shaded}
+
+\$\$\textbackslash frac\{\{\textbackslash rm asinh\}\textbackslash;
+\textbackslash left(2\textbackslash,\textbackslash pi\textbackslash right)+2\textbackslash,\textbackslash pi\textbackslash,\textbackslash sqrt\{4\textbackslash,\textbackslash pi\^{}2+1\}\}\{
+2\}\$\$
+
+Catatan: Integrasi simbolik menghasilkan bentuk eksak jika tersedia;
+integrasi numerik memberikan hampiran. Untuk integral tentu, batas dan
+tanda integran menentukan hasil; keluaran yang masih berupa integral
+bukan bukti divergensi.
+
+\textbf{Perintah 175.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}plot2d("3*x\^{}2{-}1","3*x\^{}3{-}1",xmin={-}1/sqrt(3),xmax=1/sqrt(3),square=1):}
+\end{Highlighting}
+\end{Shaded}
+
+Keluaran teks tidak tersimpan; lihat grafik sumber bila perintah
+visualisasi, atau jalankan ulang di EMT.
+
+Catatan: Perintah membentuk visualisasi dari ekspresi atau data yang
+sudah dihitung. Opsi add menumpuk kurva, sedangkan points menandai
+titik; grafik harus diperiksa terhadap domain dan skala.
+
+\textbf{Perintah 176.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}sol \&= radcan(ds(3*x\^{}2{-}1,3*x\^{}3{-}1)); $sol}
+\end{Highlighting}
+\end{Shaded}
+
+\[3\, x\,\sqrt{9\, x^{2} + 4}\]
+
+Catatan: Evaluasi menggunakan definisi dan variabel yang telah dibentuk
+pada langkah sebelumnya. Nilai tersimpan menunjukkan hasil substitusi
+atau keadaan komputasi pada tahap ini.
+
+\textbf{Perintah 177.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}$showev(\textquotesingle{}integrate(sol,x,0,1/sqrt(3))), $2*float(\%) // panjang kurva di atas}
+\end{Highlighting}
+\end{Shaded}
+
+\[6.0\,\int_{0.0}^{0.5773502691896258}{x\,\sqrt{9.0\, x^{2} + 4.0}\mspace{6mu} dx} = 2.337835372767141\]
+
+Catatan: Integrasi simbolik menghasilkan bentuk eksak jika tersedia;
+integrasi numerik memberikan hampiran. Untuk integral tentu, batas dan
+tanda integran menentukan hasil; keluaran yang masih berupa integral
+bukan bukti divergensi.
+
+\subsubsection{Sikloid}\label{sikloid}
+
+\textbf{Perintah 178.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}x \&= r*(t{-}sin(t))}
+\NormalTok{r (t {-} sin(t))}
+\end{Highlighting}
+\end{Shaded}
+
+Catatan: Evaluasi menggunakan definisi dan variabel yang telah dibentuk
+pada langkah sebelumnya. Nilai tersimpan menunjukkan hasil substitusi
+atau keadaan komputasi pada tahap ini.
+
+\textbf{Perintah 179.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}y \&= r*(1{-}cos(t))}
+\NormalTok{r (1 {-} cos(t))}
+\end{Highlighting}
+\end{Shaded}
+
+Catatan: Evaluasi menggunakan definisi dan variabel yang telah dibentuk
+pada langkah sebelumnya. Nilai tersimpan menunjukkan hasil substitusi
+atau keadaan komputasi pada tahap ini.
+
+\textbf{Perintah 180.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}ex \&= x{-}sin(x); ey \&= 1{-}cos(x); aspect(1);}
+\end{Highlighting}
+\end{Shaded}
+
+Keluaran teks tidak tersimpan; lihat grafik sumber bila perintah
+visualisasi, atau jalankan ulang di EMT.
+
+Catatan: Evaluasi menggunakan definisi dan variabel yang telah dibentuk
+pada langkah sebelumnya. Nilai tersimpan menunjukkan hasil substitusi
+atau keadaan komputasi pada tahap ini.
+
+\textbf{Perintah 181.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}plot2d(ex,ey,xmin=0,xmax=4pi,square=1); ...}
+\end{Highlighting}
+\end{Shaded}
+
+Keluaran teks tidak tersimpan; lihat grafik sumber bila perintah
+visualisasi, atau jalankan ulang di EMT.
+
+Catatan: Perintah membentuk visualisasi dari ekspresi atau data yang
+sudah dihitung. Opsi add menumpuk kurva, sedangkan points menandai
+titik; grafik harus diperiksa terhadap domain dan skala.
+
+\textbf{Perintah 182.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}  plot2d("2+cos(x)","1+sin(x)",xmin=0,xmax=2pi,\textgreater{}add,color=blue); ...}
+\end{Highlighting}
+\end{Shaded}
+
+Keluaran teks tidak tersimpan; lihat grafik sumber bila perintah
+visualisasi, atau jalankan ulang di EMT.
+
+Catatan: Perintah membentuk visualisasi dari ekspresi atau data yang
+sudah dihitung. Opsi add menumpuk kurva, sedangkan points menandai
+titik; grafik harus diperiksa terhadap domain dan skala.
+
+\textbf{Perintah 183.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}  plot2d([2,ex(2)],[1,ey(2)],color=red,\textgreater{}add); ...}
+\end{Highlighting}
+\end{Shaded}
+
+Keluaran teks tidak tersimpan; lihat grafik sumber bila perintah
+visualisasi, atau jalankan ulang di EMT.
+
+Catatan: Perintah membentuk visualisasi dari ekspresi atau data yang
+sudah dihitung. Opsi add menumpuk kurva, sedangkan points menandai
+titik; grafik harus diperiksa terhadap domain dan skala.
+
+\textbf{Perintah 184.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}  plot2d(ex(2),ey(2),\textgreater{}points,\textgreater{}add,color=red); ...}
+\end{Highlighting}
+\end{Shaded}
+
+Keluaran teks tidak tersimpan; lihat grafik sumber bila perintah
+visualisasi, atau jalankan ulang di EMT.
+
+Catatan: Perintah membentuk visualisasi dari ekspresi atau data yang
+sudah dihitung. Opsi add menumpuk kurva, sedangkan points menandai
+titik; grafik harus diperiksa terhadap domain dan skala.
+
+\textbf{Perintah 185.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}  plot2d("2pi+cos(x)","1+sin(x)",xmin=0,xmax=2pi,\textgreater{}add,color=blue); ...}
+\end{Highlighting}
+\end{Shaded}
+
+Keluaran teks tidak tersimpan; lihat grafik sumber bila perintah
+visualisasi, atau jalankan ulang di EMT.
+
+Catatan: Perintah membentuk visualisasi dari ekspresi atau data yang
+sudah dihitung. Opsi add menumpuk kurva, sedangkan points menandai
+titik; grafik harus diperiksa terhadap domain dan skala.
+
+\textbf{Perintah 186.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}  plot2d([2pi,ex(2pi)],[1,ey(2pi)],color=red,\textgreater{}add);  ...}
+\end{Highlighting}
+\end{Shaded}
+
+Keluaran teks tidak tersimpan; lihat grafik sumber bila perintah
+visualisasi, atau jalankan ulang di EMT.
+
+Catatan: Perintah membentuk visualisasi dari ekspresi atau data yang
+sudah dihitung. Opsi add menumpuk kurva, sedangkan points menandai
+titik; grafik harus diperiksa terhadap domain dan skala.
+
+\textbf{Perintah 187.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}  plot2d(ex(2pi),ey(2pi),\textgreater{}points,\textgreater{}add,color=red):}
+\end{Highlighting}
+\end{Shaded}
+
+Keluaran teks tidak tersimpan; lihat grafik sumber bila perintah
+visualisasi, atau jalankan ulang di EMT.
+
+Catatan: Perintah membentuk visualisasi dari ekspresi atau data yang
+sudah dihitung. Opsi add menumpuk kurva, sedangkan points menandai
+titik; grafik harus diperiksa terhadap domain dan skala.
+
+\textbf{Perintah 188.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}ds \&= radcan(sqrt(diff(ex,x)\^{}2+diff(ey,x)\^{}2)); $ds=trigsimp(ds) // elemen panjang kurva sikloid}
+\end{Highlighting}
+\end{Shaded}
+
+\[\sqrt{\sin^{2}x + \cos^{2}x - 2\,\cos x + 1} = \sqrt{2 - 2\,\cos x}\]
+
+Catatan: Diferensiasi mengukur laju perubahan; orde turunan dan variabel
+harus sesuai. Turunan numerik dapat memiliki galat pembulatan dan
+pemotongan.
+
+\textbf{Perintah 189.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}ds \&= trigsimp(ds); $ds}
+\end{Highlighting}
+\end{Shaded}
+
+\[\sqrt{2 - 2\,\cos x}\]
+
+Catatan: Manipulasi aljabar mengubah bentuk ekspresi tanpa mengubah
+nilainya pada domain yang sah; bentuk sederhana memudahkan evaluasi.
+
+\textbf{Perintah 190.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}$showev(\textquotesingle{}integrate(ds,x,0,2*pi)) // hitung panjang sikloid satu putaran penuh}
+\end{Highlighting}
+\end{Shaded}
+
+\[\int_{0}^{2\,\pi}{\sqrt{2 - 2\,\cos x}\mspace{6mu} dx} = 8\]
+
+Catatan: Integrasi simbolik menghasilkan bentuk eksak jika tersedia;
+integrasi numerik memberikan hampiran. Untuk integral tentu, batas dan
+tanda integran menentukan hasil; keluaran yang masih berupa integral
+bukan bukti divergensi.
+
+\textbf{Perintah 191.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}integrate(mxm("ds"),0,2*pi) // hitung secara numerik}
+\NormalTok{8}
+\end{Highlighting}
+\end{Shaded}
+
+Catatan: Integrasi simbolik menghasilkan bentuk eksak jika tersedia;
+integrasi numerik memberikan hampiran. Untuk integral tentu, batas dan
+tanda integran menentukan hasil; keluaran yang masih berupa integral
+bukan bukti divergensi.
+
+\textbf{Perintah 192.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}romberg(mxm("ds"),0,2*pi) // cara lain hitung secara numerik}
+\NormalTok{8}
+\end{Highlighting}
+\end{Shaded}
+
+\[2\pi.\]
+
+Catatan: Integrasi simbolik menghasilkan bentuk eksak jika tersedia;
+integrasi numerik memberikan hampiran. Untuk integral tentu, batas dan
+tanda integran menentukan hasil; keluaran yang masih berupa integral
+bukan bukti divergensi.
+
+\subsubsection{Definisi Kurvatur dengan Fungsi Parametrik Panjang
+Kurva}\label{definisi-kurvatur-dengan-fungsi-parametrik-panjang-kurva}
+
+\textbf{Perintah 193.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}fx \&= r*cos(t); fy \&=r*sin(t);}
+\end{Highlighting}
+\end{Shaded}
+
+Keluaran teks tidak tersimpan; lihat grafik sumber bila perintah
+visualisasi, atau jalankan ulang di EMT.
+
+Catatan: Evaluasi menggunakan definisi dan variabel yang telah dibentuk
+pada langkah sebelumnya. Nilai tersimpan menunjukkan hasil substitusi
+atau keadaan komputasi pada tahap ini.
+
+\textbf{Perintah 194.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}\&assume(t\textgreater{}0,r\textgreater{}0); s \&=integrate(sqrt(diff(fx,t)\^{}2+diff(fy,t)\^{}2),t,0,t); s // elemen panjang kurva, panjang busur lingkaran (s)}
+\NormalTok{r t}
+\end{Highlighting}
+\end{Shaded}
+
+Catatan: Integrasi simbolik menghasilkan bentuk eksak jika tersedia;
+integrasi numerik memberikan hampiran. Untuk integral tentu, batas dan
+tanda integran menentukan hasil; keluaran yang masih berupa integral
+bukan bukti divergensi.
+
+\textbf{Perintah 195.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}\&kill(s); fx \&= r*cos(s/r); fy \&=r*sin(s/r); // definisi ulang persamaan parametrik terhadap s dengan substitusi t=s/r}
+\end{Highlighting}
+\end{Shaded}
+
+Keluaran teks tidak tersimpan; lihat grafik sumber bila perintah
+visualisasi, atau jalankan ulang di EMT.
+
+Catatan: Perintah mengatur keadaan simbolik Maxima. Asumsi membatasi
+domain; penghapusan mencegah pengaruh pada contoh berikutnya.
+
+\textbf{Perintah 196.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}k \&= trigsimp(sqrt(diff(fx,s,2)\^{}2+diff(fy,s,2)\^{}2)); $k // nilai kurvatur lingkaran dengan menggunakan definisi di atas}
+\end{Highlighting}
+\end{Shaded}
+
+\[\frac{1}{r}\]
+
+Catatan: Diferensiasi mengukur laju perubahan; orde turunan dan variabel
+harus sesuai. Turunan numerik dapat memiliki galat pembulatan dan
+pemotongan.
+
+\textbf{Perintah 197.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}function f(x) \&= a*x\^{}2+b*x+c; $y=f(x)}
+\end{Highlighting}
+\end{Shaded}
+
+\[y = a\, x^{2} + b\, x + c\]
+
+Catatan: Perintah mendefinisikan fungsi untuk dipakai pada langkah
+berikutnya. Operator := bersifat numerik, \&= simbolik yang dapat
+dievaluasi, dan \&\&= simbolik murni; map mendukung evaluasi vektor.
+
+\textbf{Perintah 198.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}function k(x) \&= (diff(f(x),x,2))/(1+diff(f(x),x)\^{}2)\^{}(3/2); $\textquotesingle{}k(x)=k(x) // kelengkungan parabola }
+\end{Highlighting}
+\end{Shaded}
+
+\[k(x) = \frac{2\, a}{\left( (2\, a\, x + b)^{2} + 1 \right)^{\frac{3}{2}}}\]
+
+Catatan: Diferensiasi mengukur laju perubahan; orde turunan dan variabel
+harus sesuai. Turunan numerik dapat memiliki galat pembulatan dan
+pemotongan.
+
+\textbf{Perintah 199.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}function f(x) \&= x\^{}2+x+1; $y=f(x) // akan kita plot kelengkungan parabola untuk a=b=c=1}
+\end{Highlighting}
+\end{Shaded}
+
+\[y = x^{2} + x + 1\]
+
+Catatan: Perintah membentuk visualisasi dari ekspresi atau data yang
+sudah dihitung. Opsi add menumpuk kurva, sedangkan points menandai
+titik; grafik harus diperiksa terhadap domain dan skala.
+
+\textbf{Perintah 200.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}function k(x) \&= (diff(f(x),x,2))/(1+diff(f(x),x)\^{}2)\^{}(3/2); $\textquotesingle{}k(x)=k(x) // kelengkungan parabola }
+\end{Highlighting}
+\end{Shaded}
+
+\[k(x) = \frac{2}{\left( (2\, x + 1)^{2} + 1 \right)^{\frac{3}{2}}}\]
+
+\[( - 1/2,3/4),\ 1/k(2) = 1/2,\]
+
+Catatan: Diferensiasi mengukur laju perubahan; orde turunan dan variabel
+harus sesuai. Turunan numerik dapat memiliki galat pembulatan dan
+pemotongan.
+
+\textbf{Perintah 201.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}plot2d(["f(x)", "k(x)"],{-}2,1, color=[blue,red]); plot2d("1/k(x)",{-}1.5,1,color=green,\textgreater{}add); ...}
+\end{Highlighting}
+\end{Shaded}
+
+Keluaran teks tidak tersimpan; lihat grafik sumber bila perintah
+visualisasi, atau jalankan ulang di EMT.
+
+Catatan: Perintah membentuk visualisasi dari ekspresi atau data yang
+sudah dihitung. Opsi add menumpuk kurva, sedangkan points menandai
+titik; grafik harus diperiksa terhadap domain dan skala.
+
+\textbf{Perintah 202.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}plot2d("{-}1/2+1/k({-}1/2)*cos(x)","5/4+1/k({-}1/2)*sin(x)",xmin=0,xmax=2pi,\textgreater{}add,color=blue):}
+\end{Highlighting}
+\end{Shaded}
+
+\[F(x,y) = 0\]
+
+\[F_{x} = \frac{\partial F}{\partial x},\ F_{y} = \frac{\partial F}{\partial y},\ F_{xy} = \frac{\partial}{\partial y}\left( \frac{\partial F}{\partial x} \right),\ F_{xx} = \frac{\partial}{\partial x}\left( \frac{\partial F}{\partial x} \right),\ F_{yy} = \frac{\partial}{\partial y}\left( \frac{\partial F}{\partial y} \right),\]
+
+\[F_{x}dx + F_{y}dy = 0\text{ atau }\frac{dy}{dx} = - \frac{F_{x}}{F_{y}},\]
+
+Catatan: Perintah membentuk visualisasi dari ekspresi atau data yang
+sudah dihitung. Opsi add menumpuk kurva, sedangkan points menandai
+titik; grafik harus diperiksa terhadap domain dan skala.
+
+\textbf{Perintah 203.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}function F(x,y) \&=a*x\^{}2+b*x+c{-}y; $F(x,y)}
+\end{Highlighting}
+\end{Shaded}
+
+\[- y + a\, x^{2} + b\, x + c\]
+
+Catatan: Perintah mendefinisikan fungsi untuk dipakai pada langkah
+berikutnya. Operator := bersifat numerik, \&= simbolik yang dapat
+dievaluasi, dan \&\&= simbolik murni; map mendukung evaluasi vektor.
+
+\textbf{Perintah 204.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}Fx \&= diff(F(x,y),x), Fxx \&=diff(F(x,y),x,2), Fy \&=diff(F(x,y),y), Fxy \&=diff(diff(F(x,y),x),y), Fyy \&=diff(F(x,y),y,2)  }
+\NormalTok{2 a x + b}
+\NormalTok{                                                               2 a}
+\NormalTok{                                                               {-} 1}
+\NormalTok{                                                                0}
+\NormalTok{                                                                0}
+\end{Highlighting}
+\end{Shaded}
+
+Catatan: Diferensiasi mengukur laju perubahan; orde turunan dan variabel
+harus sesuai. Turunan numerik dapat memiliki galat pembulatan dan
+pemotongan.
+
+\textbf{Perintah 205.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}function k(x) \&= (Fy\^{}2*Fxx{-}2*Fx*Fy*Fxy+Fx\^{}2*Fyy)/(Fx\^{}2+Fy\^{}2)\^{}(3/2); $\textquotesingle{}k(x)=k(x) // kurvatur parabola tersebut}
+\end{Highlighting}
+\end{Shaded}
+
+\[k(x) = \frac{2\, a}{\left( (2\, a\, x + b)^{2} + 1 \right)^{\frac{3}{2}}}\]
+
+Catatan: Perintah mendefinisikan fungsi untuk dipakai pada langkah
+berikutnya. Operator := bersifat numerik, \&= simbolik yang dapat
+dievaluasi, dan \&\&= simbolik murni; map mendukung evaluasi vektor.
+
+\subsubsection{Barisan dan Deret}\label{barisan-dan-deret}
+
+\textbf{Perintah 206.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}1:10 // barisan sederhana}
+\NormalTok{[1,  2,  3,  4,  5,  6,  7,  8,  9,  10]}
+\end{Highlighting}
+\end{Shaded}
+
+Catatan: Perintah membentuk data atau mengatur parameter perhitungan;
+periksa panjang vektor, batas dan jarak antar elemen.
+
+\textbf{Perintah 207.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}1:2:30}
+\NormalTok{[1,  3,  5,  7,  9,  11,  13,  15,  17,  19,  21,  23,  25,  27,  29]}
+\end{Highlighting}
+\end{Shaded}
+
+\[x_{k + 1} = g\left( x_{k} \right),\ x_{0} = x_{0},k = 1,2,3,...,n.\]
+
+Catatan: Perintah membentuk data atau mengatur parameter perhitungan;
+periksa panjang vektor, batas dan jarak antar elemen.
+
+\subsubsection{Iterasi dan Barisan}\label{iterasi-dan-barisan}
+
+\textbf{Perintah 208.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}q=1.05; iterate("x*q",1000,n=10)\textquotesingle{}}
+\NormalTok{1000}
+\NormalTok{         1050}
+\NormalTok{       1102.5}
+\NormalTok{      1157.63}
+\NormalTok{      1215.51}
+\NormalTok{      1276.28}
+\NormalTok{       1340.1}
+\NormalTok{       1407.1}
+\NormalTok{      1477.46}
+\NormalTok{      1551.33}
+\NormalTok{      1628.89}
+\end{Highlighting}
+\end{Shaded}
+
+Catatan: Perintah membentuk suku berulang dari nilai awal. Amati
+perubahan antar suku untuk menilai konvergensi; jumlah iterasi terbatas
+bukan bukti limit.
+
+\textbf{Perintah 209.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}r=0.005; plot2d(iterate("(1+0.8*r)*x{-}10000",1000000,n=130)):}
+\end{Highlighting}
+\end{Shaded}
+
+Keluaran teks tidak tersimpan; lihat grafik sumber bila perintah
+visualisasi, atau jalankan ulang di EMT.
+
+Catatan: Perintah membentuk visualisasi dari ekspresi atau data yang
+sudah dihitung. Opsi add menumpuk kurva, sedangkan points menandai
+titik; grafik harus diperiksa terhadap domain dan skala.
+
+\textbf{Perintah 210.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}$solve(0.8*r*A{-}a,A), $\% with [r=0.005, a=10] }
+\end{Highlighting}
+\end{Shaded}
+
+\[\lbrack A = 2500.0\rbrack\]
+
+Catatan: Perintah mencari akar persamaan. Hasil perlu disubstitusikan
+kembali dan dipilih sesuai interval atau domain persoalan.
+
+\textbf{Perintah 211.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}function saldo(x,r,a) := round((1+0.8*r)*x{-}a,2);}
+\end{Highlighting}
+\end{Shaded}
+
+Keluaran teks tidak tersimpan; lihat grafik sumber bila perintah
+visualisasi, atau jalankan ulang di EMT.
+
+Catatan: Perintah mendefinisikan fungsi untuk dipakai pada langkah
+berikutnya. Operator := bersifat numerik, \&= simbolik yang dapat
+dievaluasi, dan \&\&= simbolik murni; map mendukung evaluasi vektor.
+
+\textbf{Perintah 212.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}iterate(\{\{"saldo",0.005,10\}\},1000,n=6)}
+\NormalTok{[1000,  994,  987.98,  981.93,  975.86,  969.76,  963.64]}
+\end{Highlighting}
+\end{Shaded}
+
+Catatan: Perintah membentuk suku berulang dari nilai awal. Amati
+perubahan antar suku untuk menilai konvergensi; jumlah iterasi terbatas
+bukan bukti limit.
+
+\textbf{Perintah 213.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}iterate(\{\{"saldo",0.005,10\}\},2000,n=6)}
+\NormalTok{[2000,  1998,  1995.99,  1993.97,  1991.95,  1989.92,  1987.88]}
+\end{Highlighting}
+\end{Shaded}
+
+Catatan: Perintah membentuk suku berulang dari nilai awal. Amati
+perubahan antar suku untuk menilai konvergensi; jumlah iterasi terbatas
+bukan bukti limit.
+
+\textbf{Perintah 214.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}iterate(\{\{"saldo",0.005,10\}\},2500,n=6)}
+\NormalTok{[2500,  2500,  2500,  2500,  2500,  2500,  2500]}
+\end{Highlighting}
+\end{Shaded}
+
+Catatan: Perintah membentuk suku berulang dari nilai awal. Amati
+perubahan antar suku untuk menilai konvergensi; jumlah iterasi terbatas
+bukan bukti limit.
+
+\textbf{Perintah 215.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}iterate(\{\{"saldo",0.005,10\}\},3000,n=6)}
+\NormalTok{[3000,  3002,  3004.01,  3006.03,  3008.05,  3010.08,  3012.12]}
+\end{Highlighting}
+\end{Shaded}
+
+\[x_{n} = x_{n - 1} + x_{n - 2},\quad x_{1} = 1,\quad x_{2} = 1\]
+
+Catatan: Perintah membentuk suku berulang dari nilai awal. Amati
+perubahan antar suku untuk menilai konvergensi; jumlah iterasi terbatas
+bukan bukti limit.
+
+\textbf{Perintah 216.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}sequence("x[n{-}1]+x[n{-}2]",[1,1],15)}
+\NormalTok{[1,  1,  2,  3,  5,  8,  13,  21,  34,  55,  89,  144,  233,  377,  610]}
+\end{Highlighting}
+\end{Shaded}
+
+Catatan: Perintah membentuk suku berulang dari nilai awal. Amati
+perubahan antar suku untuk menilai konvergensi; jumlah iterasi terbatas
+bukan bukti limit.
+
+\textbf{Perintah 217.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}$\textquotesingle{}(1+sqrt(5))/2=float((1+sqrt(5))/2)}
+\end{Highlighting}
+\end{Shaded}
+
+\[\frac{\sqrt{5} + 1}{2} = 1.618033988749895\]
+
+Catatan: Konversi float menampilkan bentuk desimal dari ekspresi
+simbolik sebelumnya; ketelitian terbatas oleh representasi numerik.
+
+\textbf{Perintah 218.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}plot2d(sequence("x[n{-}1]+x[n{-}2]",[1,1],250)\^{}(1/(1:250))):}
+\end{Highlighting}
+\end{Shaded}
+
+Keluaran teks tidak tersimpan; lihat grafik sumber bila perintah
+visualisasi, atau jalankan ulang di EMT.
+
+Catatan: Perintah membentuk visualisasi dari ekspresi atau data yang
+sudah dihitung. Opsi add menumpuk kurva, sedangkan points menandai
+titik; grafik harus diperiksa terhadap domain dan skala.
+
+\textbf{Perintah 219.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}x=ones(500); for k=3 to 500; x[k]=x[k{-}1]+x[k{-}2]; end;}
+\end{Highlighting}
+\end{Shaded}
+
+Keluaran teks tidak tersimpan; lihat grafik sumber bila perintah
+visualisasi, atau jalankan ulang di EMT.
+
+Catatan: Evaluasi menggunakan definisi dan variabel yang telah dibentuk
+pada langkah sebelumnya. Nilai tersimpan menunjukkan hasil substitusi
+atau keadaan komputasi pada tahap ini.
+
+\textbf{Perintah 220.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}sequence("sum(x)",1,10)}
+\NormalTok{[1,  1,  2,  4,  8,  16,  32,  64,  128,  256]}
+\end{Highlighting}
+\end{Shaded}
+
+\[x_{n} = A \cdot x_{n - 1},\]
+
+Catatan: Perintah membentuk suku berulang dari nilai awal. Amati
+perubahan antar suku untuk menilai konvergensi; jumlah iterasi terbatas
+bukan bukti limit.
+
+\textbf{Perintah 221.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}A=[1,1;1,2]; function suku(x,n) := A.x[,n{-}1]}
+\end{Highlighting}
+\end{Shaded}
+
+Keluaran teks tidak tersimpan; lihat grafik sumber bila perintah
+visualisasi, atau jalankan ulang di EMT.
+
+Catatan: Perintah mendefinisikan fungsi untuk dipakai pada langkah
+berikutnya. Operator := bersifat numerik, \&= simbolik yang dapat
+dievaluasi, dan \&\&= simbolik murni; map mendukung evaluasi vektor.
+
+\textbf{Perintah 222.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}sequence("suku",[1;1],6)}
+\NormalTok{1             2             5            13            34            89}
+\NormalTok{            1             3             8            21            55           144}
+\end{Highlighting}
+\end{Shaded}
+
+\[x_{n} = A.x_{n - 1} = A^{2}.x_{n - 2} = A^{3}.x_{n - 3} = ... = A^{n - 1}.x_{1}.\]
+
+Catatan: Perintah membentuk suku berulang dari nilai awal. Amati
+perubahan antar suku untuk menilai konvergensi; jumlah iterasi terbatas
+bukan bukti limit.
+
+\textbf{Perintah 223.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}sequence("matrixpower(A,n).[1;1]",1,6)}
+\NormalTok{1             5            13            34            89           233}
+\NormalTok{            1             8            21            55           144           377}
+\end{Highlighting}
+\end{Shaded}
+
+Catatan: Perintah membentuk suku berulang dari nilai awal. Amati
+perubahan antar suku untuk menilai konvergensi; jumlah iterasi terbatas
+bukan bukti limit.
+
+\subsubsection{Spiral Theodorus}\label{spiral-theodorus}
+
+\textbf{Perintah 224.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}function g(n) := 1+I/sqrt(n)}
+\end{Highlighting}
+\end{Shaded}
+
+Keluaran teks tidak tersimpan; lihat grafik sumber bila perintah
+visualisasi, atau jalankan ulang di EMT.
+
+Catatan: Perintah mendefinisikan fungsi untuk dipakai pada langkah
+berikutnya. Operator := bersifat numerik, \&= simbolik yang dapat
+dievaluasi, dan \&\&= simbolik murni; map mendukung evaluasi vektor.
+
+\textbf{Perintah 225.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}x=sequence("g(n{-}1)*x[n{-}1]",1,17); plot2d(x,r=3.5); textbox(latex("Spiral\textbackslash{} Theodorus"),0.4):}
+\end{Highlighting}
+\end{Shaded}
+
+Keluaran teks tidak tersimpan; lihat grafik sumber bila perintah
+visualisasi, atau jalankan ulang di EMT.
+
+Catatan: Perintah membentuk visualisasi dari ekspresi atau data yang
+sudah dihitung. Opsi add menumpuk kurva, sedangkan points menandai
+titik; grafik harus diperiksa terhadap domain dan skala.
+
+\textbf{Perintah 226.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}for i=1:cols(x); plot2d([0,x[i]],\textgreater{}add); end:}
+\end{Highlighting}
+\end{Shaded}
+
+Keluaran teks tidak tersimpan; lihat grafik sumber bila perintah
+visualisasi, atau jalankan ulang di EMT.
+
+Catatan: Perintah membentuk visualisasi dari ekspresi atau data yang
+sudah dihitung. Opsi add menumpuk kurva, sedangkan points menandai
+titik; grafik harus diperiksa terhadap domain dan skala.
+
+\textbf{Perintah 227.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}function gstep (v) ...}
+\NormalTok{w=[{-}v[2];v[1]];}
+\NormalTok{return v+w/norm(w);}
+\NormalTok{endfunction}
+\end{Highlighting}
+\end{Shaded}
+
+Keluaran teks tidak tersimpan; lihat grafik sumber bila perintah
+visualisasi, atau jalankan ulang di EMT.
+
+Catatan: Perintah mendefinisikan fungsi untuk dipakai pada langkah
+berikutnya. Operator := bersifat numerik, \&= simbolik yang dapat
+dievaluasi, dan \&\&= simbolik murni; map mendukung evaluasi vektor.
+
+\textbf{Perintah 228.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}x=iterate("gstep",[1;0],16); plot2d(x[1],x[2],r=3.5,\textgreater{}points):}
+\end{Highlighting}
+\end{Shaded}
+
+Keluaran teks tidak tersimpan; lihat grafik sumber bila perintah
+visualisasi, atau jalankan ulang di EMT.
+
+Catatan: Perintah membentuk visualisasi dari ekspresi atau data yang
+sudah dihitung. Opsi add menumpuk kurva, sedangkan points menandai
+titik; grafik harus diperiksa terhadap domain dan skala.
+
+\subsubsection{Kekonvergenan}\label{kekonvergenan}
+
+\textbf{Perintah 229.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}iterate("cos(x)",1) // iterasi x(n+1)=cos(x(n)), dengan x(0)=1.}
+\NormalTok{0.739085133216}
+\end{Highlighting}
+\end{Shaded}
+
+\[x = cos(x).\]
+
+Catatan: Perintah membentuk suku berulang dari nilai awal. Amati
+perubahan antar suku untuk menilai konvergensi; jumlah iterasi terbatas
+bukan bukti limit.
+
+\textbf{Perintah 230.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}hasil := iterate("cos(x)",\textasciitilde{}1,2\textasciitilde{}) //iterasi x(n+1)=cos(x(n)), dengan interval awal (1, 2)}
+\NormalTok{\textasciitilde{}0.739085133211,0.7390851332133\textasciitilde{}}
+\end{Highlighting}
+\end{Shaded}
+
+Catatan: Perintah membentuk suku berulang dari nilai awal. Amati
+perubahan antar suku untuk menilai konvergensi; jumlah iterasi terbatas
+bukan bukti limit.
+
+\textbf{Perintah 231.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}h=expand(hasil,100), cos(h) \textless{}\textless{} h}
+\NormalTok{\textasciitilde{}0.73908513309,0.73908513333\textasciitilde{}}
+\NormalTok{1}
+\end{Highlighting}
+\end{Shaded}
+
+Catatan: Manipulasi aljabar mengubah bentuk ekspresi tanpa mengubah
+nilainya pada domain yang sah; bentuk sederhana memudahkan evaluasi.
+
+\textbf{Perintah 232.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}function f(x) := (x+2/x)/2}
+\end{Highlighting}
+\end{Shaded}
+
+Keluaran teks tidak tersimpan; lihat grafik sumber bila perintah
+visualisasi, atau jalankan ulang di EMT.
+
+Catatan: Perintah mendefinisikan fungsi untuk dipakai pada langkah
+berikutnya. Operator := bersifat numerik, \&= simbolik yang dapat
+dievaluasi, dan \&\&= simbolik murni; map mendukung evaluasi vektor.
+
+\textbf{Perintah 233.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}iterate("f",2), sqrt(2)}
+\NormalTok{1.41421356237}
+\NormalTok{1.41421356237}
+\end{Highlighting}
+\end{Shaded}
+
+Catatan: Perintah membentuk suku berulang dari nilai awal. Amati
+perubahan antar suku untuk menilai konvergensi; jumlah iterasi terbatas
+bukan bukti limit.
+
+\textbf{Perintah 234.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}iterate("f",2,5)}
+\NormalTok{[2,  1.5,  1.41667,  1.41422,  1.41421,  1.41421]}
+\end{Highlighting}
+\end{Shaded}
+
+Catatan: Perintah membentuk suku berulang dari nilai awal. Amati
+perubahan antar suku untuk menilai konvergensi; jumlah iterasi terbatas
+bukan bukti limit.
+
+\textbf{Perintah 235.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}niterate("f",\textasciitilde{}1,2\textasciitilde{},5)}
+\NormalTok{[ \textasciitilde{}1,2\textasciitilde{},  \textasciitilde{}1,2\textasciitilde{},  \textasciitilde{}1,2\textasciitilde{},  \textasciitilde{}1,2\textasciitilde{},  \textasciitilde{}1,2\textasciitilde{},  \textasciitilde{}1,2\textasciitilde{} ]}
+\end{Highlighting}
+\end{Shaded}
+
+Catatan: Perintah membentuk suku berulang dari nilai awal. Amati
+perubahan antar suku untuk menilai konvergensi; jumlah iterasi terbatas
+bukan bukti limit.
+
+\textbf{Perintah 236.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}function s(x) := ieval("(x+2/x)/2",x,10)}
+\end{Highlighting}
+\end{Shaded}
+
+\[x = \frac{1}{2}\left( x + \frac{2}{x} \right).\]
+
+\[x = \sqrt{2}.\]
+
+Catatan: Perintah mendefinisikan fungsi untuk dipakai pada langkah
+berikutnya. Operator := bersifat numerik, \&= simbolik yang dapat
+dievaluasi, dan \&\&= simbolik murni; map mendukung evaluasi vektor.
+
+\textbf{Perintah 237.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}iterate("s",\textasciitilde{}1,2\textasciitilde{})}
+\NormalTok{\textasciitilde{}1.41421356236,1.41421356239\textasciitilde{}}
+\end{Highlighting}
+\end{Shaded}
+
+\[\left( a_{n + 1},b_{n + 1} \right) = \left( \frac{a_{n} + b_{n}}{2},\sqrt{a_{n}b_{n}} \right)\]
+
+Catatan: Perintah membentuk suku berulang dari nilai awal. Amati
+perubahan antar suku untuk menilai konvergensi; jumlah iterasi terbatas
+bukan bukti limit.
+
+\textbf{Perintah 238.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}function g(x) := [(x[1]+x[2])/2;sqrt(x[1]*x[2])]}
+\end{Highlighting}
+\end{Shaded}
+
+Keluaran teks tidak tersimpan; lihat grafik sumber bila perintah
+visualisasi, atau jalankan ulang di EMT.
+
+Catatan: Perintah mendefinisikan fungsi untuk dipakai pada langkah
+berikutnya. Operator := bersifat numerik, \&= simbolik yang dapat
+dievaluasi, dan \&\&= simbolik murni; map mendukung evaluasi vektor.
+
+\textbf{Perintah 239.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}iterate("g",[1;5])}
+\NormalTok{2.60401}
+\NormalTok{      2.60401}
+\end{Highlighting}
+\end{Shaded}
+
+Catatan: Perintah membentuk suku berulang dari nilai awal. Amati
+perubahan antar suku untuk menilai konvergensi; jumlah iterasi terbatas
+bukan bukti limit.
+
+\textbf{Perintah 240.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}iterate("g",[1;5],4)}
+\NormalTok{1             3       2.61803       2.60403       2.60401}
+\NormalTok{            5       2.23607       2.59002       2.60399       2.60401}
+\end{Highlighting}
+\end{Shaded}
+
+Catatan: Perintah membentuk suku berulang dari nilai awal. Amati
+perubahan antar suku untuk menilai konvergensi; jumlah iterasi terbatas
+bukan bukti limit.
+
+\textbf{Perintah 241.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}iterate("g",[\textasciitilde{}1\textasciitilde{};\textasciitilde{}5\textasciitilde{}],4)}
+\NormalTok{Interval 2 x 5 matrix}
+\NormalTok{\textasciitilde{}0.999999999999999778,1.00000000000000022\textasciitilde{}     ...}
+\NormalTok{\textasciitilde{}4.99999999999999911,5.00000000000000089\textasciitilde{}     ...}
+\end{Highlighting}
+\end{Shaded}
+
+\[x_{n + 1} = \sqrt{x_{n}}.\]
+
+Catatan: Perintah membentuk suku berulang dari nilai awal. Amati
+perubahan antar suku untuk menilai konvergensi; jumlah iterasi terbatas
+bukan bukti limit.
+
+\textbf{Perintah 242.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}iterate("sqrt(x)",2,10)}
+\NormalTok{[2,  1.41421,  1.18921,  1.09051,  1.04427,  1.0219,  1.01089,  1.00543,  1.00271,  1.00135,}
+\NormalTok{1.00068]}
+\end{Highlighting}
+\end{Shaded}
+
+Catatan: Perintah membentuk suku berulang dari nilai awal. Amati
+perubahan antar suku untuk menilai konvergensi; jumlah iterasi terbatas
+bukan bukti limit.
+
+\textbf{Perintah 243.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}steffenson("sqrt(x)",2,10)}
+\NormalTok{[1.04888,  1.00028,  1,  1]}
+\end{Highlighting}
+\end{Shaded}
+
+Catatan: Perintah membentuk suku berulang dari nilai awal. Amati
+perubahan antar suku untuk menilai konvergensi; jumlah iterasi terbatas
+bukan bukti limit.
+
+\subsubsection{Iterasi menggunakan Loop yang ditulis
+Langsung}\label{iterasi-menggunakan-loop-yang-ditulis-langsung}
+
+\textbf{Perintah 244.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}x=2; repeat x=(x+2/x)/2; until x\^{}2\textasciitilde{}=2; end; x,}
+\NormalTok{1.41421356237}
+\end{Highlighting}
+\end{Shaded}
+
+Catatan: Perintah membentuk suku berulang dari nilai awal. Amati
+perubahan antar suku untuk menilai konvergensi; jumlah iterasi terbatas
+bukan bukti limit.
+
+\textbf{Perintah 245.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}v=[1]; for i=2 to 8; v=v|(v[i{-}1]*i); end; v,}
+\NormalTok{[1,  2,  6,  24,  120,  720,  5040,  40320]}
+\end{Highlighting}
+\end{Shaded}
+
+Catatan: Evaluasi menggunakan definisi dan variabel yang telah dibentuk
+pada langkah sebelumnya. Nilai tersimpan menunjukkan hasil substitusi
+atau keadaan komputasi pada tahap ini.
+
+\textbf{Perintah 246.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}v=ones(1,100); for i=2 to cols(v); v[i]=v[i{-}1]*i; end; ...}
+\end{Highlighting}
+\end{Shaded}
+
+Keluaran teks tidak tersimpan; lihat grafik sumber bila perintah
+visualisasi, atau jalankan ulang di EMT.
+
+Catatan: Evaluasi menggunakan definisi dan variabel yang telah dibentuk
+pada langkah sebelumnya. Nilai tersimpan menunjukkan hasil substitusi
+atau keadaan komputasi pada tahap ini.
+
+\textbf{Perintah 247.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}plot2d(v,logplot=1); textbox(latex(\&log(n)),x=0.5):}
+\end{Highlighting}
+\end{Shaded}
+
+Keluaran teks tidak tersimpan; lihat grafik sumber bila perintah
+visualisasi, atau jalankan ulang di EMT.
+
+Catatan: Perintah membentuk visualisasi dari ekspresi atau data yang
+sudah dihitung. Opsi add menumpuk kurva, sedangkan points menandai
+titik; grafik harus diperiksa terhadap domain dan skala.
+
+\textbf{Perintah 248.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}A =[0.5,0.2;0.7,0.1]; b=[2;2]; ...}
+\end{Highlighting}
+\end{Shaded}
+
+Keluaran teks tidak tersimpan; lihat grafik sumber bila perintah
+visualisasi, atau jalankan ulang di EMT.
+
+Catatan: Evaluasi menggunakan definisi dan variabel yang telah dibentuk
+pada langkah sebelumnya. Nilai tersimpan menunjukkan hasil substitusi
+atau keadaan komputasi pada tahap ini.
+
+\textbf{Perintah 249.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}x=[1;1]; repeat xnew=A.x{-}b; until all(xnew\textasciitilde{}=x); x=xnew; end; ...}
+\end{Highlighting}
+\end{Shaded}
+
+Keluaran teks tidak tersimpan; lihat grafik sumber bila perintah
+visualisasi, atau jalankan ulang di EMT.
+
+Catatan: Perintah membentuk suku berulang dari nilai awal. Amati
+perubahan antar suku untuk menilai konvergensi; jumlah iterasi terbatas
+bukan bukti limit.
+
+\textbf{Perintah 250.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}x,}
+\NormalTok{{-}7.09677}
+\NormalTok{     {-}7.74194}
+\end{Highlighting}
+\end{Shaded}
+
+Catatan: Evaluasi menggunakan definisi dan variabel yang telah dibentuk
+pada langkah sebelumnya. Nilai tersimpan menunjukkan hasil substitusi
+atau keadaan komputasi pada tahap ini.
+
+\subsubsection{Iterasi di dalam Fungsi}\label{iterasi-di-dalam-fungsi}
+
+\textbf{Perintah 251.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}function map hiter(f$,x0) ...}
+\NormalTok{x=x0;}
+\NormalTok{maxiter=0;}
+\NormalTok{repeat}
+\NormalTok{  xnew=f$(x);}
+\NormalTok{  maxiter=maxiter+1;}
+\NormalTok{  until xnew\textasciitilde{}=x;}
+\NormalTok{  x=xnew;}
+\NormalTok{end;}
+\NormalTok{return maxiter;}
+\NormalTok{endfunction}
+\end{Highlighting}
+\end{Shaded}
+
+Keluaran teks tidak tersimpan; lihat grafik sumber bila perintah
+visualisasi, atau jalankan ulang di EMT.
+
+Catatan: Perintah mendefinisikan fungsi untuk dipakai pada langkah
+berikutnya. Operator := bersifat numerik, \&= simbolik yang dapat
+dievaluasi, dan \&\&= simbolik murni; map mendukung evaluasi vektor.
+
+\textbf{Perintah 252.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}hiter("(x+2/x)/2",2)}
+\NormalTok{5}
+\end{Highlighting}
+\end{Shaded}
+
+Catatan: Evaluasi menggunakan definisi dan variabel yang telah dibentuk
+pada langkah sebelumnya. Nilai tersimpan menunjukkan hasil substitusi
+atau keadaan komputasi pada tahap ini.
+
+\textbf{Perintah 253.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}x=1.5:0.1:10; hasil=hiter("(x+2/x)/2",x); ...}
+\end{Highlighting}
+\end{Shaded}
+
+Keluaran teks tidak tersimpan; lihat grafik sumber bila perintah
+visualisasi, atau jalankan ulang di EMT.
+
+Catatan: Perintah membentuk data atau mengatur parameter perhitungan;
+periksa panjang vektor, batas dan jarak antar elemen.
+
+\textbf{Perintah 254.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}  plot2d(x,hasil):}
+\end{Highlighting}
+\end{Shaded}
+
+Keluaran teks tidak tersimpan; lihat grafik sumber bila perintah
+visualisasi, atau jalankan ulang di EMT.
+
+Catatan: Perintah membentuk visualisasi dari ekspresi atau data yang
+sudah dihitung. Opsi add menumpuk kurva, sedangkan points menandai
+titik; grafik harus diperiksa terhadap domain dan skala.
+
+\textbf{Perintah 255.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}hasil[1:10]}
+\NormalTok{[4,  5,  5,  5,  5,  5,  6,  6,  6,  6]}
+\end{Highlighting}
+\end{Shaded}
+
+Catatan: Perintah membentuk data atau mengatur parameter perhitungan;
+periksa panjang vektor, batas dan jarak antar elemen.
+
+\textbf{Perintah 256.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}x[nonzeros(differences(hasil))]}
+\NormalTok{[1.5,  2,  3.4,  6.6]}
+\end{Highlighting}
+\end{Shaded}
+
+Catatan: Diferensiasi mengukur laju perubahan; orde turunan dan variabel
+harus sesuai. Turunan numerik dapat memiliki galat pembulatan dan
+pemotongan.
+
+\textbf{Perintah 257.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}p \&= x\^{}3{-}1; newton \&= x{-}p/diff(p,x); $newton}
+\end{Highlighting}
+\end{Shaded}
+
+\[x - \frac{x^{3} - 1}{3\, x^{2}}\]
+
+Catatan: Diferensiasi mengukur laju perubahan; orde turunan dan variabel
+harus sesuai. Turunan numerik dapat memiliki galat pembulatan dan
+pemotongan.
+
+\textbf{Perintah 258.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}function iterasi(f$,x,n=10) ...}
+\NormalTok{loop 1 to n; x=f$(x); end;}
+\NormalTok{return x;}
+\NormalTok{endfunction}
+\end{Highlighting}
+\end{Shaded}
+
+Keluaran teks tidak tersimpan; lihat grafik sumber bila perintah
+visualisasi, atau jalankan ulang di EMT.
+
+Catatan: Perintah mendefinisikan fungsi untuk dipakai pada langkah
+berikutnya. Operator := bersifat numerik, \&= simbolik yang dapat
+dievaluasi, dan \&\&= simbolik murni; map mendukung evaluasi vektor.
+
+\textbf{Perintah 259.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}r=1.5; x=linspace({-}r,r,501); Z=x+I*x\textquotesingle{}; W=iterasi(newton,Z);}
+\end{Highlighting}
+\end{Shaded}
+
+Keluaran teks tidak tersimpan; lihat grafik sumber bila perintah
+visualisasi, atau jalankan ulang di EMT.
+
+Catatan: Perintah membentuk data atau mengatur parameter perhitungan;
+periksa panjang vektor, batas dan jarak antar elemen.
+
+\textbf{Perintah 260.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}z=\&solve(p)()}
+\NormalTok{[ {-}0.5+0.866025i,  {-}0.5{-}0.866025i,  1+0i  ]}
+\end{Highlighting}
+\end{Shaded}
+
+Catatan: Perintah mencari akar persamaan. Hasil perlu disubstitusikan
+kembali dan dipilih sesuai interval atau domain persoalan.
+
+\textbf{Perintah 261.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}C=rgb(max(abs(W{-}z[1]),1),max(abs(W{-}z[2]),1),max(abs(W{-}z[3]),1)); ...}
+\end{Highlighting}
+\end{Shaded}
+
+Keluaran teks tidak tersimpan; lihat grafik sumber bila perintah
+visualisasi, atau jalankan ulang di EMT.
+
+Catatan: Evaluasi menggunakan definisi dan variabel yang telah dibentuk
+pada langkah sebelumnya. Nilai tersimpan menunjukkan hasil substitusi
+atau keadaan komputasi pada tahap ini.
+
+\textbf{Perintah 262.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}  plot2d(none,{-}r,r,{-}r,r); plotrgb(C):}
+\end{Highlighting}
+\end{Shaded}
+
+Keluaran teks tidak tersimpan; lihat grafik sumber bila perintah
+visualisasi, atau jalankan ulang di EMT.
+
+Catatan: Perintah membentuk visualisasi dari ekspresi atau data yang
+sudah dihitung. Opsi add menumpuk kurva, sedangkan points menandai
+titik; grafik harus diperiksa terhadap domain dan skala.
+
+\subsubsection{Iterasi Simbolik}\label{iterasi-simbolik}
+
+\textbf{Perintah 263.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}\&powerdisp:true // untuk menampilkan deret pangkat mulai dari suku berpangkat terkecil}
+\NormalTok{true}
+\end{Highlighting}
+\end{Shaded}
+
+Catatan: Perintah membentuk data atau mengatur parameter perhitungan;
+periksa panjang vektor, batas dan jarak antar elemen.
+
+\textbf{Perintah 264.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}deret \&= makelist(taylor(exp(x),x,0,k),k,1,3); $deret // barisan deret Taylor untuk e\^{}x}
+\end{Highlighting}
+\end{Shaded}
+
+\[\left\lbrack 1 + x,1 + x + \frac{x^{2}}{2},1 + x + \frac{x^{2}}{2} + \frac{x^{3}}{6} \right\rbrack\]
+
+Catatan: Ekspansi Taylor membentuk polinomial dari turunan pada pusat
+ekspansi. Ketelitian bergantung pada orde dan jarak dari pusat.
+
+\textbf{Perintah 265.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}plot2d("exp(x)",0,3); // plot fungsi aslinya, e\^{}x}
+\end{Highlighting}
+\end{Shaded}
+
+Keluaran teks tidak tersimpan; lihat grafik sumber bila perintah
+visualisasi, atau jalankan ulang di EMT.
+
+Catatan: Perintah membentuk visualisasi dari ekspresi atau data yang
+sudah dihitung. Opsi add menumpuk kurva, sedangkan points menandai
+titik; grafik harus diperiksa terhadap domain dan skala.
+
+\textbf{Perintah 266.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}plot2d(mxm2str("deret"),\textgreater{}add,color=4:6): // plot ketiga deret taylor hampiran fungsi tersebut}
+\end{Highlighting}
+\end{Shaded}
+
+Keluaran teks tidak tersimpan; lihat grafik sumber bila perintah
+visualisasi, atau jalankan ulang di EMT.
+
+Catatan: Perintah membentuk visualisasi dari ekspresi atau data yang
+sudah dihitung. Opsi add menumpuk kurva, sedangkan points menandai
+titik; grafik harus diperiksa terhadap domain dan skala.
+
+\textbf{Perintah 267.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}$deret[3]}
+\end{Highlighting}
+\end{Shaded}
+
+\[1 + x + \frac{x^{2}}{2} + \frac{x^{3}}{6}\]
+
+Catatan: Evaluasi menggunakan definisi dan variabel yang telah dibentuk
+pada langkah sebelumnya. Nilai tersimpan menunjukkan hasil substitusi
+atau keadaan komputasi pada tahap ini.
+
+\textbf{Perintah 268.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}plot2d(["exp(x)",\&deret[1],\&deret[2],\&deret[3]],0,3,color=1:4):}
+\end{Highlighting}
+\end{Shaded}
+
+Keluaran teks tidak tersimpan; lihat grafik sumber bila perintah
+visualisasi, atau jalankan ulang di EMT.
+
+Catatan: Perintah membentuk visualisasi dari ekspresi atau data yang
+sudah dihitung. Opsi add menumpuk kurva, sedangkan points menandai
+titik; grafik harus diperiksa terhadap domain dan skala.
+
+\textbf{Perintah 269.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}$sum(sin(k*x)/k,k,1,5)}
+\end{Highlighting}
+\end{Shaded}
+
+\[\sin x + \frac{\sin(2\, x)}{2} + \frac{\sin(3\, x)}{3} + \frac{\sin(4\, x)}{4} + \frac{\sin(5\, x)}{5}\]
+
+\[y = sin(x) + \frac{\sin 3x}{3} + \frac{\sin 5x}{5} + \ldots.\]
+
+Catatan: Penjumlahan menggabungkan suku pada indeks yang ditentukan.
+Untuk deret tak hingga, konvergensi perlu dibuktikan sebelum menafsirkan
+jumlah.
+
+\textbf{Perintah 270.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}plot2d(\&sum(sin((2*k+1)*x)/(2*k+1),k,0,20),0,2pi):}
+\end{Highlighting}
+\end{Shaded}
+
+\[y = \sum_{k = 1}^{100}\frac{\sin(kx)}{k},\quad 0 \leq x \leq 2\pi.\]
+
+Catatan: Perintah membentuk visualisasi dari ekspresi atau data yang
+sudah dihitung. Opsi add menumpuk kurva, sedangkan points menandai
+titik; grafik harus diperiksa terhadap domain dan skala.
+
+\textbf{Perintah 271.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}x=linspace(0,2pi,1000); k=1:100; y=sum(sin(k*x\textquotesingle{})/k)\textquotesingle{}; plot2d(x,y):}
+\end{Highlighting}
+\end{Shaded}
+
+Keluaran teks tidak tersimpan; lihat grafik sumber bila perintah
+visualisasi, atau jalankan ulang di EMT.
+
+Catatan: Perintah membentuk visualisasi dari ekspresi atau data yang
+sudah dihitung. Opsi add menumpuk kurva, sedangkan points menandai
+titik; grafik harus diperiksa terhadap domain dan skala.
+
+\subsubsection{Tabel Fungsi}\label{tabel-fungsi}
+
+\textbf{Perintah 272.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}mxmtable("diffat(x\^{}x,x=1,n)","n",1,8,frac=1);}
+\NormalTok{1}
+\NormalTok{        2}
+\NormalTok{        3}
+\NormalTok{        8}
+\NormalTok{       10}
+\NormalTok{       54}
+\NormalTok{      {-}42}
+\NormalTok{      944}
+\end{Highlighting}
+\end{Shaded}
+
+Catatan: Diferensiasi mengukur laju perubahan; orde turunan dan variabel
+harus sesuai. Turunan numerik dapat memiliki galat pembulatan dan
+pemotongan.
+
+\textbf{Perintah 273.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}$\textquotesingle{}sum(k, k, 1, n) = factor(ev(sum(k, k, 1, n),simpsum=true)) // simpsum:menghitung deret secara simbolik}
+\end{Highlighting}
+\end{Shaded}
+
+\[\sum_{k = 1}^{n}k = \frac{n\,(n + 1)}{2}\]
+
+Catatan: Penjumlahan menggabungkan suku pada indeks yang ditentukan.
+Untuk deret tak hingga, konvergensi perlu dibuktikan sebelum menafsirkan
+jumlah.
+
+\textbf{Perintah 274.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}$\textquotesingle{}sum(1/(3\^{}k+k), k, 0, inf) = factor(ev(sum(1/(3\^{}k+k), k, 0, inf),simpsum=true))}
+\end{Highlighting}
+\end{Shaded}
+
+\[\sum_{k = 0}^{\infty}\frac{1}{3^{k} + k} = \sum_{k = 0}^{\infty}\frac{1}{3^{k} + k}\]
+
+Catatan: Penjumlahan menggabungkan suku pada indeks yang ditentukan.
+Untuk deret tak hingga, konvergensi perlu dibuktikan sebelum menafsirkan
+jumlah.
+
+\textbf{Perintah 275.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}$\textquotesingle{}sum(1/x\^{}2, x, 1, inf)= ev(sum(1/x\^{}2, x, 1, inf),simpsum=true) // ev: menghitung nilai ekspresi}
+\end{Highlighting}
+\end{Shaded}
+
+\[\sum_{x = 1}^{\infty}\frac{1}{x^{2}} = \frac{\pi^{2}}{6}\]
+
+Catatan: Penjumlahan menggabungkan suku pada indeks yang ditentukan.
+Untuk deret tak hingga, konvergensi perlu dibuktikan sebelum menafsirkan
+jumlah.
+
+\textbf{Perintah 276.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}$\textquotesingle{}sum(({-}1)\^{}(k{-}1)/k, k, 1, inf) = factor(ev(sum(({-}1)\^{}(x{-}1)/x, x, 1, inf),simpsum=true))}
+\end{Highlighting}
+\end{Shaded}
+
+\[\sum_{k = 1}^{\infty}\frac{( - 1)^{k - 1}}{k} = - \sum_{x = 1}^{\infty}\frac{( - 1)^{x}}{x}\]
+
+Catatan: Penjumlahan menggabungkan suku pada indeks yang ditentukan.
+Untuk deret tak hingga, konvergensi perlu dibuktikan sebelum menafsirkan
+jumlah.
+
+\textbf{Perintah 277.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}$\textquotesingle{}sum(({-}1)\^{}k/(2*k{-}1), k, 1, inf) = factor(ev(sum(({-}1)\^{}k/(2*k{-}1), k, 1, inf),simpsum=true))}
+\end{Highlighting}
+\end{Shaded}
+
+\[\sum_{k = 1}^{\infty}\frac{( - 1)^{k}}{2\, k - 1} = \sum_{k = 1}^{\infty}\frac{( - 1)^{k}}{2\, k - 1}\]
+
+Catatan: Penjumlahan menggabungkan suku pada indeks yang ditentukan.
+Untuk deret tak hingga, konvergensi perlu dibuktikan sebelum menafsirkan
+jumlah.
+
+\textbf{Perintah 278.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}$ev(sum(1/n!, n, 0, inf),simpsum=true)}
+\end{Highlighting}
+\end{Shaded}
+
+\[\sum_{n = 0}^{\infty}\frac{1}{n!}\]
+
+Catatan: Penjumlahan menggabungkan suku pada indeks yang ditentukan.
+Untuk deret tak hingga, konvergensi perlu dibuktikan sebelum menafsirkan
+jumlah.
+
+\textbf{Perintah 279.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}\&assume(abs(x)\textless{}1); $\textquotesingle{}sum(a*x\^{}k, k, 0, inf)=ev(sum(a*x\^{}k, k, 0, inf),simpsum=true), \&forget(abs(x)\textless{}1);}
+\end{Highlighting}
+\end{Shaded}
+
+\[a\,\sum_{k = 0}^{\infty}x^{k} = \frac{a}{1 - x}\]
+
+Catatan: Perintah mengatur keadaan simbolik Maxima. Asumsi membatasi
+domain; penghapusan mencegah pengaruh pada contoh berikutnya.
+
+\textbf{Perintah 280.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}$\textquotesingle{}sum(x\^{}k/k!,k,0,inf)=ev(sum(x\^{}k/k!,k,0,inf),simpsum=true)}
+\end{Highlighting}
+\end{Shaded}
+
+\[\sum_{k = 0}^{\infty}\frac{x^{k}}{k!} = \sum_{k = 0}^{\infty}\frac{x^{k}}{k!}\]
+
+Catatan: Penjumlahan menggabungkan suku pada indeks yang ditentukan.
+Untuk deret tak hingga, konvergensi perlu dibuktikan sebelum menafsirkan
+jumlah.
+
+\textbf{Perintah 281.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}$limit(sum(x\^{}k/k!,k,0,n),n,inf)}
+\end{Highlighting}
+\end{Shaded}
+
+\[\lim_{n \rightarrow \infty}\sum_{k = 0}^{n}\frac{x^{k}}{k!}\]
+
+Catatan: Nilai limit menggambarkan perilaku fungsi saat variabel
+mendekati titik atau tak hingga, bukan selalu nilai fungsi di titik itu.
+Jika hasil ind, und, atau infinity muncul, periksa osilasi, domain dan
+limit satu sisi.
+
+\textbf{Perintah 282.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}function d(n) \&= sum(1/(k\^{}2{-}k),k,2,n); $\textquotesingle{}d(n)=d(n)}
+\end{Highlighting}
+\end{Shaded}
+
+\[d(n) = \sum_{k = 2}^{n}\frac{1}{k^{2} - k}\]
+
+Catatan: Perintah mendefinisikan fungsi untuk dipakai pada langkah
+berikutnya. Operator := bersifat numerik, \&= simbolik yang dapat
+dievaluasi, dan \&\&= simbolik murni; map mendukung evaluasi vektor.
+
+\textbf{Perintah 283.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}$d(10)=ev(d(10),simpsum=true)}
+\end{Highlighting}
+\end{Shaded}
+
+\[\sum_{k = 2}^{10}\frac{1}{k^{2} - k} = \frac{9}{10}\]
+
+Catatan: Penjumlahan menggabungkan suku pada indeks yang ditentukan.
+Untuk deret tak hingga, konvergensi perlu dibuktikan sebelum menafsirkan
+jumlah.
+
+\textbf{Perintah 284.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}$d(100)=ev(d(100),simpsum=true)}
+\end{Highlighting}
+\end{Shaded}
+
+\[\sum_{k = 2}^{100}\frac{1}{k^{2} - k} = \frac{99}{100}\]
+
+Catatan: Penjumlahan menggabungkan suku pada indeks yang ditentukan.
+Untuk deret tak hingga, konvergensi perlu dibuktikan sebelum menafsirkan
+jumlah.
+
+\subsubsection{Deret Taylor}\label{deret-taylor}
+
+\textbf{Perintah 285.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}$\textquotesingle{}e\^{}x =taylor(exp(x),x,0,10) // deret Taylor e\^{}x di sekitar x=0, sampai suku ke{-}11}
+\end{Highlighting}
+\end{Shaded}
+
+\[e^{x} = 1 + x + \frac{x^{2}}{2} + \frac{x^{3}}{6} + \frac{x^{4}}{24} + \frac{x^{5}}{120} + \frac{x^{6}}{720} + \frac{x^{7}}{5040} + \frac{x^{8}}{40320} + \frac{x^{9}}{362880} + \frac{x^{10}}{3628800}\]
+
+Catatan: Ekspansi Taylor membentuk polinomial dari turunan pada pusat
+ekspansi. Ketelitian bergantung pada orde dan jarak dari pusat.
+
+\textbf{Perintah 286.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}$\textquotesingle{}log(x)=taylor(log(x),x,1,10)// deret log(x) di sekitar x=1}
+\end{Highlighting}
+\end{Shaded}
+
+\[\log x = - 1 - \frac{( - 1 + x)^{2}}{2} + \frac{( - 1 + x)^{3}}{3} - \frac{( - 1 + x)^{4}}{4} + \frac{( - 1 + x)^{5}}{5} - \frac{( - 1 + x)^{6}}{6} + \frac{( - 1 + x)^{7}}{7} - \frac{( - 1 + x)^{8}}{8} + \frac{( - 1 + x)^{9}}{9} - \frac{( - 1 + x)^{10}}{10} + x\]
+
+Catatan: Ekspansi Taylor membentuk polinomial dari turunan pada pusat
+ekspansi. Ketelitian bergantung pada orde dan jarak dari pusat.
+
+\subsection{2.3 Dokumentasi grafik
+sumber}\label{dokumentasi-grafik-sumber}
+
+Grafik berikut diekstrak dari PDF sumber; gambar ini bukan hasil
+eksekusi baru. Nomor halaman menunjukkan lokasi pada PDF.
+
+\includegraphics[width=5.1in,height=3.4in]{./media/image21.png}
+
+\emph{Grafik sumber 1, EMT4Kalkulus.pdf, halaman 3.}
+
+\includegraphics[width=5.1in,height=3.4in]{./media/image22.png}
+
+\emph{Grafik sumber 2, EMT4Kalkulus.pdf, halaman 5.}
+
+\includegraphics[width=5.1in,height=3.4in]{./media/image23.png}
+
+\emph{Grafik sumber 3, EMT4Kalkulus.pdf, halaman 6.}
+
+\includegraphics[width=5.1in,height=3.4in]{./media/image24.png}
+
+\emph{Grafik sumber 4, EMT4Kalkulus.pdf, halaman 7.}
+
+\includegraphics[width=5.1in,height=3.4in]{./media/image25.png}
+
+\emph{Grafik sumber 5, EMT4Kalkulus.pdf, halaman 8.}
+
+\includegraphics[width=5.1in,height=3.4in]{./media/image26.png}
+
+\emph{Grafik sumber 6, EMT4Kalkulus.pdf, halaman 9.}
+
+\includegraphics[width=5.1in,height=3.4in]{./media/image27.png}
+
+\emph{Grafik sumber 7, EMT4Kalkulus.pdf, halaman 11.}
+
+\includegraphics[width=5.1in,height=3.4in]{./media/image28.png}
+
+\emph{Grafik sumber 8, EMT4Kalkulus.pdf, halaman 12.}
+
+\includegraphics[width=5.1in,height=3.4in]{./media/image29.png}
+
+\emph{Grafik sumber 9, EMT4Kalkulus.pdf, halaman 16.}
+
+\includegraphics[width=5.1in,height=3.4in]{./media/image30.png}
+
+\emph{Grafik sumber 10, EMT4Kalkulus.pdf, halaman 17.}
+
+\includegraphics[width=5.1in,height=3.4in]{./media/image31.png}
+
+\emph{Grafik sumber 11, EMT4Kalkulus.pdf, halaman 19.}
+
+\includegraphics[width=5.1in,height=5.1in]{./media/image32.png}
+
+\emph{Grafik sumber 12, EMT4Kalkulus.pdf, halaman 22.}
+
+\includegraphics[width=5.1in,height=5.1in]{./media/image33.png}
+
+\emph{Grafik sumber 13, EMT4Kalkulus.pdf, halaman 23.}
+
+\includegraphics[width=5.1in,height=3.4in]{./media/image34.png}
+
+\emph{Grafik sumber 14, EMT4Kalkulus.pdf, halaman 25.}
+
+\includegraphics[width=5.1in,height=3.4in]{./media/image35.png}
+
+\emph{Grafik sumber 15, EMT4Kalkulus.pdf, halaman 27.}
+
+\includegraphics[width=5.1in,height=3.4in]{./media/image36.png}
+
+\emph{Grafik sumber 16, EMT4Kalkulus.pdf, halaman 28.}
+
+\includegraphics[width=5.1in,height=3.4in]{./media/image37.png}
+
+\emph{Grafik sumber 17, EMT4Kalkulus.pdf, halaman 30.}
+
+\includegraphics[width=5.1in,height=3.4in]{./media/image38.png}
+
+\emph{Grafik sumber 18, EMT4Kalkulus.pdf, halaman 31.}
+
+\includegraphics[width=5.1in,height=3.4in]{./media/image39.png}
+
+\emph{Grafik sumber 19, EMT4Kalkulus.pdf, halaman 32.}
+
+\includegraphics[width=5.1in,height=3.4in]{./media/image40.png}
+
+\emph{Grafik sumber 20, EMT4Kalkulus.pdf, halaman 33.}
+
+\includegraphics[width=5.1in,height=1.56045in]{./media/image41.png}
+
+\emph{Grafik sumber 21, EMT4Kalkulus.pdf, halaman 33.}
+
+\includegraphics[width=5.1in,height=3.4in]{./media/image42.png}
+
+\emph{Grafik sumber 22, EMT4Kalkulus.pdf, halaman 34.}
+
+\includegraphics[width=5.1in,height=3.4in]{./media/image43.png}
+
+\emph{Grafik sumber 23, EMT4Kalkulus.pdf, halaman 36.}
+
+\includegraphics[width=5.1in,height=0.99275in]{./media/image44.png}
+
+\emph{Grafik sumber 24, EMT4Kalkulus.pdf, halaman 37.}
+
+\includegraphics[width=5.1in,height=3.4in]{./media/image45.png}
+
+\emph{Grafik sumber 25, EMT4Kalkulus.pdf, halaman 37.}
+
+\includegraphics[width=5.1in,height=0.48367in]{./media/image46.png}
+
+\emph{Grafik sumber 26, EMT4Kalkulus.pdf, halaman 38.}
+
+\includegraphics[width=5.1in,height=5.1in]{./media/image47.png}
+
+\emph{Grafik sumber 27, EMT4Kalkulus.pdf, halaman 39.}
+
+\includegraphics[width=5.1in,height=3.82674in]{./media/image48.png}
+
+\emph{Grafik sumber 28, EMT4Kalkulus.pdf, halaman 40.}
+
+\includegraphics[width=5.1in,height=4.84815in]{./media/image49.png}
+
+\emph{Grafik sumber 29, EMT4Kalkulus.pdf, halaman 44.}
+
+\includegraphics[width=5.1in,height=2.86875in]{./media/image50.png}
+
+\emph{Grafik sumber 30, EMT4Kalkulus.pdf, halaman 47.}
+
+\includegraphics[width=5.1in,height=2.86875in]{./media/image51.png}
+
+\emph{Grafik sumber 31, EMT4Kalkulus.pdf, halaman 49.}
+
+\includegraphics[width=5.1in,height=4.1565in]{./media/image52.png}
+
+\emph{Grafik sumber 32, EMT4Kalkulus.pdf, halaman 50.}
+
+\includegraphics[width=5.1in,height=2.86875in]{./media/image53.png}
+
+\emph{Grafik sumber 33, EMT4Kalkulus.pdf, halaman 50.}
+
+\includegraphics[width=5.1in,height=2.86875in]{./media/image54.png}
+
+\emph{Grafik sumber 34, EMT4Kalkulus.pdf, halaman 51.}
+
+\includegraphics[width=5.1in,height=2.86875in]{./media/image55.png}
+
+\emph{Grafik sumber 35, EMT4Kalkulus.pdf, halaman 51.}
+
+\includegraphics[width=5.1in,height=2.86875in]{./media/image56.png}
+
+\emph{Grafik sumber 36, EMT4Kalkulus.pdf, halaman 54.}
+
+\includegraphics[width=5.1in,height=2.86875in]{./media/image57.png}
+
+\emph{Grafik sumber 37, EMT4Kalkulus.pdf, halaman 56.}
+
+\includegraphics[width=5.1in,height=2.86875in]{./media/image58.png}
+
+\emph{Grafik sumber 38, EMT4Kalkulus.pdf, halaman 57.}
+
+\includegraphics[width=5.1in,height=2.86875in]{./media/image59.png}
+
+\emph{Grafik sumber 39, EMT4Kalkulus.pdf, halaman 58.}
+
+\includegraphics[width=5.1in,height=2.86875in]{./media/image60.png}
+
+\emph{Grafik sumber 40, EMT4Kalkulus.pdf, halaman 58.}
+
+\includegraphics[width=5.1in,height=2.86875in]{./media/image61.png}
+
+\emph{Grafik sumber 41, EMT4Kalkulus.pdf, halaman 59.}
+
+\includegraphics[width=5.1in,height=2.86875in]{./media/image62.png}
+
+\emph{Grafik sumber 42, EMT4Kalkulus.pdf, halaman 59.}
+
+\includegraphics[width=5.1in,height=2.86875in]{./media/image63.png}
+
+\emph{Grafik sumber 43, EMT4Kalkulus.pdf, halaman 60.}
+
+\section{III. KESIMPULAN}\label{iii.-kesimpulan}
+
+EMT membantu menghubungkan perhitungan simbolik dan numerik dengan
+visualisasi konsep kalkulus. Hasil limit, turunan, integral, panjang
+kurva, kurvatur dan deret perlu ditafsirkan berdasarkan domain, asumsi,
+serta ketelitian metode. Eksplorasi numerik memperlihatkan bahwa
+pembagian interval yang lebih halus dapat memperbaiki pendekatan.
+Pemeriksaan ulang dalam EMT tetap diperlukan sebelum laporan dinyatakan
+sebagai hasil praktikum yang telah dieksekusi seluruhnya.
+
+\end{document}
