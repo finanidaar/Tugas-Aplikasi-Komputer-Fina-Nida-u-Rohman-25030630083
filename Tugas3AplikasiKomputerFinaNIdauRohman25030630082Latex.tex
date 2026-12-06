@@ -1,0 +1,1099 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+%
+\documentclass[
+  11pt,
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\newenvironment{Shaded}{}{}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.49,0.56,0.16}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\BuiltInTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{#1}}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.53,0.00,0.00}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.56,0.13,0.00}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.73,0.13,0.13}{\textit{#1}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.02,0.16,0.49}{#1}}
+\newcommand{\ImportTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{\textbf{#1}}}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.40,0.40,0.40}{#1}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.74,0.48,0.00}{#1}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.73,0.40,0.53}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.10,0.09,0.49}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\author{}
+\date{}
+
+\begin{document}
+
+\section{TUGAS 3 EULER MATH TOOLBOX
+(EMT)}\label{tugas-3-euler-math-toolbox-emt}
+
+\textbf{PERHITUNGAN ALJABAR}
+
+\subsection{BAGIAN 1: PANDUAN \& TERJEMAHAN LENGKAP NOTEBOOK EMT 4
+ALJABAR}\label{bagian-1-panduan-terjemahan-lengkap-notebook-emt-4-aljabar}
+
+Pada notebook ini Anda belajar menggunakan Euler Math Toolbox (EMT)
+untuk melakukan berbagai perhitungan terkait materi Aljabar. Berikut
+adalah ringkasan sistematis dan terjemahan bahasa Indonesia dari seluruh
+bagian dasar perintah EMT:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Baris Perintah (The Command Line)}
+\end{enumerate}
+
+Baris perintah di Euler terdiri atas satu atau beberapa perintah yang
+diakhiri tanda titik koma (;) untuk menyembunyikan hasil cetak atau
+tanda koma (,) untuk menampilkan hasil. Tanda \% merujuk pada hasil
+perhitungan terakhir sebelumnya. Dua baris dapat dihubungkan dengan ...
+agar dieksekusi bersamaan. Struktur perulangan (for, repeat...until) dan
+kondisional (if...then...endif) dapat dijalankan langsung pada baris
+perintah.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{1}
+\tightlist
+\item
+  \textbf{Sintaks Dasar (Basic Syntax)}
+\end{enumerate}
+
+EMT mengenal fungsi matematika umum. Fungsi trigonometri bekerja dalam
+radian secara default, atau gunakan simbol derajat (\(^{\circ}\)) dengan
+tombol F7 maupun fungsi rad(x). Penetapan variabel menggunakan = atau
+:=. Konstanta Euler ditulis E (huruf kapital) dan bilangan \(\pi\)
+ditulis pi. Operator pangkat menggunakan \^{} atau ** (berasosiasi
+kanan: \(2^{3^{4}} = 2^{\left( 3^{4} \right)}\)), dan faktorial
+menggunakan !. Tanda kurung bulat wajib digunakan untuk mengatur urutan
+operasi.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{2}
+\tightlist
+\item
+  \textbf{Bilangan Real \& Format Keluaran (Real Numbers \& Output
+  Formats)}
+\end{enumerate}
+
+Tipe data utama di Euler adalah bilangan real berpresisi ganda standar
+IEEE (sekitar 16 digit desimal). Secara default EMT mencetak 12 digit
+(defformat). Anda dapat mengubah tampilan menggunakan longest (16 digit
+penuh), format(panjang, desimal), atau fraction untuk mengubah bilangan
+desimal menjadi bentuk pecahan eksak.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{3}
+\tightlist
+\item
+  \textbf{String \& Nilai Boolean (Strings \& Boolean Values)}
+\end{enumerate}
+
+String diapit tanda kutip ganda ("...") dan dapat digabungkan dengan
+operator +. Karakter Unicode/HTML dapat ditampilkan dengan awalan
+u"...". Nilai Boolean direpresentasikan dengan \(1\) (benar) dan \(0\)
+(salah) menggunakan operator logika \&\& (dan) serta \textbar\textbar{}
+(atau). Fungsi nonzeros() digunakan untuk mengekstrak indeks elemen
+vektor yang bernilai benar (tidak nol).
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{4}
+\tightlist
+\item
+  \textbf{Ekspresi \& Fungsi (Expressions \& Functions)}
+\end{enumerate}
+
+Ekspresi matematika dapat disimpan dalam string atau variabel (konvensi
+nama: fx, fxy) dan dievaluasi seperti fungsi, misalnya \(f(2)\). Fungsi
+didefinisikan dengan kata kunci function: menggunakan := untuk fungsi
+numerik, \&= untuk fungsi simbolik (terintegrasi dengan Maxima), dan
+\&\&= untuk fungsi simbolik murni. Kata kunci map memvektorkan fungsi
+agar dapat menerima input vektor.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{5}
+\tightlist
+\item
+  \textbf{Matematika Simbolik dengan Maxima (Symbolic Mathematics)}
+\end{enumerate}
+
+Perhitungan simbolik eksak diintegrasikan ke dalam EMT menggunakan
+awalan \&. Untuk mencetak hasil simbolik dalam format LaTeX yang rapi,
+gunakan awalan \$\&. Perintah penting meliputi: expand() (menjabarkan),
+factor() (memfaktorkan), ratsimp (menyederhanakan pecahan), diff()
+(turunan), integrate() (integral), solve() (menyelesaikan persamaan),
+dan with (substitusi nilai variabel).
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{6}
+\tightlist
+\item
+  \textbf{Menyelesaikan Pertidaksamaan (Solving Inequalities)}
+\end{enumerate}
+
+Penyelesaian pertidaksamaan eksak dilakukan menggunakan paket Maxima
+fourier\_elim yang dipanggil melalui \&load(fourier\_elim). Contoh
+sintaks: \$\&fourier\_elim({[}x\^{}2 - 1 \textgreater{} 0{]}, {[}x{]})
+menghasilkan \(\lbrack 1 < x\rbrack \vee \lbrack x < - 1\rbrack\).
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{7}
+\tightlist
+\item
+  \textbf{Bahasa Matriks \& Aljabar Linear (The Matrix Language \&
+  Linear Algebra)}
+\end{enumerate}
+
+Matriks didefinisikan dengan tanda kurung siku {[}a, b; c, d{]}.
+Perkalian matriks menggunakan titik ., sedangkan * melakukan perkalian
+elemen demi elemen. Operator A\textbackslash b menyelesaikan sistem
+persamaan linear \(Ax = b\) menggunakan eliminasi Gauss. Fungsi matriks
+simbolik di Maxima meliputi det(), invert(), eigenvalues(), dan
+eigenvectors().
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{8}
+\tightlist
+\item
+  \textbf{Studi Kasus: Perhitungan Bunga Majemuk \& Pinjaman (Demo -
+  Interest Rates)}
+\end{enumerate}
+
+EMT memodelkan pertumbuhan modal \(K\) dengan faktor bunga \(q = 1 + i\)
+melalui vektorisasi \(Kq^{(0:10)}\) maupun iterasi fungsi iterate().
+Secara simbolik, rumus anuitas dan sisa pinjaman \(K_{n}\) diturunkan
+menggunakan deret geometri (simpsum), sehingga cicilan \(R\) maupun lama
+angsuran \(n\) dapat diselesaikan secara eksak dengan solve().
+
+\subsection{BAGIAN 2: URAIAN MATERI (TEORI)
+ALJABAR}\label{bagian-2-uraian-materi-teori-aljabar}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Eksponen Bulat dan Bentuk Akar (Bab R.2 \& R.7)}
+\end{enumerate}
+
+\begin{quote}
+Untuk bilangan real \(a \neq 0\) dan bilangan bulat \(m,n\) berlaku
+sifat: \(a^{m} \cdot a^{n} = a^{m + n}\),
+\(\frac{a^{m}}{a^{n}} = a^{m - n}\),
+\(\left( a^{m} \right)^{n} = a^{mn}\), \(a^{0} = 1\), dan
+\(a^{- n} = \frac{1}{a^{n}}\). Eksponen rasional didefinisikan sebagai
+\(a^{m/n} = \left( \sqrt[n]{a} \right)^{m} = \sqrt[n]{a^{m}}\).
+Merasionalkan penyebut dilakukan dengan mengalikan pembilang dan
+penyebut dengan bentuk sekawan (konjugat).
+\end{quote}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{1}
+\tightlist
+\item
+  \textbf{Polinomial dan Pemfaktoran (Bab R.3 \& R.4}
+\end{enumerate}
+
+Polinomial berderajat \(n\) berbentuk
+\(P(x) = a_{n}x^{n} + a_{n - 1}x^{n - 1} + \ldots + a_{1}x + a_{0}\)
+dengan \(a_{n} \neq 0\). Operasi penjumlahan dan pengurangan
+menggabungkan suku-suku sejenis, sedangkan perkalian menggunakan sifat
+distributif. Pemfaktoran menguraikan polinomial menjadi hasil kali
+faktor-faktornya melalui FPB suku, pengelompokan, selisih dua kuadrat
+\(a^{2} - b^{2} = (a - b)(a + b)\), serta jumlah/selisih dua kubik
+\(a^{3} \pm b^{3} = (a \pm b)\left( a^{2} \mp ab + b^{2} \right)\).
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{2}
+\tightlist
+\item
+  \textbf{Persamaan dan Pertidaksamaan Nilai Mutlak, Rasional, \&
+  Radikal (Bab R.5, 3.4, 3.5, 4.6)}
+\end{enumerate}
+
+Persamaan linear \(ax + b = 0\) memiliki solusi tunggal
+\(x = - \frac{b}{a}\). Persamaan kuadrat \(ax^{2} + bx + c = 0\)
+diselesaikan dengan pemfaktoran, melengkapkan kuadrat sempurna, atau
+rumus kuadratik \(x = \frac{- b \pm \sqrt{b^{2} - 4ac}}{2a}\) dengan
+diskriminan \(D = b^{2} - 4ac\). Nilai mutlak \(|X| = a\) (\(a > 0\))
+ekuivalen dengan \(X = - a\) atau \(X = a\). Pertidaksamaan rasional dan
+polinomial diselesaikan dengan mencari nilai kritis lalu menguji tanda
+pada garis bilangan.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{3}
+\tightlist
+\item
+  \textbf{Bilangan Kompleks (Bab 3.1)}
+\end{enumerate}
+
+Bilangan kompleks berbentuk \(a + bi\) dengan \(a,b\mathbb{\in R}\) dan
+\(i = \sqrt{- 1}\) sehingga \(i^{2} = - 1\). Konjugat kompleks dari
+\(a + bi\) adalah \(a - bi\). Pembagian bilangan kompleks dilakukan
+dengan mengalikan pembilang dan penyebut dengan konjugat penyebutnya
+sehingga penyebut menjadi bilangan real \(a^{2} + b^{2}\).
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{4}
+\tightlist
+\item
+  \textbf{Fungsi Polinomial, Teorema Sisa, \& Teorema Faktor (Bab 4.1 -
+  4.4)}
+\end{enumerate}
+
+Perilaku ujung (\emph{end behavior}) grafik polinomial ditentukan oleh
+suku utama \(a_{n}x^{n}\) (uji suku utama). Menurut Teorema Sisa, jika
+\(P(x)\) dibagi \((x - c)\), sisanya adalah \(P(c)\). Menurut Teorema
+Faktor, \((x - c)\) adalah faktor \(P(x)\) jika dan hanya jika
+\(P(c) = 0\). Teorema Pembuat Nol Rasional menyatakan setiap pembuat nol
+rasional \(\frac{p}{q}\) memiliki \(p\) faktor konstanta \(a_{0}\) dan
+\(q\) faktor koefisien utama \(a_{n}\).
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{5}
+\tightlist
+\item
+  \textbf{Fungsi Invers, Eksponensial, dan Logaritma (Bab 5.1, 5.4,
+  5.5)}
+\end{enumerate}
+
+Fungsi satu-ke-satu \(f\) memiliki invers \(f^{- 1}\) yang memenuhi
+\(\left( f \circ f^{- 1} \right)(x) = x\) dan grafiknya simetris
+terhadap garis \(y = x\). Fungsi logaritma \(y = \log_{a}(x)\) adalah
+invers dari fungsi eksponensial \(x = a^{y}\) (\(a > 0,a \neq 1\)).
+Sifat utama logaritma meliputi aturan hasil kali
+\(\log_{a}(MN) = \log_{a}(M) + \log_{a}(N)\), aturan hasil bagi
+\(\log_{a}\left( \frac{M}{N} \right) = \log_{a}(M) - \log_{a}(N)\), dan
+aturan pangkat \(\log_{a}\left( M^{p} \right) = p\log_{a}(M)\).
+
+\subsection{BAGIAN 3: PENYELESAIAN SOAL-SOAL ALJABAR MENGGUNAKAN
+EMT}\label{bagian-3-penyelesaian-soal-soal-aljabar-menggunakan-emt}
+
+Berikut adalah penyelesaian minimal 5 soal dari setiap latihan/bab pada
+file AlgebraExercises.pdf menggunakan perintah simbolik dan numerik EMT
+(dengan format LaTeX \$\&) beserta penjelasan hasil keluarannya:
+
+\textbf{A. Latihan R.2 \& R.7: Eksponen Bulat, Bentuk Akar, dan Eksponen
+Rasional}
+
+\textbf{Soal 1 (Latihan R.2 No.~25): Sederhanakan}
+\(\left( 6x^{- 3}y^{5} \right)\left( - 7x^{2}y^{- 9} \right)\)
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}$\& (6*x\^{}({-}3)*y\^{}5)*({-}7*x\^{}2*y\^{}({-}9))}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{quote}
+\textbf{Output EMT (\$\&):} \(- \frac{42}{xy^{4}}\)
+\end{quote}
+
+\textbf{Penjelasan Hasil:} Konstanta \(6\) dikalikan \(- 7\)
+menghasilkan \(- 42\). Variabel sejenis dijumlahkan pangkatnya:
+\(x^{- 3 + 2} = x^{- 1}\) dan \(y^{5 - 9} = y^{- 4}\). Pangkat negatif
+diubah menjadi pangkat positif di penyebut sehingga diperoleh
+\(- \frac{42}{xy^{4}}\).
+
+\textbf{Soal 2 (Latihan R.2 No.~49): Sederhanakan}
+\(\left( \frac{24a^{10}b^{- 8}c^{7}}{12a^{6}b^{- 3}c^{5}} \right)^{- 5}\)
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}$\& ((24*a\^{}10*b\^{}({-}8)*c\^{}7)/(12*a\^{}6*b\^{}({-}3)*c\^{}5))\^{}({-}5)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{quote}
+\textbf{Output EMT (\$\&):} \(\frac{b^{25}}{32a^{20}c^{10}}\)
+\end{quote}
+
+\textbf{Penjelasan Hasil:} Bagian dalam kurung disederhanakan menjadi
+\(2a^{4}b^{- 5}c^{2}\). Kemudian dipangkatkan \(- 5\) menghasilkan
+\(2^{- 5}a^{- 20}b^{25}c^{- 10} = \frac{b^{25}}{32a^{20}c^{10}}\).
+
+\textbf{Soal 3 (Latihan R.2 No.~71): Hitung dalam notasi ilmiah}
+\(\left( 4.2 \times 10^{7} \right)\left( 3.2 \times 10^{- 2} \right)\)
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}4.2e7 * 3.2e{-}2}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{quote}
+\textbf{Output EMT (\$\&):} \(1344000 = 1.344 \times 10^{6}\)
+\end{quote}
+
+\textbf{Penjelasan Hasil:} Perkalian mantisa \(4.2 \times 3.2 = 13.44\)
+dan eksponen \(10^{7 - 2} = 10^{5}\) menghasilkan
+\(13.44 \times 10^{5} = 1.344 \times 10^{6}\) (\(1.344.000\)).
+
+\textbf{Soal 4 (Latihan R.7 No.~47): Sederhanakan}
+\(6\sqrt{20} - 4\sqrt{45} + \sqrt{80}\)
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}$\& radcan(6*sqrt(20) {-} 4*sqrt(45) + sqrt(80))}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{quote}
+\textbf{Output EMT (\$\&):} \(4\sqrt{5}\)
+\end{quote}
+
+\textbf{Penjelasan Hasil:} Fungsi radcan() menyederhanakan bentuk akar:
+\(6\left( 2\sqrt{5} \right) - 4\left( 3\sqrt{5} \right) + 4\sqrt{5} = (12 - 12 + 4)\sqrt{5} = 4\sqrt{5}\).
+
+\textbf{Soal 5 (Latihan R.7 No.~72): Rasionalkan penyebut}
+\(\frac{6}{3 + \sqrt{5}}\)
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}$\& ratsimp(6/(3 + sqrt(5))), algebraic:true}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{quote}
+\textbf{Output EMT (\$\&):} \(\frac{9 - 3\sqrt{5}}{2}\)
+\end{quote}
+
+\textbf{Penjelasan Hasil:} Dengan mengaktifkan algebraic:true dan
+ratsimp, Maxima mengalikan pembilang dan penyebut dengan sekawan
+\(\left( 3 - \sqrt{5} \right)\), menghasilkan
+\(\frac{6\left( 3 - \sqrt{5} \right)}{9 - 5} = \frac{9 - 3\sqrt{5}}{2}\).
+
+\textbf{B. Latihan R.3 \& R.4: Operasi Polinomial dan Pemfaktoran}
+
+\textbf{Soal 1 (Latihan R.3 No.~17): Kalikan}
+\((a - b)\left( 2a^{3} - ab + 3b^{2} \right)\)
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}$\& expand((a {-} b)*(2*a\^{}3 {-} a*b + 3*b\^{}2))}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{quote}
+\textbf{Output EMT (\$\&):}
+\(2a^{4} - 2a^{3}b - a^{2}b + 4ab^{2} - 3b^{3}\)
+\end{quote}
+
+\textbf{Penjelasan Hasil:} Perintah expand() menjabarkan perkalian suku
+dua dengan suku tiga secara distributif dan menggabungkan suku-suku
+sejenis.
+
+\textbf{Soal 2 (Latihan R.3 No.~45): Jabarkan}
+\((x + 1)(x - 1)\left( x^{2} + 1 \right)\)
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}$\& expand((x + 1)*(x {-} 1)*(x\^{}2 + 1))}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{quote}
+\textbf{Output EMT (\$\&):} \(x^{4} - 1\)
+\end{quote}
+
+\textbf{Penjelasan Hasil:} Perkalian \((x + 1)(x - 1)\) menghasilkan
+\(\left( x^{2} - 1 \right)\), kemudian dikalikan dengan
+\(\left( x^{2} + 1 \right)\) menghasilkan selisih kuadrat \(x^{4} - 1\).
+
+\textbf{Soal 3 (Latihan R.4 No.~38): Faktorkan} \(6x^{2} - 7x - 20\)
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}$\& factor(6*x\^{}2 {-} 7*x {-} 20)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{quote}
+\textbf{Output EMT (\$\&):} \((2x - 5)(3x + 4)\)
+\end{quote}
+
+\textbf{Penjelasan Hasil:} Perintah factor() menguraikan trinomial
+kuadrat menjadi dua faktor linear \((2x - 5)\) dan \((3x + 4)\).
+
+\textbf{Soal 4 (Latihan R.4 No.~72): Faktorkan selisih kubik}
+\(2y^{3} - 128\)
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}$\& factor(2*y\^{}3 {-} 128)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{quote}
+\textbf{Output EMT (\$\&):} \(2(y - 4)\left( y^{2} + 4y + 16 \right)\)
+\end{quote}
+
+\textbf{Penjelasan Hasil:} FPB sebesar \(2\) dikeluarkan terlebih dahulu
+menjadi \(2\left( y^{3} - 64 \right)\), lalu difaktorkan menggunakan
+rumus selisih dua kubik \(y^{3} - 4^{3}\).
+
+\textbf{Soal 5 (Latihan R.4 No.~113): Faktorkan}
+\(2x^{3} + 6x^{2} - 8x - 24\)
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}$\& factor(2*x\^{}3 + 6*x\^{}2 {-} 8*x {-} 24)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{quote}
+\textbf{Output EMT (\$\&):} \(2(x - 2)(x + 2)(x + 3)\)
+\end{quote}
+
+\textbf{Penjelasan Hasil:} Pemfaktoran sempurna mengeluarkan FPB \(2\),
+mengelompokkan menjadi \((x + 3)\left( x^{2} - 4 \right)\), lalu
+memfaktorkan selisih kuadrat
+\(\left( x^{2} - 4 \right) = (x - 2)(x + 2)\).
+
+\textbf{C. Latihan R.5 \& R.6: Persamaan Linear/Kuadrat dan Ekspresi
+Rasional}
+
+\textbf{Soal 1 (Latihan R.5 No.~31): Selesaikan}
+\(7(3x + 6) = 11 - (x + 2)\)
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}$\& solve(7*(3*x + 6) = 11 {-} (x + 2), x)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{quote}
+\textbf{Output EMT (\$\&):}
+\(\left\lbrack x = - \frac{3}{2} \right\rbrack\)
+\end{quote}
+
+\textbf{Penjelasan Hasil:} Persamaan linear disederhanakan menjadi
+\(21x + 42 = 9 - x \Rightarrow 22x = - 33 \Rightarrow x = - \frac{33}{22} = - \frac{3}{2}\).
+
+\textbf{Soal 2 (Latihan R.5 No.~47): Selesaikan persamaan kuadrat}
+\(12z^{2} + z = 6\)
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}$\& solve(12*z\^{}2 + z = 6, z)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{quote}
+\textbf{Output EMT (\$\&):}
+\(\left\lbrack z = - \frac{3}{4},\mspace{6mu} z = \frac{2}{3} \right\rbrack\)
+\end{quote}
+
+\textbf{Penjelasan Hasil:} Persamaan \(12z^{2} + z - 6 = 0\) difaktorkan
+menjadi \((4z + 3)(3z - 2) = 0\) sehingga akar-akarnya adalah
+\(- \frac{3}{4}\) dan \(\frac{2}{3}\).
+
+\textbf{Soal 3 (Latihan R.5 No.~66): Selesaikan rumus luas trapesium}
+\(A = \frac{1}{2}h\left( b_{1} + b_{2} \right)\) \textbf{untuk}
+\(b_{2}\)
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}$\& solve(A = (1/2)*h*(b1 + b2), b2)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{quote}
+\textbf{Output EMT (\$\&):}
+\(\left\lbrack b_{2} = \frac{2A - b_{1}h}{h} \right\rbrack\)
+\end{quote}
+
+\textbf{Penjelasan Hasil:} Maxima mengisolasi variabel \(b_{2}\) secara
+simbolik dengan mengalikan kedua ruas dengan \(2\), membagi dengan
+\(h\), lalu mengurangkan \(b_{1}\).
+
+\textbf{Soal 4 (Latihan R.6 No.~25): Bagi dan sederhanakan}
+\(\frac{3x + 12}{2x - 8} \div \frac{(x + 4)^{2}}{(x - 4)^{2}}\)
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}$\& factor(((3*x + 12)/(2*x {-} 8)) / ((x + 4)\^{}2 / (x {-} 4)\^{}2))}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{quote}
+\textbf{Output EMT (\$\&):} \(\frac{3(x - 4)}{2(x + 4)}\)
+\end{quote}
+
+\textbf{Penjelasan Hasil:} Pembagian pecahan diubah menjadi perkalian
+kebalikannya dan faktor persekutuan \((x + 4)\) serta \((x - 4)\)
+disederhanakan.
+
+\textbf{Soal 5 (Latihan R.6 No.~57): Sederhanakan pecahan kompleks}
+\(\frac{\frac{x}{y} - \frac{y}{x}}{\frac{1}{y} + \frac{1}{x}}\)
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}$\& factor((x/y {-} y/x) / (1/y + 1/x))}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{quote}
+\textbf{Output EMT (\$\&):} \(x - y\)
+\end{quote}
+
+\textbf{Penjelasan Hasil:} Pembilang menjadi
+\(\frac{x^{2} - y^{2}}{xy}\) dan penyebut menjadi \(\frac{x + y}{xy}\).
+Setelah penyederhanaan, \(\frac{x^{2} - y^{2}}{x + y} = x - y\).
+
+\textbf{D. Latihan 2.3 \& 3.1: Komposisi Fungsi dan Bilangan Kompleks}
+
+\textbf{Soal 1 (Latihan 2.3 No.~1): Diketahui} \(f(x) = 3x + 1\)
+\textbf{dan} \(g(x) = x^{2} - 2x - 6\)\textbf{, tentukan}
+\((f \circ g)( - 1)\)
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}function f(x) \&= 3*x + 1; function g(x) \&= x\^{}2 {-} 2*x {-} 6;\textbackslash{}}
+\NormalTok{\textgreater{}$\& f(g({-}1))}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{quote}
+\textbf{Output EMT (\$\&):} \(- 8\)
+\end{quote}
+
+\textbf{Penjelasan Hasil:} Nilai
+\(g( - 1) = ( - 1)^{2} - 2( - 1) - 6 = - 3\), kemudian disubstitusikan
+ke \(f( - 3) = 3( - 3) + 1 = - 8\).
+
+\textbf{Soal 2 (Latihan 2.3 No.~23): Tentukan} \((f \circ g)(x)\)
+\textbf{untuk} \(f(x) = \frac{4}{1 - 5x}\) \textbf{dan}
+\(g(x) = \frac{1}{x}\)
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}$\& ratsimp(4 / (1 {-} 5*(1/x)))}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{quote}
+\textbf{Output EMT (\$\&):} \(\frac{4x}{x - 5}\)
+\end{quote}
+
+\textbf{Penjelasan Hasil:} Substitusi \(g(x) = \frac{1}{x}\) ke dalam
+\(f(x)\) menghasilkan \(\frac{4}{1 - 5/x}\), yang disederhanakan oleh
+ratsimp menjadi \(\frac{4x}{x - 5}\) dengan domain \(x \neq 0,5\).
+
+\textbf{Soal 3 (Latihan 3.1 No.~41): Kalikan bilangan kompleks}
+\((2 + 3i)(2 + 5i)\)
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}$\& expand((2 + 3*\%i)*(2 + 5*\%i))}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{quote}
+\textbf{Output EMT (\$\&):} \(- 11 + 16i\)
+\end{quote}
+
+\textbf{Penjelasan Hasil:} Di Maxima unit imajiner ditulis \%i. Hasil
+perkalian adalah \(4 + 10i + 6i + 15i^{2} = 4 + 16i - 15 = - 11 + 16i\).
+
+\textbf{Soal 4 (Latihan 3.1 No.~69): Bagi bilangan kompleks}
+\(\frac{4 + i}{- 3 - 2i}\)
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}$\& rectform((4 + \%i)/({-}3 {-} 2*\%i))}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{quote}
+\textbf{Output EMT (\$\&):} \(- \frac{14}{13} + \frac{5}{13}i\)
+\end{quote}
+
+\textbf{Penjelasan Hasil:} Perintah rectform() menyatakan bilangan
+kompleks dalam bentuk standar \(a + bi\) dengan mengalikan pembilang dan
+penyebut menggunakan konjugat \(( - 3 + 2i)\).
+
+\textbf{Soal 5 (Latihan 3.1 No.~81): Sederhanakan} \(i^{35}\)
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}$\& \%i\^{}35}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{quote}
+\textbf{Output EMT (\$\&):} \(- i\)
+\end{quote}
+
+\textbf{Penjelasan Hasil:} Karena \(i^{4} = 1\) dan \(35 = 4(8) + 3\),
+maka
+\(i^{35} = \left( i^{4} \right)^{8} \cdot i^{3} = 1 \cdot ( - i) = - i\).
+
+\textbf{E. Latihan 3.2, 3.4, \& 3.5: Persamaan Kuadrat, Rasional,
+Radikal, \& Nilai Mutlak}
+
+\textbf{Soal 1 (Latihan 3.2 No.~43): Selesaikan} \(x^{2} + x + 2 = 0\)
+\textbf{dengan rumus kuadratik}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}$\& solve(x\^{}2 + x + 2 = 0, x)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{quote}
+\textbf{Output EMT (\$\&):}
+\(\left\lbrack x = \frac{- \sqrt{7}i - 1}{2},\mspace{6mu} x = \frac{\sqrt{7}i - 1}{2} \right\rbrack\)
+\end{quote}
+
+\textbf{Penjelasan Hasil:} Karena diskriminan
+\(D = 1^{2} - 4(1)(2) = - 7 < 0\), persamaan memiliki dua solusi
+kompleks sekawan \(\frac{- 1 \pm \sqrt{7}i}{2}\).
+
+\textbf{Soal 2 (Latihan 3.2 No.~79): Selesaikan persamaan bentuk
+kuadrat} \(x^{4} - 3x^{2} + 2 = 0\)
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}$\& solve(x\^{}4 {-} 3*x\^{}2 + 2 = 0, x)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{quote}
+\textbf{Output EMT (\$\&):}
+\(\left\lbrack x = - \sqrt{2},\mspace{6mu} x = \sqrt{2},\mspace{6mu} x = - 1,\mspace{6mu} x = 1 \right\rbrack\)
+\end{quote}
+
+\textbf{Penjelasan Hasil:} Pemfaktoran
+\(\left( x^{2} - 2 \right)\left( x^{2} - 1 \right) = 0\) menghasilkan
+empat akar real: \(x = \pm \sqrt{2}\) dan \(x = \pm 1\).
+
+\textbf{Soal 3 (Latihan 3.4 No.~17): Selesaikan persamaan rasional}
+\(\frac{3x}{x + 2} + \frac{6}{x} = \frac{12}{x^{2} + 2x}\)
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}$\& solve(3*x/(x + 2) + 6/x = 12/(x\^{}2 + 2*x), x)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{quote}
+\textbf{Output EMT (\$\&):}
+\(\lbrack x = 0,\mspace{6mu} x = - 2\rbrack\mspace{6mu} \Rightarrow \mspace{6mu}\text{HP} = \varnothing\)
+\end{quote}
+
+\textbf{Penjelasan Hasil:} Secara aljabar diperoleh \(x = 0\) dan
+\(x = - 2\), tetapi kedua nilai tersebut membuat penyebut bernilai nol
+(tidak terdefinisi), sehingga himpunan penyelesaiannya kosong
+(\(\varnothing\)).
+
+\textbf{Soal 4 (Latihan 3.4 No.~63): Selesaikan persamaan radikal}
+\(\sqrt{x - 3} + \sqrt{x + 2} = 5\)
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}$\& to\_poly\_solve(sqrt(x {-} 3) + sqrt(x + 2) = 5, x)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{quote}
+\textbf{Output EMT (\$\&):}
+\(\text{\%union}\left( \lbrack x = 7\rbrack \right)\)
+\end{quote}
+
+\textbf{Penjelasan Hasil:} Paket to\_poly\_solve menyelesaikan persamaan
+akar secara eksak dan memverifikasi bahwa \(x = 7\) memenuhi:
+\(\sqrt{7 - 3} + \sqrt{7 + 2} = 2 + 3 = 5\).
+
+\textbf{Soal 5 (Latihan 3.5 No.~45 \& 47): Selesaikan pertidaksamaan
+nilai mutlak} \(|x + 8| < 9\) \textbf{dan} \(|x + 8| \geq 9\)
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}\&load(fourier\_elim);\textbackslash{}}
+\NormalTok{\textgreater{}$\& fourier\_elim([abs(x + 8) \textless{} 9], [x]), fourier\_elim([abs(x + 8) \textgreater{}= 9], [x])}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{quote}
+\textbf{Output EMT (\$\&):} \(( - 17,1)\) dan
+\(\left( - \infty, - 17\rbrack \cup \lbrack 1,\infty \right)\)
+\end{quote}
+
+\textbf{Penjelasan Hasil:} Untuk \(|x + 8| < 9\) berlaku
+\(- 9 < x + 8 < 9 \Leftrightarrow - 17 < x < 1\). Untuk
+\(|x + 8| \geq 9\) himpunan penyelesaiannya adalah
+\(\left( - \infty, - 17\rbrack \cup \lbrack 1,\infty \right)\).
+
+\textbf{F. Latihan 4.1, 4.3, 4.4, \& 4.6: Polinomial, Pembagian
+Sintetik, \& Pertidaksamaan}
+
+\textbf{Soal 1 (Latihan 4.1 No.~28): Tentukan pembuat nol dan
+multiplisitas} \(f(x) = (x + 5)^{3}(x - 4)(x + 1)^{2}\)
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}$\& solve((x + 5)\^{}3*(x {-} 4)*(x + 1)\^{}2 = 0, x)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{quote}
+\textbf{Output EMT (\$\&):}
+\(\lbrack x = - 5,\mspace{6mu} x = - 1,\mspace{6mu} x = 4\rbrack\)
+\end{quote}
+
+\textbf{Penjelasan Hasil:} Pembuat nol adalah \(x = - 5\) (multiplisitas
+\(3\), memotong sumbu-\(x\)), \(x = - 1\) (multiplisitas \(2\),
+menyinggung sumbu-\(x\)), dan \(x = 4\) (multiplisitas \(1\), memotong
+sumbu-\(x\)).
+
+\textbf{Soal 2 (Latihan 4.3 No.~11): Tentukan hasil bagi dan sisa}
+\(\left( 2x^{4} + 7x^{3} + x - 12 \right) \div (x + 3)\)
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}$\& divide(2*x\^{}4 + 7*x\^{}3 + x {-} 12, x + 3, x)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{quote}
+\textbf{Output EMT (\$\&):}
+\(\left\lbrack 2x^{3} + x^{2} - 3x + 10,\mspace{6mu} - 42 \right\rbrack\)
+\end{quote}
+
+\textbf{Penjelasan Hasil:} Fungsi divide() mengembalikan
+\(\left\lbrack Q(x),R \right\rbrack\). Hasil baginya adalah
+\(Q(x) = 2x^{3} + x^{2} - 3x + 10\) dan sisanya \(R = - 42\).
+
+\textbf{Soal 3 (Latihan 4.4 No.~1): Susun polinomial berderajat} \(3\)
+\textbf{dengan pembuat nol} \(- 2,3,5\)
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}$\& expand((x + 2)*(x {-} 3)*(x {-} 5))}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{quote}
+\textbf{Output EMT (\$\&):} \(x^{3} - 6x^{2} - x + 30\)
+\end{quote}
+
+\textbf{Penjelasan Hasil:} Berdasarkan Teorema Faktor, perkalian
+\((x + 2)(x - 3)(x - 5)\) dijabarkan menjadi
+\(f(x) = x^{3} - 6x^{2} - x + 30\).
+
+\textbf{Soal 4 (Latihan 4.4 No.~55): Faktorkan}
+\(f(x) = x^{3} + 3x^{2} - 2x - 6\) \textbf{menjadi faktor linear}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}$\& solve(x\^{}3 + 3*x\^{}2 {-} 2*x {-} 6 = 0, x)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{quote}
+\textbf{Output EMT (\$\&):}
+\(f(x) = (x + 3)\left( x - \sqrt{2} \right)\left( x + \sqrt{2} \right)\)
+\end{quote}
+
+\textbf{Penjelasan Hasil:} Pembuat nol rasionalnya adalah \(x = - 3\),
+sedangkan dua pembuat nol irasional lainnya adalah \(x = \sqrt{2}\) dan
+\(x = - \sqrt{2}\).
+
+\textbf{Soal 5 (Latihan 4.6 No.~63): Selesaikan pertidaksamaan rasional}
+\(\frac{x + 1}{x - 2} \geq 3\)
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}$\& fourier\_elim([(x + 1)/(x {-} 2) \textgreater{}= 3], [x])}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{quote}
+\textbf{Output EMT (\$\&):}
+\(\left\lbrack x = \frac{7}{2} \right\rbrack \vee \left\lbrack 2 < x,\mspace{6mu} x < \frac{7}{2} \right\rbrack\mspace{6mu} \Rightarrow \mspace{6mu}\left( 2,\frac{7}{2} \right\rbrack\)
+\end{quote}
+
+\textbf{Penjelasan Hasil:} Nilai kritis adalah \(x = 2\) (asimtot tegak,
+tidak termasuk) dan \(x = \frac{7}{2}\) (pembuat nol, termasuk karena
+tanda \(\geq\)). Himpunan penyelesaiannya adalah
+\(\left( 2,\frac{7}{2} \right\rbrack\).
+
+\textbf{G. Latihan 5.1, 5.4, \& 5.5: Fungsi Invers, Sifat Logaritma, \&
+Persamaan Eksponen}
+
+\textbf{Soal 1 (Latihan 5.1 No.~51): Tentukan invers dari fungsi
+satu-ke-satu} \(f(x) = \frac{x + 4}{x - 3}\)
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}$\& solve(x = (y + 4)/(y {-} 3), y)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{quote}
+\textbf{Output EMT (\$\&):} \(f^{- 1}(x) = \frac{3x + 4}{x - 1}\)
+\end{quote}
+
+\textbf{Penjelasan Hasil:} Dengan menukar \(x\) dan \(y\) lalu
+menyelesaikan persamaan untuk \(y\), diperoleh fungsi invers
+\(f^{- 1}(x) = \frac{3x + 4}{x - 1}\).
+
+\textbf{Soal 2 (Latihan 5.4 No.~35): Nyatakan sebagai logaritma tunggal}
+\(\log_{a}(75) + \log_{a}(2)\)
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}$\& logcontract(log(75) + log(2))}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{quote}
+\textbf{Output EMT (\$\&):} \(\log_{a}(150)\)
+\end{quote}
+
+\textbf{Penjelasan Hasil:} Menggunakan aturan hasil kali logaritma,
+\(\log_{a}(75) + \log_{a}(2) = \log_{a}(75 \times 2) = \log_{a}(150)\).
+
+\textbf{Soal 3 (Latihan 5.4 No.~45): Sederhanakan}
+\(\ln\left( x^{2} - 4 \right) - \ln(x + 2)\)
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}$\& radcan(log(x\^{}2 {-} 4) {-} log(x + 2))}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{quote}
+\textbf{Output EMT (\$\&):} \(\ln(x - 2)\)
+\end{quote}
+
+\textbf{Penjelasan Hasil:} Menggunakan aturan hasil bagi logaritma:
+\(\ln\left( \frac{x^{2} - 4}{x + 2} \right) = ln\left( \frac{(x - 2)(x + 2)}{x + 2} \right) = ln(x - 2)\)
+untuk \(x > 2\).
+
+\textbf{Soal 4 (Latihan 5.5 No.~25): Selesaikan persamaan eksponensial}
+\(e^{x} + e^{- x} = 5\)
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}$\& solve(exp(x) + exp({-}x) = 5, x)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{quote}
+\textbf{Output EMT (\$\&):}
+\(\left\lbrack x = ln\left( \frac{5 - \sqrt{21}}{2} \right),\mspace{6mu} x = ln\left( \frac{5 + \sqrt{21}}{2} \right) \right\rbrack\)
+\end{quote}
+
+\textbf{Penjelasan Hasil:} Mengalikan kedua ruas dengan \(e^{x}\)
+menghasilkan persamaan kuadrat \(e^{2x} - 5e^{x} + 1 = 0\), yang
+memberikan dua solusi eksak
+\(x = ln\left( \frac{5 \pm \sqrt{21}}{2} \right)\).
+
+\textbf{Soal 5 (Latihan 5.5 No.~41): Selesaikan persamaan logaritma}
+\(\log(x) + log(x - 9) = 1\)
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}$\& solve(log(x*(x {-} 9))/log(10) = 1, x)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{quote}
+\textbf{Output EMT (\$\&):}
+\(\lbrack x = - 1,\mspace{6mu} x = 10\rbrack\mspace{6mu} \Rightarrow \mspace{6mu} x = 10\)
+\end{quote}
+
+\textbf{Penjelasan Hasil:} Persamaan diubah menjadi
+\(\log_{10}\left( x(x - 9) \right) = 1 \Rightarrow x^{2} - 9x - 10 = 0 \Rightarrow (x - 10)(x + 1) = 0\).
+Karena domain logaritma mensyaratkan \(x > 9\), hanya \(x = 10\) yang
+memenuhi.
+
+\subsection{BAGIAN 4: PENYELESAIAN MENGGAMBAR GRAFIK FUNGSI DENGAN
+EMT}\label{bagian-4-penyelesaian-menggambar-grafik-fungsi-dengan-emt}
+
+Sesuai petunjuk langkah 3(2) dan 3(3), berikut adalah perintah EMT untuk
+menggambar kurva/grafik fungsi yang mewakili materi Aljabar beserta
+analisis grafiknya:
+
+\textbf{Grafik Fungsi Kuadrat:} \(f(x) = x^{2} - 6x + 7\)
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}plot2d("x\^{}2 {-} 6*x + 7", {-}1, 7, grid=7, color=blue, thickness=2, title="Grafik Parabola f(x) = x\^{}2 {-} 6x + 7");}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{quote}
+\textbf{Output EMT (\$\&):} {[}Output Grafik 2D EMT ditampilkan pada
+jendela plot/notebook{]}
+\end{quote}
+
+\textbf{Penjelasan Hasil:} Grafik menampilkan parabola yang terbuka ke
+atas (\(a = 1 > 0\)) dengan titik puncak minimum di \((3, - 2)\) dan
+sumbu simetri \(x = 3\). Kurva memotong sumbu-\(y\) di \((0,7)\) serta
+memotong sumbu-\(x\) di \(x = 3 - \sqrt{2} \approx 1.586\) dan
+\(x = 3 + \sqrt{2} \approx 4.414\).
+
+\textbf{Grafik Fungsi Polinomial Berderajat 4:}
+\(f(x) = x^{4} - x^{3} - 7x^{2} + x + 6\)
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}plot2d("x\^{}4 {-} x\^{}3 {-} 7*x\^{}2 + x + 6", {-}3, 4, {-}15, 15, grid=7, color=red, thickness=2, title="Grafik Polinomial Derajat 4");}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{quote}
+\textbf{Output EMT (\$\&):} {[}Output Grafik 2D EMT ditampilkan pada
+jendela plot/notebook{]}
+\end{quote}
+
+\textbf{Penjelasan Hasil:} Karena derajat \(n = 4\) (genap) dan
+koefisien utama positif (\(+ 1\)), kedua ujung grafik naik menuju
+\(+ \infty\) di kiri dan kanan. Kurva memotong sumbu-\(x\) di \(4\)
+titik pembuat nol real: \(x = - 2, - 1,1,3\) (masing-masing
+ber-multiplisitas \(1\)), serta memiliki \(3\) titik balik.
+
+\textbf{Grafik Fungsi Rasional dan Asimtotnya:}
+\(f(x) = \frac{x^{2} + x - 6}{x^{2} - x - 20}\)
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}plot2d("(x\^{}2 + x {-} 6)/(x\^{}2 {-} x {-} 20)", {-}10, 10, {-}5, 5, grid=7, color=darkgreen, thickness=2, title="Grafik Fungsi Rasional"); ...\textbackslash{}}
+\NormalTok{\textgreater{}plot2d("1", {-}10, 10, color=gray, style="{-}{-}", \textgreater{}add);}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{quote}
+\textbf{Output EMT (\$\&):} {[}Output Grafik 2D EMT ditampilkan pada
+jendela plot/notebook{]}
+\end{quote}
+
+\textbf{Penjelasan Hasil:} Penyebut \((x - 5)(x + 4) = 0\) menghasilkan
+dua asimtot tegak di \(x = - 4\) dan \(x = 5\). Karena derajat pembilang
+dan penyebut sama (\(2\)), terdapat asimtot datar \(y = 1\) (garis
+putus-putus). Kurva memotong sumbu-\(x\) di \(( - 3,0)\) dan \((2,0)\),
+serta memotong sumbu-\(y\) di \((0,0.3)\).
+
+\textbf{Grafik Fungsi Eksponensial} \(f(x) = e^{x}\)\textbf{, Logaritma}
+\(f^{- 1}(x) = ln(x)\)\textbf{, dan Garis Simetri} \(y = x\)
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}plot2d("exp(x)", {-}3, 4, {-}3, 5, grid=7, color=blue, thickness=2, title="Fungsi Invers: f(x)=e\^{}x dan f\^{}{-}1(x)=ln(x)"); ...\textbackslash{}}
+\NormalTok{\textgreater{}plot2d("log(x)", 0.05, 5, color=red, thickness=2, \textgreater{}add); ...\textbackslash{}}
+\NormalTok{\textgreater{}plot2d("x", {-}3, 5, color=gray, style="{-}{-}", \textgreater{}add);}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{quote}
+\textbf{Output EMT (\$\&):} {[}Output Grafik 2D EMT ditampilkan pada
+jendela plot/notebook{]}
+\end{quote}
+
+\textbf{Penjelasan Hasil:} Grafik memperlihatkan bahwa \(f(x) = e^{x}\)
+(kurva biru, melalui \((0,1)\) dengan asimtot datar \(y = 0\)) dan
+inversnya \(f^{- 1}(x) = ln(x)\) (kurva merah, melalui \((1,0)\) dengan
+asimtot tegak \(x = 0\)) merupakan pencerminan yang simetris sempurna
+terhadap garis identitas \(y = x\) (garis putus-putus).
+
+\subsection{BAGIAN 5: KESIMPULAN}\label{bagian-5-kesimpulan}
+
+Berdasarkan penyelesaiannya, dapat disimpulkan bahwa Euler Math Toolbox
+(EMT) yang terintegrasi dengan sistem aljabar komputer Maxima merupakan
+perangkat komputasi matematika yang sangat efektif untuk menjembatani
+konsep teori aljabar konvensional dengan penyelesaian masalah secara
+eksak maupun visual. Melalui pemanfaatan sintaks dasar, operasi simbolik
+(seperti expand, factor, solve, fourier\_elim, dan rectform), hingga
+fungsi visualisasi plot2d, berbagai permasalahan aljabar yang kompleks
+mulai dari operasi polinomial, bilangan kompleks, persamaan dan
+pertidaksamaan, fungsi logaritma, hingga analisis perilaku grafik dan
+asimtot dapat diselesaikan secara cepat, akurat, dan terstruktur dalam
+satu lingkungan kerja yang terpadu.
+
+\end{document}
