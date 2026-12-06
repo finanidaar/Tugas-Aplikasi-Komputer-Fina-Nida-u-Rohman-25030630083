@@ -1,0 +1,3290 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+%
+\documentclass[
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\newenvironment{Shaded}{}{}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.49,0.56,0.16}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\BuiltInTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{#1}}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.53,0.00,0.00}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.56,0.13,0.00}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.73,0.13,0.13}{\textit{#1}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.02,0.16,0.49}{#1}}
+\newcommand{\ImportTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{\textbf{#1}}}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.40,0.40,0.40}{#1}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.74,0.48,0.00}{#1}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.73,0.40,0.53}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.10,0.09,0.49}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\usepackage{graphicx}
+\makeatletter
+\def\maxwidth{\ifdim\Gin@nat@width>\linewidth\linewidth\else\Gin@nat@width\fi}
+\def\maxheight{\ifdim\Gin@nat@height>\textheight\textheight\else\Gin@nat@height\fi}
+\makeatother
+% Scale images if necessary, so that they will not overflow the page
+% margins by default, and it is still possible to overwrite the defaults
+% using explicit options in \includegraphics[width, height, ...]{}
+\setkeys{Gin}{width=\maxwidth,height=\maxheight,keepaspectratio}
+% Set default figure placement to htbp
+\makeatletter
+\def\fps@figure{htbp}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\author{}
+\date{}
+
+\begin{document}
+
+\textbf{TUGAS 8 EULER MATH TOOLBOOK (EMT)}
+
+\textbf{STATISTIKA}
+
+\section{1. Statistika deskriptif}\label{statistika-deskriptif}
+
+Data tunggal dan data berkelompok memerlukan cara perhitungan berbeda.
+Pada data berkelompok, titik tengah kelas menggantikan observasi
+individual sehingga rata-rata merupakan pendekatan. Frekuensi menjadi
+bobot; luas histogram, bukan sekadar tinggi batang, mewakili proporsi
+apabila lebar kelas berbeda.
+
+\[\bar{x} = \frac{1}{n}\sum_{i = 1}^{n}x_{i}\]
+
+\[s = \sqrt{\frac{\sum_{i = 1}^{n}\left( x_{i} - \bar{x} \right)^{2}}{n - 1}}\]
+
+\[{\bar{x}}_{f} = \frac{\sum_{i}^{}f_{i}x_{i}}{\sum_{i}^{}f_{i}}\]
+
+Rata-rata adalah jumlah data dibagi banyak data. Median adalah nilai
+tengah; simpangan baku sampel mengukur penyebaran. Boxplot menampilkan
+kuartil dan pencilan.
+
+Menghitung rata-rata aritmetika. Mengukur simpangan baku sampel.
+Menentukan nilai tengah atau kuantil.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}M=[1000,1004,998,997,1002,1001,998,1004,998,997]; ...}
+\NormalTok{\textgreater{}median(M), mean(M), dev(M),}
+\end{Highlighting}
+\end{Shaded}
+
+Membandingkan median, kuartil, penyebaran dan pencilan.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}aspect(1.75); boxplot(M):}
+\end{Highlighting}
+\end{Shaded}
+
+\[\text{normaldis(x,m,d)} = \int_{- \infty}^{x}\frac{1}{d\sqrt{2\pi}}e^{- \frac{1}{2}\left( \frac{t - m}{d} \right)^{2}}\ dt.\]
+
+Menghitung rata-rata aritmetika. Mengukur simpangan baku sampel.
+Menghitung peluang kumulatif normal; selisih dua CDF memberikan peluang
+interval.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}print((1{-}normaldis(1005,mean(M),dev(M)))*100,2,unit=" \%")}
+\end{Highlighting}
+\end{Shaded}
+
+Menyiapkan variabel, parameter, atau operasi yang digunakan pada langkah
+berikutnya.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}r=155.5:4:187.5; v=[22,71,136,169,139,71,32,8];}
+\end{Highlighting}
+\end{Shaded}
+
+Menggambar data atau fungsi dua dimensi; add menambahkan kurva pada
+grafik sebelumnya.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}plot2d(r,v,a=150,b=200,c=0,d=190,bar=1,style="\textbackslash{}\textbackslash{}/"):}
+\end{Highlighting}
+\end{Shaded}
+
+Menampilkan atau menyimpan tabel dengan label.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}T:=r[1:8]\textbackslash{}\textquotesingle{} | r[2:9]\textbackslash{}\textquotesingle{} | v\textbackslash{}\textquotesingle{}; writetable(T,labc=["BB","BA","Frek"])}
+\end{Highlighting}
+\end{Shaded}
+
+Menyiapkan variabel, parameter, atau operasi yang digunakan pada langkah
+berikutnya.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}(T[,1]+T[,2])/2 // titik tengah setiap interval}
+\end{Highlighting}
+\end{Shaded}
+
+Menggabungkan nilai berdekatan dengan bobot tertentu.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}M=fold(r,[0.5,0.5])}
+\end{Highlighting}
+\end{Shaded}
+
+Menghitung rata-rata dan simpangan baku berbobot frekuensi.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}\{m,d\}=meandev(M,v); m, d,}
+\end{Highlighting}
+\end{Shaded}
+
+\[y = \frac{1}{d\sqrt{2\pi}}e^{\frac{- (x - m)^{2}}{2d^{2}}}.\]
+
+Menyiapkan variabel, parameter, atau operasi yang digunakan pada langkah
+berikutnya.
+
+Menghitung kepadatan normal. Menggambar data atau fungsi dua dimensi;
+add menambahkan kurva pada grafik sebelumnya.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}plot2d("qnormal(x,m,d)*sum(v)*4", ...}
+\NormalTok{\textgreater{} xmin=min(r),xmax=max(r),thickness=3,add=1):}
+\end{Highlighting}
+\end{Shaded}
+
+\subsection{Interpretasi hasil sumber}\label{interpretasi-hasil-sumber}
+
+Data pengukuran menghasilkan rata-rata 999,9 dan simpangan baku 2,7264.
+Data tinggi berkelompok menghasilkan rata-rata 169,9012 dan simpangan
+baku 5,9891. Boxplot sumber tidak menunjukkan pencilan.
+
+Pemeriksaan independen: jumlah data = 9999, median = 999, simpangan baku
+sampel = 2.72641401. Peluang normal di atas 1005 = 3.0701\%. PDF halaman
+1 menunjukkan galat gprint; notebook asli memakai print. Perbaikan ini
+belum diuji di EMT.
+
+Percobaan perubahan: ganti ambang 1005 menjadi 1003 pada perintah print.
+Peluang teoritis menjadi 12.7764\%; peluang meningkat karena batas bawah
+kejadian menurun.
+
+\includegraphics[width=4.9in,height=2.79809in]{./media/image1.png}
+
+\emph{Gambar 1. Keluaran grafik EMT pada PDF sumber, halaman 1.}
+
+\includegraphics[width=4.9in,height=2.79809in]{./media/image2.png}
+
+\emph{Gambar 2. Keluaran grafik EMT pada PDF sumber, halaman 2.}
+
+\includegraphics[width=4.9in,height=2.79809in]{./media/image3.png}
+
+\emph{Gambar 3. Keluaran grafik EMT pada PDF sumber, halaman 3.}
+
+\subsection{Pengembangan materi dan latihan: Ukuran pemusatan dan
+penyebaran}\label{pengembangan-materi-dan-latihan-ukuran-pemusatan-dan-penyebaran}
+
+Uraian materi. Rata-rata menggunakan seluruh observasi, sedangkan median
+lebih tahan terhadap nilai ekstrem. Simpangan baku sampel memakai
+penyebut n−1 untuk mengestimasi varians populasi. Satuan simpangan baku
+sama dengan satuan data.
+
+\[\bar{x} = \frac{\sum_{i = 1}^{n}x_{i}}{n},\quad s = \sqrt{\frac{\sum_{i = 1}^{n}\left( x_{i} - \bar{x} \right)^{2}}{n - 1}}\]
+
+Soal. Gunakan sepuluh pengukuran pada contoh awal. Tentukan rata-rata,
+median, rentang dan simpangan baku.
+
+Penyelesaian menggunakan EMT.
+
+M={[}1000,1004,998,997,1002,1001,998,1004,998,997{]};\\
+mean(M), median(M), max(M)-min(M), dev(M),\\
+boxplot(M):
+
+Hasil dan interpretasi. Jumlah pengukuran adalah 9999. Pembagian dengan
+10 menghasilkan rata-rata 999.9; median 999.0, rentang 7 dan simpangan
+baku 2.7264. Data terkonsentrasi di sekitar 1000; rentang menunjukkan
+jarak dua nilai ekstrem, bukan ukuran penyebaran semua observasi.
+
+\section{2. Tabel data}\label{tabel-data}
+
+Tabel menyimpan observasi pada baris dan variabel pada kolom. Kode
+kategori tidak boleh ditafsirkan sebagai besaran numerik. Data hilang
+perlu dikeluarkan hanya dari analisis yang memerlukan variabel tersebut;
+jumlah observasi valid harus dilaporkan.
+
+Data kategorik dapat dikodekan sebagai token; NAN menandai data hilang.
+Frekuensi silang merangkum dua variabel kategorik.
+
+Menyiapkan variabel, parameter, atau operasi yang digunakan pada langkah
+berikutnya.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}printfile("table.dat",4);}
+\end{Highlighting}
+\end{Shaded}
+
+Memisahkan teks menjadi token.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}mf:=["m","f"]; yn:=["y","n"]; ev:=strtokens("g vg m b vb");}
+\end{Highlighting}
+\end{Shaded}
+
+Membaca tabel beserta kategori atau judul kolom.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}\{MT,hd\}=readtable("table.dat",tok2:=mf,tok4:=yn,tok5:=ev,tok7:=yn);}
+\end{Highlighting}
+\end{Shaded}
+
+Menyiapkan variabel, parameter, atau operasi yang digunakan pada langkah
+berikutnya.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}load over statistics;}
+\end{Highlighting}
+\end{Shaded}
+
+Menampilkan atau menyimpan tabel dengan label.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}writetable(MT[1:10],labc=hd,wc=5,tok2:=mf,tok4:=yn,tok5:=ev,tok7:=yn);}
+\end{Highlighting}
+\end{Shaded}
+
+Membaca tabel beserta kategori atau judul kolom.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}ctok=[2,4,5,7]; \{MT,hd,tok\}=readtable("table.dat",ctok=ctok);}
+\end{Highlighting}
+\end{Shaded}
+
+Menyiapkan variabel, parameter, atau operasi yang digunakan pada langkah
+berikutnya.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}tok}
+\end{Highlighting}
+\end{Shaded}
+
+Menyiapkan variabel, parameter, atau operasi yang digunakan pada langkah
+berikutnya.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}MT[1]}
+\end{Highlighting}
+\end{Shaded}
+
+Menampilkan atau menyimpan tabel dengan label.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}writetable(MT,wc=5)}
+\end{Highlighting}
+\end{Shaded}
+
+Membaca tabel beserta kategori atau judul kolom.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}Table=\{\{readtable("table.dat",ctok=ctok)\}\};}
+\end{Highlighting}
+\end{Shaded}
+
+Menampilkan atau menyimpan tabel dengan label.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}writetable(Table,ctok=ctok,wc=5);}
+\end{Highlighting}
+\end{Shaded}
+
+Mengambil kolom dengan mengabaikan baris yang memiliki data hilang pada
+kolom terpilih.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}\{c,i\}=tablecol(MT,[5,6]);}
+\end{Highlighting}
+\end{Shaded}
+
+Menampilkan atau menyimpan tabel dengan label.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}j=[1,5,6]; writetable(MT[i,j],labc=hd[j],ctok=[2],tok=tok)}
+\end{Highlighting}
+\end{Shaded}
+
+Menyiapkan variabel, parameter, atau operasi yang digunakan pada langkah
+berikutnya.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}MT=Table[1];}
+\end{Highlighting}
+\end{Shaded}
+
+Menghitung rata-rata aritmetika. Mengambil kolom dengan mengabaikan
+baris yang memiliki data hilang pada kolom terpilih.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}mean(tablecol(MT,6))}
+\end{Highlighting}
+\end{Shaded}
+
+Mengambil kolom dengan mengabaikan baris yang memiliki data hilang pada
+kolom terpilih. Menghitung frekuensi nilai atau pasangan kategori.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}\{xu,count\}=getstatistics(tablecol(MT,2)); xu, count,}
+\end{Highlighting}
+\end{Shaded}
+
+Menampilkan atau menyimpan tabel dengan label.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}writetable(count\textbackslash{}\textquotesingle{},labr=tok[xu])}
+\end{Highlighting}
+\end{Shaded}
+
+Mencari indeks nilai.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}v:=indexof(tok,["g","vg"])}
+\end{Highlighting}
+\end{Shaded}
+
+Memilih baris menurut kategori. Mengurutkan baris menurut kolom.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}MT1:=MT[selectrows(MT,5,v)]; i:=sortedrows(MT1,5);}
+\end{Highlighting}
+\end{Shaded}
+
+Menampilkan atau menyimpan tabel dengan label.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}writetable(MT1[i],labc=hd,ctok=ctok,tok=tok,wc=7);}
+\end{Highlighting}
+\end{Shaded}
+
+Menampilkan atau menyimpan tabel dengan label. Mengambil kolom dengan
+mengabaikan baris yang memiliki data hilang pada kolom terpilih.
+Mengurutkan baris menurut kolom.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}i=sortedrows(MT,[2,4]); ...}
+\NormalTok{\textgreater{} writetable(tablecol(MT[i],[2,4])\textbackslash{}\textquotesingle{},ctok=[1,2],tok=tok)}
+\end{Highlighting}
+\end{Shaded}
+
+Menampilkan atau menyimpan tabel dengan label. Mengambil kolom dengan
+mengabaikan baris yang memiliki data hilang pada kolom terpilih.
+Menghitung frekuensi nilai atau pasangan kategori.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}MT24=tablecol(MT,[2,4]); ...}
+\NormalTok{\textgreater{}\{xu1,xu2,count\}=getstatistics(MT24[1],MT24[2]); ...}
+\NormalTok{\textgreater{}writetable(count,labr=tok[xu1],labc=tok[xu2])}
+\end{Highlighting}
+\end{Shaded}
+
+Menampilkan atau menyimpan tabel dengan label.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}filename="latihan\_test.dat"; ...}
+\NormalTok{\textgreater{}writetable(count,labr=tok[xu1],labc=tok[xu2],file=filename);}
+\end{Highlighting}
+\end{Shaded}
+
+Membaca tabel beserta kategori atau judul kolom. Menampilkan atau
+menyimpan tabel dengan label.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}\{MT2,hd,tok2,hdr\}=readtable(filename,\textgreater{}clabs,\textgreater{}rlabs); ...}
+\NormalTok{\textgreater{}writetable(MT2,labr=hdr,labc=hd)}
+\end{Highlighting}
+\end{Shaded}
+
+Menghapus berkas sementara yang dibuat dalam latihan.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}fileremove(filename);}
+\end{Highlighting}
+\end{Shaded}
+
+\subsection{Interpretasi hasil
+sumber}\label{interpretasi-hasil-sumber-1}
+
+Tabel survei berisi 25 responden; rata-rata tip dari data yang tersedia
+adalah 2,175. Tabel silang menghasilkan frekuensi 7, 5, 1, dan 12.
+
+\subsection{Pengembangan materi dan latihan: Frekuensi relatif dan data
+hilang}\label{pengembangan-materi-dan-latihan-frekuensi-relatif-dan-data-hilang}
+
+Uraian materi. Frekuensi relatif adalah proporsi pengamatan dalam suatu
+kategori. Data hilang tidak boleh otomatis diganti nol karena dapat
+mengubah rata-rata. Penyebut proporsi harus sesuai dengan kelompok yang
+dianalisis.
+
+\[p_{j} = \frac{f_{j}}{\sum_{i}^{}f_{i}}\]
+
+Soal. Dari tabel survei, 5 dari 12 responden kategori m dan 12 dari 13
+kategori f menjawab y pada Titanic. Hitung proporsi masing-masing.
+
+Penyelesaian menggunakan EMT.
+
+C={[}7,5;1,12{]};\\
+C{[},2{]}/sum(C),
+
+Hasil dan interpretasi. Proporsi kategori m adalah 41,67\% dan kategori
+f 92,31\%. Selisih 50,64 poin persentase menggambarkan sampel ini; belum
+membuktikan hubungan sebab-akibat.
+
+\section{3. Distribusi peluang}\label{distribusi-peluang}
+
+Fungsi distribusi kumulatif memberikan peluang X tidak melebihi suatu
+batas. Fungsi kepadatan bukan peluang pada satu titik. Kuantil adalah
+kebalikan fungsi distribusi; simulasi menghasilkan pendekatan empiris
+yang berubah pada setiap pengulangan.
+
+Fungsi distribusi kumulatif F(x)=P(X\textless=x). Luas di bawah fungsi
+kepadatan adalah satu. Histogram sampel mendekati kepadatan ketika
+ukuran sampel meningkat.
+
+Membangkitkan sampel normal standar. Ulangi blok ini tiga kali; hasil
+acak dapat berubah. Jalankan kembali perintah terkait sebelum
+membandingkan.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}p=normal(1,1000); // 1000 sampel normal acak}
+\end{Highlighting}
+\end{Shaded}
+
+Menggambar data atau fungsi dua dimensi; add menambahkan kurva pada
+grafik sebelumnya.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}plot2d(p,distribution=20,style="\textbackslash{}\textbackslash{}/"); // grafik sampel acak}
+\end{Highlighting}
+\end{Shaded}
+
+Menghitung kepadatan normal. Menggambar data atau fungsi dua dimensi;
+add menambahkan kurva pada grafik sebelumnya.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}plot2d("qnormal(x,0,1)",add=1): // tambahkan kurva normal standar}
+\end{Highlighting}
+\end{Shaded}
+
+Menyiapkan variabel, parameter, atau operasi yang digunakan pada langkah
+berikutnya.
+
+Membandingkan median, kuartil, penyebaran dan pencilan. Membangkitkan
+sampel normal standar. Ulangi blok ini tiga kali; hasil acak dapat
+berubah. Jalankan kembali perintah terkait sebelum membandingkan.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}p=normal(10,1000); boxplot(p):}
+\end{Highlighting}
+\end{Shaded}
+
+Menghitung banyak kemunculan setiap nilai. Membangkitkan bilangan bulat
+acak seragam. Menampilkan frekuensi atau besaran kategori sebagai
+batang. Ulangi blok ini tiga kali; hasil acak dapat berubah. Jalankan
+kembali perintah terkait sebelum membandingkan.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}k=intrandom(1,6000,6); ...}
+\NormalTok{\textgreater{}columnsplot(getmultiplicities(1:6,k)); ...}
+\NormalTok{\textgreater{}ygrid(1000,color=red):}
+\end{Highlighting}
+\end{Shaded}
+
+Menghitung banyak kemunculan setiap nilai. Membangkitkan kategori dengan
+peluang yang ditentukan. Ulangi blok ini tiga kali; hasil acak dapat
+berubah. Jalankan kembali perintah terkait sebelum membandingkan.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}randpint(1,1000,[0.4,0.1,0.5]); getmultiplicities(1:3,\%)}
+\end{Highlighting}
+\end{Shaded}
+
+Menggambar data atau fungsi dua dimensi; add menambahkan kurva pada
+grafik sebelumnya. Membangkitkan sampel eksponensial. Ulangi blok ini
+tiga kali; hasil acak dapat berubah. Jalankan kembali perintah terkait
+sebelum membandingkan.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}plot2d(randexponential(1,1000,2),\textgreater{}distribution):}
+\end{Highlighting}
+\end{Shaded}
+
+Menggambar data atau fungsi dua dimensi; add menambahkan kurva pada
+grafik sebelumnya.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}plot2d("normaldis",{-}4,4):}
+\end{Highlighting}
+\end{Shaded}
+
+Menghitung kepadatan normal. Menggambar data atau fungsi dua dimensi;
+add menambahkan kurva pada grafik sebelumnya.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}plot2d("qnormal(x,1,1.5)",{-}4,6); ...}
+\NormalTok{\textgreater{}plot2d("qnormal(x,1,1.5)",a=2,b=5,\textgreater{}add,\textgreater{}filled):}
+\end{Highlighting}
+\end{Shaded}
+
+\[\text{normaldis(x,m,d)} = \int_{- \infty}^{x}\frac{1}{d\sqrt{2\pi}}e^{- \frac{1}{2}\left( \frac{t - m}{d} \right)^{2}}\ dt.\]
+
+Menghitung peluang kumulatif normal; selisih dua CDF memberikan peluang
+interval.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}normaldis(5,1,1.5){-}normaldis(2,1,1.5)}
+\end{Highlighting}
+\end{Shaded}
+
+Menghitung kepadatan normal. Menghitung integral numerik.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}gauss("qnormal(x,1,1.5)",2,5)}
+\end{Highlighting}
+\end{Shaded}
+
+Menghitung kuantil binomial dengan interpolasi. Menghitung kuantil
+normal.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}invbindis(0.95,1000,0.5), invnormaldis(0.95,500,0.5*sqrt(1000))}
+\end{Highlighting}
+\end{Shaded}
+
+Menggambar data atau fungsi dua dimensi; add menambahkan kurva pada
+grafik sebelumnya. Menghitung kepadatan khi-kuadrat.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}plot2d("qchidis(x,(5:5:50)\textbackslash{}\textquotesingle{})",0,50):}
+\end{Highlighting}
+\end{Shaded}
+
+Menghitung integral. Menghitung CDF khi-kuadrat. Menghitung kepadatan
+khi-kuadrat.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}chidis(1.5,2), integrate("qchidis(x,2)",0,1.5)}
+\end{Highlighting}
+\end{Shaded}
+
+\subsection{Interpretasi hasil
+sumber}\label{interpretasi-hasil-sumber-2}
+
+Histogram simulasi normal mendekati kurva teoritis; peluang antara 2 dan
+5 untuk normal dengan mean 1 dan simpangan baku 1,5 adalah 0,248662.
+
+\includegraphics[width=4.9in,height=2.79809in]{./media/image4.png}
+
+\emph{Gambar 4. Keluaran grafik EMT pada PDF sumber, halaman 9.}
+
+\includegraphics[width=4.9in,height=2.79809in]{./media/image5.png}
+
+\emph{Gambar 5. Keluaran grafik EMT pada PDF sumber, halaman 10.}
+
+\includegraphics[width=4.9in,height=2.79809in]{./media/image6.png}
+
+\emph{Gambar 6. Keluaran grafik EMT pada PDF sumber, halaman 10.}
+
+\includegraphics[width=4.9in,height=2.79809in]{./media/image7.png}
+
+\emph{Gambar 7. Keluaran grafik EMT pada PDF sumber, halaman 11.}
+
+\includegraphics[width=4.9in,height=2.79809in]{./media/image8.png}
+
+\emph{Gambar 8. Keluaran grafik EMT pada PDF sumber, halaman 11.}
+
+\includegraphics[width=4.9in,height=2.79809in]{./media/image9.png}
+
+\emph{Gambar 9. Keluaran grafik EMT pada PDF sumber, halaman 12.}
+
+\includegraphics[width=4.9in,height=2.79809in]{./media/image10.png}
+
+\emph{Gambar 10. Keluaran grafik EMT pada PDF sumber, halaman 13.}
+
+\subsection{Pengembangan materi dan latihan: Peluang interval
+normal}\label{pengembangan-materi-dan-latihan-peluang-interval-normal}
+
+Uraian materi. Distribusi normal ditentukan oleh rata-rata dan simpangan
+baku. Standardisasi mengubah batas pengamatan menjadi skor z. Peluang
+interval diperoleh dari selisih fungsi distribusi kumulatif.
+
+\[P(a < X < b) = \Phi\left( \frac{b - \mu}{\sigma} \right) - \Phi\left( \frac{a - \mu}{\sigma} \right)\]
+
+Soal. Misalkan waktu pengerjaan berdistribusi normal dengan rata-rata 60
+menit dan simpangan baku 10 menit. Hitung peluang selesai antara 50 dan
+70 menit.
+
+Penyelesaian menggunakan EMT.
+
+normaldis(70,60,10)-normaldis(50,60,10),\\
+plot2d("qnormal(x,60,10)",20,100);\\
+plot2d("qnormal(x,60,10)",50,70,\textgreater add,\textgreater filled):
+
+Hasil dan interpretasi. Batas standar adalah −1 dan 1. Peluangnya
+0,682689 atau 68,27\%. Luas daerah di bawah kurva pada interval tersebut
+merepresentasikan peluang, bukan tinggi kurva.
+
+\section{4. Distribusi diskret}\label{distribusi-diskret}
+
+Distribusi diskret memberikan massa peluang pada nilai yang dapat
+dihitung. Jumlah seluruh massa harus satu. Binomial memerlukan percobaan
+independen dengan peluang sukses tetap; hipergeometrik berlaku untuk
+pengambilan tanpa pengembalian.
+
+\[P(X = k) = \binom{n}{k}p^{k}(1 - p)^{n - k}\]
+
+Peluang diskret dijumlahkan pada setiap nilai. Binomial memiliki
+parameter n dan p; multinomial memperluasnya ke beberapa kategori.
+
+Menyiapkan variabel, parameter, atau operasi yang digunakan pada langkah
+berikutnya.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}wd = 0|((1:6)+[{-}0.01,0.01,0,0,0,0])/6}
+\end{Highlighting}
+\end{Shaded}
+
+Membangkitkan bilangan acak seragam. Ulangi blok ini tiga kali; hasil
+acak dapat berubah. Jalankan kembali perintah terkait sebelum
+membandingkan.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}function wrongdice (n,m) := find(wd,random(n,m))}
+\end{Highlighting}
+\end{Shaded}
+
+Menghitung banyak kemunculan setiap nilai. Menampilkan frekuensi atau
+besaran kategori sebagai batang.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}columnsplot(getmultiplicities(1:6,wrongdice(1,1000000))):}
+\end{Highlighting}
+\end{Shaded}
+
+\[\left| f_{i} - \frac{1}{K} \right| < \frac{\delta}{\sqrt{n}}.\]
+
+Menyiapkan variabel, parameter, atau operasi yang digunakan pada langkah
+berikutnya.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}function checkrandom (v, delta=1) ...}
+\NormalTok{$ K=max(v); n=cols(v);}
+\NormalTok{$ fr=getfrequencies(v,1:K);}
+\NormalTok{$ return max(fr/n{-}1/K)\textless{}delta/sqrt(n);}
+\NormalTok{$ endfunction}
+\end{Highlighting}
+\end{Shaded}
+
+Menyiapkan variabel, parameter, atau operasi yang digunakan pada langkah
+berikutnya.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}checkrandom(wrongdice(1,1000000))}
+\end{Highlighting}
+\end{Shaded}
+
+Membangkitkan bilangan bulat acak seragam. Ulangi blok ini tiga kali;
+hasil acak dapat berubah. Jalankan kembali perintah terkait sebelum
+membandingkan.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}checkrandom(intrandom(1,1000000,6))}
+\end{Highlighting}
+\end{Shaded}
+
+Menghitung peluang kumulatif binomial.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}bindis(410,1000,0.4)}
+\end{Highlighting}
+\end{Shaded}
+
+Menghitung interval kepercayaan eksak proporsi binomial.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}clopperpearson(410,1000)}
+\end{Highlighting}
+\end{Shaded}
+
+Menyiapkan variabel, parameter, atau operasi yang digunakan pada langkah
+berikutnya.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}p=0.4; i=0:410; n=1000; sum(bin(n,i)*p\^{}i*(1{-}p)\^{}(n{-}i))}
+\end{Highlighting}
+\end{Shaded}
+
+Menghitung kuantil binomial dengan interpolasi.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}invbindis(0.75,1000,0.4)}
+\end{Highlighting}
+\end{Shaded}
+
+Menghitung peluang kumulatif hipergeometrik.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}2*hypergeomsum(1,5,13,26)}
+\end{Highlighting}
+\end{Shaded}
+
+Membangkitkan frekuensi kategori multinomial. Ulangi blok ini tiga kali;
+hasil acak dapat berubah. Jalankan kembali perintah terkait sebelum
+membandingkan.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}randmultinomial(10,1000,[0.4,0.1,0.5])}
+\end{Highlighting}
+\end{Shaded}
+
+\subsection{Interpretasi hasil
+sumber}\label{interpretasi-hasil-sumber-3}
+
+Peluang binomial kumulatif untuk 410 keberhasilan dari 1000 dengan p=0,4
+adalah 0,751401. Interval Clopper--Pearson pada sumber adalah
+{[}0,37932; 0,441212{]}.
+
+\includegraphics[width=4.9in,height=2.79809in]{./media/image11.png}
+
+\emph{Gambar 11. Keluaran grafik EMT pada PDF sumber, halaman 14.}
+
+\subsection{Pengembangan materi dan latihan: Distribusi
+binomial}\label{pengembangan-materi-dan-latihan-distribusi-binomial}
+
+Uraian materi. Distribusi binomial berlaku untuk n percobaan independen
+dengan dua hasil dan peluang keberhasilan tetap. Rata-rata jumlah
+keberhasilan adalah np, sedangkan variansnya np(1−p).
+
+\[P(X = k) = \binom{n}{k}p^{k}(1 - p)^{n - k}\]
+
+Soal. Dari 10 percobaan dengan peluang keberhasilan 0,4, tentukan
+peluang tepat 4 keberhasilan dan paling banyak 4 keberhasilan.
+
+Penyelesaian menggunakan EMT.
+
+n=10; p=0.4; k=4;\\
+bin(n,k)*p\^{}k*(1-p)\^{}(n-k), bindis(k,n,p),\\
+i=0:n; columnsplot(bin(n,i)*p\^{}i*(1-p)\^{}(n-i),lab=i):
+
+Hasil dan interpretasi. Peluang tepat 4 adalah 0.250823, sedangkan
+peluang paling banyak 4 adalah 0.633103. Peluang kumulatif menjumlahkan
+semua kemungkinan dari 0 sampai 4.
+
+\section{5. Visualisasi data}\label{visualisasi-data}
+
+Diagram batang cocok untuk kategori, histogram untuk interval numerik,
+diagram pencar untuk hubungan dua variabel, dan grafik garis untuk
+urutan waktu. Skala dan label harus konsisten agar perbandingan tidak
+menyesatkan.
+
+Diagram batang membandingkan kategori, diagram garis menunjukkan
+perubahan, dan diagram pencar menunjukkan hubungan. Plot Q-Q
+membandingkan kuantil.
+
+Menyiapkan variabel, parameter, atau operasi yang digunakan pada langkah
+berikutnya.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}BW := [ ...}
+\NormalTok{\textgreater{}1990,662,319,239,79,8,17; ...}
+\NormalTok{\textgreater{}1994,672,294,252,47,49,30; ...}
+\NormalTok{\textgreater{}1998,669,245,298,43,47,36; ...}
+\NormalTok{\textgreater{}2002,603,248,251,47,55,2; ...}
+\NormalTok{\textgreater{}2005,614,226,222,61,51,54; ...}
+\NormalTok{\textgreater{}2009,622,239,146,93,68,76; ...}
+\NormalTok{\textgreater{}2013,631,311,193,0,63,64];}
+\end{Highlighting}
+\end{Shaded}
+
+Menyiapkan variabel, parameter, atau operasi yang digunakan pada langkah
+berikutnya.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}P:=["CDU/CSU","SPD","FDP","Gr","Li"];}
+\end{Highlighting}
+\end{Shaded}
+
+Menyiapkan variabel, parameter, atau operasi yang digunakan pada langkah
+berikutnya.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}BT:=BW[,3:7]; BT:=BT/sum(BT); YT:=BW[,1]\textbackslash{}\textquotesingle{};}
+\end{Highlighting}
+\end{Shaded}
+
+Menampilkan atau menyimpan tabel dengan label.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}writetable(BT*100,wc=6,dc=0,\textgreater{}fixed,labc=P,labr=YT)}
+\end{Highlighting}
+\end{Shaded}
+
+Menyiapkan variabel, parameter, atau operasi yang digunakan pada langkah
+berikutnya.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}BT1:=(BT.[1;1;0;0;0])\textbackslash{}\textquotesingle{}*100}
+\end{Highlighting}
+\end{Shaded}
+
+Menampilkan grafik statistik.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}statplot(YT,BT1,"b"):}
+\end{Highlighting}
+\end{Shaded}
+
+Menyiapkan variabel, parameter, atau operasi yang digunakan pada langkah
+berikutnya.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}CP:=[rgb(0.5,0.5,0.5),red,yellow,green,rgb(0.8,0,0)];}
+\end{Highlighting}
+\end{Shaded}
+
+Menampilkan frekuensi atau besaran kategori sebagai batang.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}figure(2,1); ...}
+\NormalTok{\textgreater{}figure(1); columnsplot(BW[6,3:7],P,color=CP); ...}
+\NormalTok{\textgreater{}figure(2); columnsplot(BW[6,3:7]{-}BW[5,3:7],P,color=CP); ...}
+\NormalTok{\textgreater{}figure(0):}
+\end{Highlighting}
+\end{Shaded}
+
+Menyiapkan variabel, parameter, atau operasi yang digunakan pada langkah
+berikutnya.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}J:=BW[,1]\textbackslash{}\textquotesingle{}; DP:=BW[,3:7]\textbackslash{}\textquotesingle{}; ...}
+\NormalTok{\textgreater{}dataplot(YT,BT\textbackslash{}\textquotesingle{},color=CP); ...}
+\NormalTok{\textgreater{}labelbox(P,colors=CP,styles="[]",\textgreater{}points,w=0.2,x=0.3,y=0.4):}
+\end{Highlighting}
+\end{Shaded}
+
+Menyiapkan variabel, parameter, atau operasi yang digunakan pada langkah
+berikutnya.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}columnsplot3d(BT,scols=P,srows=YT, ...}
+\NormalTok{\textgreater{} angle=30°,ccols=CP):}
+\end{Highlighting}
+\end{Shaded}
+
+Menyiapkan variabel, parameter, atau operasi yang digunakan pada langkah
+berikutnya.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}shrinkwindow(\textgreater{}smaller); ...}
+\NormalTok{\textgreater{}mosaicplot(BT\textbackslash{}\textquotesingle{},srows=YT,scols=P,color=CP,style="\#"); ...}
+\NormalTok{\textgreater{}shrinkwindow():}
+\end{Highlighting}
+\end{Shaded}
+
+Menyiapkan variabel, parameter, atau operasi yang digunakan pada langkah
+berikutnya.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}i=[1,3,5,4,2]; piechart(BW[6,3:7][i],color=CP[i],lab=P[i]):}
+\end{Highlighting}
+\end{Shaded}
+
+Membangkitkan sampel normal standar. Ulangi blok ini tiga kali; hasil
+acak dapat berubah. Jalankan kembali perintah terkait sebelum
+membandingkan.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}starplot(normal(1,10)+4,lab=1:10,\textgreater{}rays):}
+\end{Highlighting}
+\end{Shaded}
+
+Menggambar data atau fungsi dua dimensi; add menambahkan kurva pada
+grafik sebelumnya. Membangkitkan bilangan acak seragam. Ulangi blok ini
+tiga kali; hasil acak dapat berubah. Jalankan kembali perintah terkait
+sebelum membandingkan.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}plot2d(makeimpulse(1:10,random(1,10)),\textgreater{}bar):}
+\end{Highlighting}
+\end{Shaded}
+
+Membangkitkan bilangan acak seragam. Ulangi blok ini tiga kali; hasil
+acak dapat berubah. Jalankan kembali perintah terkait sebelum
+membandingkan.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}logimpulseplot(1:10,{-}log(random(1,10))*10):}
+\end{Highlighting}
+\end{Shaded}
+
+Menghitung banyak kemunculan setiap nilai. Menampilkan frekuensi atau
+besaran kategori sebagai batang.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}v=strtochar("the quick brown fox jumps over the lazy dog"); ...}
+\NormalTok{\textgreater{}w=ascii("a"):ascii("z"); x=getmultiplicities(w,v); ...}
+\NormalTok{\textgreater{}cw=[]; for k=w; cw=cw|char(k); end; ...}
+\NormalTok{\textgreater{}columnsplot(x,lab=cw,width=0.05):}
+\end{Highlighting}
+\end{Shaded}
+
+Menampilkan frekuensi atau besaran kategori sebagai batang.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}n=10; p=0.4; i=0:n; x=bin(n,i)*p\^{}i*(1{-}p)\^{}(n{-}i); ...}
+\NormalTok{\textgreater{}columnsplot(x,lab=i,width=0.05,\textless{}frame,\textless{}grid); ...}
+\NormalTok{\textgreater{}yaxis(0,0:0.1:1,style="{-}\textgreater{}",\textgreater{}left); xaxis(0,style="."); ...}
+\NormalTok{\textgreater{}label("p",0,0.25), label("i",11,0); ...}
+\NormalTok{\textgreater{}textbox(["Binomial distribution","with p=0.4"]):}
+\end{Highlighting}
+\end{Shaded}
+
+Membangkitkan bilangan bulat acak seragam. Ulangi blok ini tiga kali;
+hasil acak dapat berubah. Jalankan kembali perintah terkait sebelum
+membandingkan.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}v:=intrandom(1,10,10)}
+\end{Highlighting}
+\end{Shaded}
+
+Mengambil nilai unik.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}vu:=unique(v)}
+\end{Highlighting}
+\end{Shaded}
+
+Menghitung banyak kemunculan setiap nilai. Menampilkan frekuensi atau
+besaran kategori sebagai batang.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}columnsplot(getmultiplicities(vu,v),lab=vu,style="/"):}
+\end{Highlighting}
+\end{Shaded}
+
+Membangkitkan sampel normal standar. Ulangi blok ini tiga kali; hasil
+acak dapat berubah. Jalankan kembali perintah terkait sebelum
+membandingkan.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}x=normal(1,20);}
+\end{Highlighting}
+\end{Shaded}
+
+Mengurutkan data.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}xs=sort(x);}
+\end{Highlighting}
+\end{Shaded}
+
+Menggambar data atau fungsi dua dimensi; add menambahkan kurva pada
+grafik sebelumnya. Menghitung frekuensi histogram.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}figure(2,1); ...}
+\NormalTok{\textgreater{}figure(1); plot2d("empdist",{-}4,4;xs); ...}
+\NormalTok{\textgreater{}figure(2); plot2d(histo(x,v={-}4:0.2:4,\textless{}bar)); ...}
+\NormalTok{\textgreater{}figure(0):}
+\end{Highlighting}
+\end{Shaded}
+
+Menggambar data atau fungsi dua dimensi; add menambahkan kurva pada
+grafik sebelumnya. Membangkitkan sampel normal standar. Ulangi blok ini
+tiga kali; hasil acak dapat berubah. Jalankan kembali perintah terkait
+sebelum membandingkan.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}x=normal(1,100); plot2d(x,x+rotright(x),\textgreater{}points,style=".."):}
+\end{Highlighting}
+\end{Shaded}
+
+Menghitung rata-rata aritmetika. Mengukur simpangan baku sampel.
+Menggambar data atau fungsi dua dimensi; add menambahkan kurva pada
+grafik sebelumnya. Mengurutkan data. Ulangi blok ini tiga kali; hasil
+acak dapat berubah. Jalankan kembali perintah terkait sebelum
+membandingkan.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}x=randt(1,1000,5); y=randnormal(1,1000,mean(x),dev(x)); ...}
+\NormalTok{\textgreater{}plot2d("x",r=6,style="{-}{-}",yl="normal",xl="student{-}t",\textgreater{}vertical); ...}
+\NormalTok{\textgreater{}plot2d(sort(x),sort(y),\textgreater{}points,color=red,style="x",\textgreater{}add):}
+\end{Highlighting}
+\end{Shaded}
+
+Menentukan nilai tengah atau kuantil.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}function medianexpand (x,n) := median(x,p=linspace(0,1,n{-}1));}
+\end{Highlighting}
+\end{Shaded}
+
+Menggambar data atau fungsi dua dimensi; add menambahkan kurva pada
+grafik sebelumnya. Membangkitkan bilangan acak seragam. Mengurutkan
+data. Ulangi blok ini tiga kali; hasil acak dapat berubah. Jalankan
+kembali perintah terkait sebelum membandingkan.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}x=random(1000); y=random(400); ...}
+\NormalTok{\textgreater{}plot2d("x",0,1,style="{-}{-}"); ...}
+\NormalTok{\textgreater{}plot2d(sort(medianexpand(x,400)),sort(y),\textgreater{}points,color=red,style="x",\textgreater{}add):}
+\end{Highlighting}
+\end{Shaded}
+
+\subsection{Interpretasi hasil
+sumber}\label{interpretasi-hasil-sumber-4}
+
+Diagram garis, batang, mosaik dan lingkaran menunjukkan komposisi kursi
+dari data historis. Plot kuantil membandingkan bentuk distribusi.
+
+\includegraphics[width=4.9in,height=2.79809in]{./media/image12.png}
+
+\emph{Gambar 12. Keluaran grafik EMT pada PDF sumber, halaman 16.}
+
+\includegraphics[width=4.9in,height=2.79809in]{./media/image13.png}
+
+\emph{Gambar 13. Keluaran grafik EMT pada PDF sumber, halaman 17.}
+
+\includegraphics[width=4.9in,height=2.79809in]{./media/image14.png}
+
+\emph{Gambar 14. Keluaran grafik EMT pada PDF sumber, halaman 17.}
+
+\includegraphics[width=4.9in,height=2.79809in]{./media/image15.png}
+
+\emph{Gambar 15. Keluaran grafik EMT pada PDF sumber, halaman 18.}
+
+\includegraphics[width=4.9in,height=2.79809in]{./media/image16.png}
+
+\emph{Gambar 16. Keluaran grafik EMT pada PDF sumber, halaman 18.}
+
+\includegraphics[width=4.9in,height=2.79809in]{./media/image17.png}
+
+\emph{Gambar 17. Keluaran grafik EMT pada PDF sumber, halaman 19.}
+
+\includegraphics[width=4.9in,height=2.79809in]{./media/image18.png}
+
+\emph{Gambar 18. Keluaran grafik EMT pada PDF sumber, halaman 19.}
+
+\includegraphics[width=4.9in,height=2.79809in]{./media/image19.png}
+
+\emph{Gambar 19. Keluaran grafik EMT pada PDF sumber, halaman 20.}
+
+\includegraphics[width=4.9in,height=2.79809in]{./media/image20.png}
+
+\emph{Gambar 20. Keluaran grafik EMT pada PDF sumber, halaman 20.}
+
+\includegraphics[width=4.9in,height=2.79809in]{./media/image21.png}
+
+\emph{Gambar 21. Keluaran grafik EMT pada PDF sumber, halaman 21.}
+
+\includegraphics[width=4.9in,height=2.79809in]{./media/image22.png}
+
+\emph{Gambar 22. Keluaran grafik EMT pada PDF sumber, halaman 21.}
+
+\includegraphics[width=4.9in,height=2.79809in]{./media/image23.png}
+
+\emph{Gambar 23. Keluaran grafik EMT pada PDF sumber, halaman 22.}
+
+\includegraphics[width=4.9in,height=2.79809in]{./media/image24.png}
+
+\emph{Gambar 24. Keluaran grafik EMT pada PDF sumber, halaman 23.}
+
+\includegraphics[width=4.9in,height=2.79809in]{./media/image25.png}
+
+\emph{Gambar 25. Keluaran grafik EMT pada PDF sumber, halaman 23.}
+
+\includegraphics[width=4.9in,height=2.79809in]{./media/image26.png}
+
+\emph{Gambar 26. Keluaran grafik EMT pada PDF sumber, halaman 24.}
+
+\includegraphics[width=4.9in,height=2.79809in]{./media/image27.png}
+
+\emph{Gambar 27. Keluaran grafik EMT pada PDF sumber, halaman 24.}
+
+\subsection{Pengembangan materi dan latihan: Pemilihan
+grafik}\label{pengembangan-materi-dan-latihan-pemilihan-grafik}
+
+Uraian materi. Diagram batang sesuai untuk kategori; histogram untuk
+interval numerik; diagram garis untuk urutan waktu. Grafik perlu
+memiliki skala dan label yang jelas agar tidak menyesatkan.
+
+\[p_{i} = 100\frac{f_{i}}{\sum_{j}^{}f_{j}}\]
+
+Soal. Jumlah buku yang dipinjam selama lima hari adalah 12, 18, 15, 21
+dan 24. Buat diagram garis dan tentukan persentase hari terakhir.
+
+Penyelesaian menggunakan EMT.
+
+v={[}12,18,15,21,24{]};\\
+statplot(1:5,v,"b"):\\
+100*v{[}5{]}/sum(v),
+
+Hasil dan interpretasi. Total 90 buku, sehingga hari terakhir menyumbang
+26,67\%. Jumlah meningkat secara umum meskipun turun pada hari ketiga.
+Lima pengamatan tidak cukup untuk memastikan tren jangka panjang.
+
+\section{6. Regresi dan korelasi}\label{regresi-dan-korelasi}
+
+Regresi kuadrat terkecil meminimalkan jumlah kuadrat residual.
+Kemiringan menyatakan perubahan prediksi per satu unit prediktor;
+korelasi mengukur kekuatan hubungan linear, bukan hubungan sebab akibat.
+
+\[\widehat{y} = a + bx\]
+
+Regresi kuadrat terkecil meminimalkan jumlah kuadrat residual. Korelasi
+Pearson mengukur hubungan linear, sedangkan Spearman mengukur hubungan
+peringkat.
+
+Menampilkan atau menyimpan tabel dengan label.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}x=1:10; y=[2,3,1,5,6,3,7,8,9,8]; writetable(x\textbackslash{}\textquotesingle{}|y\textbackslash{}\textquotesingle{},labc=["x","y"])}
+\end{Highlighting}
+\end{Shaded}
+
+Mengestimasi koefisien polinom dengan kuadrat terkecil.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}p=polyfit(x,y,1)}
+\end{Highlighting}
+\end{Shaded}
+
+Mengestimasi koefisien polinom dengan kuadrat terkecil.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}w \&= "exp({-}(x{-}10)\^{}2/10)"; pw=polyfit(x,y,1,w=w(x))}
+\end{Highlighting}
+\end{Shaded}
+
+Menggambar data atau fungsi dua dimensi; add menambahkan kurva pada
+grafik sebelumnya. Menampilkan grafik statistik.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}figure(2,1); ...}
+\NormalTok{\textgreater{}figure(1); statplot(x,y,"b",xl="Regression"); ...}
+\NormalTok{\textgreater{} plot2d("evalpoly(x,p)",\textgreater{}add,color=blue,style="{-}{-}"); ...}
+\NormalTok{\textgreater{} plot2d("evalpoly(x,pw)",5,10,\textgreater{}add,color=red,style="{-}{-}"); ...}
+\NormalTok{\textgreater{}figure(2); plot2d(w,1,10,\textgreater{}filled,style="/",fillcolor=red,xl=w); ...}
+\NormalTok{\textgreater{}figure(0):}
+\end{Highlighting}
+\end{Shaded}
+
+Membaca tabel beserta kategori atau judul kolom. Menampilkan atau
+menyimpan tabel dengan label.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}\{MS,hd\}:=readtable("table1.dat",tok2:=["m","f"]); ...}
+\NormalTok{\textgreater{}writetable(MS,labc=hd,tok2:=["m","f"]);}
+\end{Highlighting}
+\end{Shaded}
+
+Mengambil kolom dengan mengabaikan baris yang memiliki data hilang pada
+kolom terpilih. Membandingkan pasangan variabel dengan diagram pencar.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}scatterplots(tablecol(MS,3:5),hd[3:5]):}
+\end{Highlighting}
+\end{Shaded}
+
+Mengestimasi koefisien polinom dengan kuadrat terkecil.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}cs:=MS[,4:5]\textbackslash{}\textquotesingle{}; ps:=polyfit(cs[1],cs[2],1)}
+\end{Highlighting}
+\end{Shaded}
+
+Menghitung rata-rata aritmetika.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}da:=mean(cs[2]{-}cs[1])}
+\end{Highlighting}
+\end{Shaded}
+
+Menggambar data atau fungsi dua dimensi; add menambahkan kurva pada
+grafik sebelumnya.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}plot2d(cs[1],cs[2],\textgreater{}points); ...}
+\NormalTok{\textgreater{}plot2d("evalpoly(x,ps)",color=red,style=".",\textgreater{}add); ...}
+\NormalTok{\textgreater{}plot2d("x+da",color=blue,\textgreater{}add):}
+\end{Highlighting}
+\end{Shaded}
+
+Membandingkan median, kuartil, penyebaran dan pencilan.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}boxplot(cs,["mothers","fathers"]):}
+\end{Highlighting}
+\end{Shaded}
+
+Menentukan nilai tengah atau kuantil.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}median(cs[2]){-}median(cs[1])}
+\end{Highlighting}
+\end{Shaded}
+
+Menghitung korelasi Pearson.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}correl(cs[1],cs[2])}
+\end{Highlighting}
+\end{Shaded}
+
+Menghitung korelasi peringkat.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}rankcorrel(cs[1],cs[2])}
+\end{Highlighting}
+\end{Shaded}
+
+\subsection{Interpretasi hasil
+sumber}\label{interpretasi-hasil-sumber-5}
+
+Regresi contoh menghasilkan intersep 0,733333 dan kemiringan 0,812121.
+Rata-rata selisih usia ayah dan ibu adalah 3,65 tahun.
+
+\includegraphics[width=4.9in,height=2.79809in]{./media/image28.png}
+
+\emph{Gambar 28. Keluaran grafik EMT pada PDF sumber, halaman 25.}
+
+\includegraphics[width=4.9in,height=2.79809in]{./media/image29.png}
+
+\emph{Gambar 29. Keluaran grafik EMT pada PDF sumber, halaman 26.}
+
+\includegraphics[width=4.9in,height=2.79809in]{./media/image30.png}
+
+\emph{Gambar 30. Keluaran grafik EMT pada PDF sumber, halaman 27.}
+
+\includegraphics[width=4.9in,height=2.79809in]{./media/image31.png}
+
+\emph{Gambar 31. Keluaran grafik EMT pada PDF sumber, halaman 28.}
+
+\subsection{Pengembangan materi dan latihan: Regresi kuadrat
+terkecil}\label{pengembangan-materi-dan-latihan-regresi-kuadrat-terkecil}
+
+Uraian materi. Regresi linear meminimalkan jumlah kuadrat residual.
+Koefisien kemiringan menunjukkan perubahan prediksi respons per satu
+unit prediktor. Korelasi mengukur kekuatan hubungan linear, bukan
+kausalitas.
+
+\[b = \frac{\sum_{i}^{}\left( x_{i} - \bar{x} \right)\left( y_{i} - \bar{y} \right)}{\sum_{i}^{}\left( x_{i} - \bar{x} \right)^{2}},\quad a = \bar{y} - b\bar{x}\]
+
+Soal. Gunakan pasangan x dan y pada contoh regresi notebook. Tentukan
+persamaan dan prediksi untuk x=6.
+
+Penyelesaian menggunakan EMT.
+
+x=1:10; y={[}2,3,1,5,6,3,7,8,9,8{]};\\
+p=polyfit(x,y,1); p, evalpoly(6,p),\\
+plot2d(x,y,\textgreater points);
+plot2d("evalpoly(x,p)",\textgreater add):
+
+Hasil dan interpretasi. Persamaan prediksi adalah y = 0,733333 +
+0,812121x. Prediksi pada x=6 adalah 5.6061; nilai aktual 3 sehingga
+residual sekitar −2,6061. Model tidak harus melewati semua titik.
+
+\section{7. Pembuatan fungsi}\label{pembuatan-fungsi}
+
+Fungsi memungkinkan prosedur berulang ditulis sekali dengan parameter
+masukan. Periksa dimensi data, nilai batas, serta keluaran pada contoh
+yang hasilnya diketahui sebelum menggunakan fungsi pada data besar.
+
+Kemencengan mengukur asimetri distribusi. Fungsi buatan dapat
+menggunakan operasi vektor.
+
+\[\text{sk}(x) = \frac{\sqrt{n}\sum_{i}^{}\left( x_{i} - m \right)^{3}}{\left( \sum_{i}^{}\left( x_{i} - m \right)^{2} \right)^{3/2}}\]
+
+Menghitung rata-rata aritmetika.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}function skew (x:vector) ...}
+\NormalTok{$m=mean(x);}
+\NormalTok{$return sqrt(cols(x))*sum((x{-}m)\^{}3)/(sum((x{-}m)\^{}2))\^{}(3/2);}
+\NormalTok{$endfunction}
+\end{Highlighting}
+\end{Shaded}
+
+Membangkitkan sampel normal standar. Ulangi blok ini tiga kali; hasil
+acak dapat berubah. Jalankan kembali perintah terkait sebelum
+membandingkan.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}data=normal(20); skew(normal(10))}
+\end{Highlighting}
+\end{Shaded}
+
+Menghitung rata-rata aritmetika. Mengukur simpangan baku sampel.
+Menentukan nilai tengah atau kuantil.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}function skew1 (x) := 3*(mean(x){-}median(x))/dev(x)}
+\end{Highlighting}
+\end{Shaded}
+
+Menyiapkan variabel, parameter, atau operasi yang digunakan pada langkah
+berikutnya.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}skew1(data)}
+\end{Highlighting}
+\end{Shaded}
+
+\includegraphics[width=4.9in,height=2.79809in]{./media/image32.png}
+
+\emph{Gambar 32. Keluaran grafik EMT pada PDF sumber, halaman 29.}
+
+\subsection{Pengembangan materi dan latihan: Fungsi ringkasan
+data}\label{pengembangan-materi-dan-latihan-fungsi-ringkasan-data}
+
+Uraian materi. Fungsi yang menerima vektor memungkinkan perhitungan
+berulang tanpa menulis ulang rumus. Varians mengukur rata-rata kuadrat
+penyimpangan dengan koreksi derajat bebas pada sampel.
+
+\[s^{2} = \frac{\sum_{i}^{}\left( x_{i} - \bar{x} \right)^{2}}{n - 1}\]
+
+Soal. Buat fungsi varians sampel dan uji pada data 2, 4, 6, 8, 10.
+
+Penyelesaian menggunakan EMT.
+
+function varsamp(v) := dev(v)\^{}2;\\
+varsamp({[}2,4,6,8,10{]}),
+
+Hasil dan interpretasi. Rata-rata 6 dan jumlah kuadrat penyimpangan 40.
+Varians sampel 10. Fungsi dapat dipakai pada vektor lain yang berisi
+minimal dua observasi.
+
+\section{8. Simulasi Monte Carlo}\label{simulasi-monte-carlo}
+
+Monte Carlo menggunakan pengulangan acak untuk mendekati besaran
+teoritis. Galat baku estimasi rata-rata berkurang sebanding dengan akar
+kebalikan ukuran sampel; satu percobaan besar tidak menjamin hasil
+selalu lebih dekat.
+
+Simulasi Monte Carlo mengulang percobaan acak. Galat baku rata-rata
+sampel independen adalah sigma/sqrt(n).
+
+Menghitung banyak kemunculan setiap nilai. Membangkitkan bilangan bulat
+acak seragam. Ulangi blok ini tiga kali; hasil acak dapat berubah.
+Jalankan kembali perintah terkait sebelum membandingkan.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}ds:=sum(intrandom(1000,3,6))\textbackslash{}\textquotesingle{}; fs=getmultiplicities(3:18,ds)}
+\end{Highlighting}
+\end{Shaded}
+
+Menampilkan frekuensi atau besaran kategori sebagai batang.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}columnsplot(fs,lab=3:18):}
+\end{Highlighting}
+\end{Shaded}
+
+Menyiapkan variabel, parameter, atau operasi yang digunakan pada langkah
+berikutnya.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}function map countways (k; n, m) ...}
+\NormalTok{$ if n==1 then return k\textgreater{}=1 \&\& k\textless{}=m}
+\NormalTok{$ else}
+\NormalTok{$ sum=0;}
+\NormalTok{$ loop 1 to m; sum=sum+countways(k{-}\#,n{-}1,m); end;}
+\NormalTok{$ return sum;}
+\NormalTok{$ end;}
+\NormalTok{$endfunction}
+\end{Highlighting}
+\end{Shaded}
+
+Menyiapkan variabel, parameter, atau operasi yang digunakan pada langkah
+berikutnya.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}countways(5:25,5,5)}
+\end{Highlighting}
+\end{Shaded}
+
+Menyiapkan variabel, parameter, atau operasi yang digunakan pada langkah
+berikutnya.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}cw=countways(3:18,3,6)}
+\end{Highlighting}
+\end{Shaded}
+
+Menggambar data atau fungsi dua dimensi; add menambahkan kurva pada
+grafik sebelumnya.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}plot2d(cw/6\^{}3*1000,\textgreater{}add); plot2d(cw/6\^{}3*1000,\textgreater{}points,\textgreater{}add):}
+\end{Highlighting}
+\end{Shaded}
+
+Menyiapkan variabel, parameter, atau operasi yang digunakan pada langkah
+berikutnya.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}longformat; 1/sqrt(10)}
+\end{Highlighting}
+\end{Shaded}
+
+Menghitung rata-rata aritmetika. Mengukur simpangan baku sampel.
+Membangkitkan sampel normal standar. Ulangi blok ini tiga kali; hasil
+acak dapat berubah. Jalankan kembali perintah terkait sebelum
+membandingkan.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}M=normal(10000,10); dev(mean(M)\textbackslash{}\textquotesingle{})}
+\end{Highlighting}
+\end{Shaded}
+
+Menghitung rata-rata aritmetika. Menggambar data atau fungsi dua
+dimensi; add menambahkan kurva pada grafik sebelumnya.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}plot2d(mean(M)\textbackslash{}\textquotesingle{},\textgreater{}distribution):}
+\end{Highlighting}
+\end{Shaded}
+
+Mengukur simpangan baku sampel. Menentukan nilai tengah atau kuantil.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}dev(median(M)\textbackslash{}\textquotesingle{})}
+\end{Highlighting}
+\end{Shaded}
+
+Menghitung rata-rata aritmetika. Mengukur simpangan baku sampel.
+Menggambar data atau fungsi dua dimensi; add menambahkan kurva pada
+grafik sebelumnya. Membangkitkan sampel normal standar. Ulangi blok ini
+tiga kali; hasil acak dapat berubah. Jalankan kembali perintah terkait
+sebelum membandingkan.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}n=1000; m=1000; M=cumsum(normal(n,m)/sqrt(m)); ...}
+\NormalTok{\textgreater{}t=(1:n)/n; figure(2,1); ...}
+\NormalTok{\textgreater{}figure(1); plot2d(t,mean(M\textbackslash{}\textquotesingle{})\textbackslash{}\textquotesingle{}); plot2d(t,0,color=red,\textgreater{}add); ...}
+\NormalTok{\textgreater{}figure(2); plot2d(t,dev(M\textbackslash{}\textquotesingle{})\textbackslash{}\textquotesingle{}); plot2d(t,sqrt(t),color=red,\textgreater{}add); ...}
+\NormalTok{\textgreater{}figure(0):}
+\end{Highlighting}
+\end{Shaded}
+
+\includegraphics[width=4.9in,height=2.79809in]{./media/image33.png}
+
+\emph{Gambar 33. Keluaran grafik EMT pada PDF sumber, halaman 30.}
+
+\includegraphics[width=4.9in,height=2.79809in]{./media/image34.png}
+
+\emph{Gambar 34. Keluaran grafik EMT pada PDF sumber, halaman 31.}
+
+\includegraphics[width=4.9in,height=2.79809in]{./media/image35.png}
+
+\emph{Gambar 35. Keluaran grafik EMT pada PDF sumber, halaman 31.}
+
+\subsection{Pengembangan materi dan latihan: Ketelitian
+simulasi}\label{pengembangan-materi-dan-latihan-ketelitian-simulasi}
+
+Percobaan pembanding independen (Python, bukan EMT). Tiga pengulangan
+dilakukan untuk setiap ukuran sampel; kode EMT padanan:
+p=normal(1,1000); mean(p), dev(p), lalu ubah 1000 menjadi 10000.
+
+n = 1000; pengulangan 1: rata-rata = -0.024581; simpangan baku =
+0.960576.
+
+n = 1000; pengulangan 2: rata-rata = -0.006841; simpangan baku =
+1.002025.
+
+n = 1000; pengulangan 3: rata-rata = -0.037718; simpangan baku =
+1.018532.
+
+n = 10000; pengulangan 1: rata-rata = -0.001345; simpangan baku =
+0.999853.
+
+n = 10000; pengulangan 2: rata-rata = -0.004391; simpangan baku =
+1.006801.
+
+n = 10000; pengulangan 3: rata-rata = 0.013614; simpangan baku =
+1.019481.
+
+Interpretasi: rata-rata berfluktuasi di sekitar nol dan simpangan baku
+di sekitar satu. Ukuran sampel yang lebih besar mengurangi galat baku
+teoritis, tetapi tidak menjamin setiap hasil lebih dekat.
+
+Uraian materi. Galat Monte Carlo berkurang sebanding dengan akar ukuran
+sampel. Pengulangan independen menghasilkan estimasi berbeda, tetapi
+peningkatan ukuran sampel biasanya memperkecil fluktuasi.
+
+\[SE\left( \widehat{p} \right) = \sqrt{\frac{p(1 - p)}{n}}\]
+
+Soal. Estimasi peluang muncul angka 6 pada dadu dengan 600 dan 6000
+lemparan.
+
+Penyelesaian menggunakan EMT.
+
+k=intrandom(1,600,6); sum(k==6)/600,\\
+k=intrandom(1,6000,6); sum(k==6)/6000,
+
+Hasil dan interpretasi. Peluang teoritis 1/6. Galat baku teoritis
+masing-masing 0,01521 dan 0,00481. Ulangi setiap blok tiga kali; hasil
+aktual tidak ditetapkan karena bersifat acak.
+
+\section{9. Pengujian hipotesis}\label{pengujian-hipotesis}
+
+Uji hipotesis membandingkan statistik sampel dengan distribusi di bawah
+hipotesis nol. Nilai p adalah peluang hasil setidaknya seekstrem
+pengamatan jika hipotesis nol benar, bukan peluang hipotesis nol benar.
+
+Nilai p adalah peluang memperoleh statistik setidaknya seekstrem hasil
+pengamatan jika H0 benar. Tolak H0 jika p\textless0.05; selain itu gagal
+menolak H0.
+
+Menguji kesesuaian frekuensi observasi dan harapan.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}chitest([90,103,114,101,103,89],dup(100,6)\textbackslash{}\textquotesingle{})}
+\end{Highlighting}
+\end{Shaded}
+
+Menguji kesesuaian frekuensi observasi dan harapan.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}chitest([90,103,114,101,103,89],dup(1/6,6)\textbackslash{}\textquotesingle{},\textgreater{}p,\textgreater{}montecarlo)}
+\end{Highlighting}
+\end{Shaded}
+
+Membangkitkan bilangan acak seragam. Menguji kesesuaian frekuensi
+observasi dan harapan. Ulangi blok ini tiga kali; hasil acak dapat
+berubah. Jalankan kembali perintah terkait sebelum membandingkan.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}n=1000; t=random([1,n*6]); chitest(count(t*6,6),dup(n,6)\textbackslash{}\textquotesingle{})}
+\end{Highlighting}
+\end{Shaded}
+
+Menghitung rata-rata aritmetika. Mengukur simpangan baku sampel.
+Membangkitkan sampel normal standar. Menguji hipotesis rata-rata satu
+sampel. Ulangi blok ini tiga kali; hasil acak dapat berubah. Jalankan
+kembali perintah terkait sebelum membandingkan.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}s=200+normal([1,100])*10; ...}
+\NormalTok{\textgreater{}ttest(mean(s),dev(s),100,200)}
+\end{Highlighting}
+\end{Shaded}
+
+Membangkitkan sampel normal standar. Membandingkan rata-rata dua sampel.
+Ulangi blok ini tiga kali; hasil acak dapat berubah. Jalankan kembali
+perintah terkait sebelum membandingkan.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}tcomparedata(normal(1,10),normal(1,10))}
+\end{Highlighting}
+\end{Shaded}
+
+Membangkitkan sampel normal standar. Membandingkan rata-rata dua sampel.
+Ulangi blok ini tiga kali; hasil acak dapat berubah. Jalankan kembali
+perintah terkait sebelum membandingkan.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}tcomparedata(normal(1,10),normal(1,10)+2)}
+\end{Highlighting}
+\end{Shaded}
+
+Menghitung rata-rata aritmetika. Membangkitkan bilangan acak seragam.
+Ulangi blok ini tiga kali; hasil acak dapat berubah. Jalankan kembali
+perintah terkait sebelum membandingkan.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}R=random(100,20); R=sum(R*6\textless{}=1)\textbackslash{}\textquotesingle{}; mean(R)}
+\end{Highlighting}
+\end{Shaded}
+
+Menggambar data atau fungsi dua dimensi; add menambahkan kurva pada
+grafik sebelumnya.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}plot2d(R,distribution=max(R)+1,even=1,style="\textbackslash{}\textbackslash{}/"):}
+\end{Highlighting}
+\end{Shaded}
+
+Menyiapkan variabel, parameter, atau operasi yang digunakan pada langkah
+berikutnya.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}t=count(R,21);}
+\end{Highlighting}
+\end{Shaded}
+
+Menyiapkan variabel, parameter, atau operasi yang digunakan pada langkah
+berikutnya.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}n=0:20; b=bin(20,n)*(1/6)\^{}n*(5/6)\^{}(20{-}n)*100;}
+\end{Highlighting}
+\end{Shaded}
+
+Menyiapkan variabel, parameter, atau operasi yang digunakan pada langkah
+berikutnya.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}t1=sum(t[1:2])|t[3:7]|sum(t[8:21]); ...}
+\NormalTok{\textgreater{}b1=sum(b[1:2])|b[3:7]|sum(b[8:21]);}
+\end{Highlighting}
+\end{Shaded}
+
+Menguji kesesuaian frekuensi observasi dan harapan.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}chitest(t1,b1)}
+\end{Highlighting}
+\end{Shaded}
+
+Menampilkan atau menyimpan tabel dengan label.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}A=[23,37,43,52,64,74;27,39,41,49,63,76]; ...}
+\NormalTok{\textgreater{} writetable(A,wc=6,labr=["m","f"],labc=1:6)}
+\end{Highlighting}
+\end{Shaded}
+
+Menguji independensi dalam tabel kontingensi.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}tabletest(A)}
+\end{Highlighting}
+\end{Shaded}
+
+Menampilkan atau menyimpan tabel dengan label. Menghitung frekuensi
+harapan di bawah independensi.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}writetable(expectedtable(A),wc=6,dc=1,labr=["m","f"],labc=1:6)}
+\end{Highlighting}
+\end{Shaded}
+
+Mengukur kekuatan asosiasi kategorik.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}contingency(A)}
+\end{Highlighting}
+\end{Shaded}
+
+\includegraphics[width=4.9in,height=2.79809in]{./media/image36.png}
+
+\emph{Gambar 36. Keluaran grafik EMT pada PDF sumber, halaman 33.}
+
+\subsection{Pengembangan materi dan latihan: Uji t satu
+sampel}\label{pengembangan-materi-dan-latihan-uji-t-satu-sampel}
+
+ANOVA membandingkan variasi antar kelompok dengan variasi dalam
+kelompok. Penolakan hipotesis nol menunjukkan sedikitnya satu rata-rata
+berbeda, tetapi tidak menentukan pasangan yang berbeda. Independensi,
+normalitas residual, dan homogenitas varians perlu dipertimbangkan.
+
+Uraian materi. Uji t satu sampel membandingkan rata-rata dengan nilai
+hipotesis ketika simpangan baku populasi tidak diketahui. Observasi
+harus independen dan distribusi rata-rata perlu mendekati normal.
+
+\[t = \frac{\bar{x} - \mu_{0}}{s/\sqrt{n}}\]
+
+Soal. Uji apakah rata-rata sepuluh pengukuran awal berbeda dari 1000
+pada taraf 5\%.
+
+Penyelesaian menggunakan EMT.
+
+M={[}1000,1004,998,997,1002,1001,998,1004,998,997{]};\\
+t=(mean(M)-1000)/(dev(M)/sqrt(cols(M))); t,\\
+ttest(mean(M),dev(M),cols(M),1000),
+
+Hasil dan interpretasi. H0: rata-rata populasi 1000; H1: berbeda dari
+1000. Statistik t = -0.11599, p = 0.91021. Karena p lebih besar dari
+0,05, gagal menolak H0. Ini tidak membuktikan rata-rata tepat 1000.
+
+\section{10. Pengujian lanjutan}\label{pengujian-lanjutan}
+
+ANOVA menguji kesamaan rata-rata beberapa kelompok independen dengan
+asumsi normalitas residual dan homogenitas varians. Uji peringkat dan
+uji berpasangan memiliki asumsi berbeda.
+
+Menghitung rata-rata aritmetika.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}x1=[109,111,98,119,91,118,109,99,115,109,94]; mean(x1),}
+\end{Highlighting}
+\end{Shaded}
+
+Menghitung rata-rata aritmetika.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}x2=[120,124,115,139,114,110,113,120,117]; mean(x2),}
+\end{Highlighting}
+\end{Shaded}
+
+Menghitung rata-rata aritmetika.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}x3=[120,112,115,110,105,134,105,130,121,111]; mean(x3)}
+\end{Highlighting}
+\end{Shaded}
+
+Melakukan ANOVA untuk membandingkan rata-rata kelompok.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}varanalysis(x1,x2,x3)}
+\end{Highlighting}
+\end{Shaded}
+
+Menyiapkan variabel, parameter, atau operasi yang digunakan pada langkah
+berikutnya.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}a=[56,66,68,49,61,53,45,58,54];}
+\end{Highlighting}
+\end{Shaded}
+
+Menyiapkan variabel, parameter, atau operasi yang digunakan pada langkah
+berikutnya.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}b=[72,81,51,73,69,78,59,67,65,71,68,71];}
+\end{Highlighting}
+\end{Shaded}
+
+Membandingkan kelompok berdasarkan median gabungan.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}mediantest(a,b)}
+\end{Highlighting}
+\end{Shaded}
+
+Membandingkan distribusi dua sampel melalui peringkat.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}ranktest(a,b)}
+\end{Highlighting}
+\end{Shaded}
+
+Membangkitkan bilangan acak seragam. Membandingkan distribusi dua sampel
+melalui peringkat. Ulangi blok ini tiga kali; hasil acak dapat berubah.
+Jalankan kembali perintah terkait sebelum membandingkan.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}ranktest(random(1,100),random(1,50)*3{-}1)}
+\end{Highlighting}
+\end{Shaded}
+
+Menyiapkan variabel, parameter, atau operasi yang digunakan pada langkah
+berikutnya.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}a=[8.0,7.4,5.9,9.4,8.6,8.2,7.6,8.1,6.2,8.9];}
+\end{Highlighting}
+\end{Shaded}
+
+Menyiapkan variabel, parameter, atau operasi yang digunakan pada langkah
+berikutnya.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}b=[6.8,7.1,6.8,8.3,7.9,7.2,7.4,6.8,6.8,8.1];}
+\end{Highlighting}
+\end{Shaded}
+
+Menguji arah selisih pasangan.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}signtest(a,b)}
+\end{Highlighting}
+\end{Shaded}
+
+Menguji selisih berpasangan berdasarkan peringkat bertanda.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}wilcoxon(a,b)}
+\end{Highlighting}
+\end{Shaded}
+
+Membangkitkan sampel normal standar. Menguji selisih berpasangan
+berdasarkan peringkat bertanda. Ulangi blok ini tiga kali; hasil acak
+dapat berubah. Jalankan kembali perintah terkait sebelum membandingkan.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}wilcoxon(normal(1,20),normal(1,20){-}1)}
+\end{Highlighting}
+\end{Shaded}
+
+Membangkitkan sampel normal standar. Menguji selisih berpasangan
+berdasarkan peringkat bertanda. Ulangi blok ini tiga kali; hasil acak
+dapat berubah. Jalankan kembali perintah terkait sebelum membandingkan.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}wilcoxon(normal(1,20),normal(1,20))}
+\end{Highlighting}
+\end{Shaded}
+
+\subsection{Interpretasi hasil
+sumber}\label{interpretasi-hasil-sumber-6}
+
+Contoh varanalysis pada PDF menghasilkan p=0,0138048; pada taraf 5\%
+hipotesis kesamaan rata-rata ditolak, dengan syarat asumsi uji
+terpenuhi.
+
+\includegraphics[width=4.9in,height=2.79809in]{./media/image37.png}
+
+\emph{Gambar 37. Keluaran grafik EMT pada PDF sumber, halaman 36.}
+
+\subsection{Pengembangan materi dan latihan: ANOVA satu
+arah}\label{pengembangan-materi-dan-latihan-anova-satu-arah}
+
+Uraian materi. ANOVA membandingkan variasi antarkelompok dengan variasi
+dalam kelompok. Uji F yang signifikan menunjukkan setidaknya satu
+rata-rata berbeda, tetapi tidak menentukan pasangan yang berbeda.
+
+\[F = \frac{SS_{B}/(k - 1)}{SS_{W}/(N - k)}\]
+
+Soal. Tiga kelompok independen memiliki data A=(4,5,6), B=(7,8,9),
+C=(10,11,12). Uji kesamaan rata-rata pada taraf 5\%.
+
+Penyelesaian menggunakan EMT.
+
+G={[}4,5,6;7,8,9;10,11,12{]};\\
+SSB=3*((5-8)\^{}2+(8-8)\^{}2+(11-8)\^{}2);\\
+SSW=6; F=(SSB/2)/(SSW/6); F,\\
+(1+F/3)\^{}(-3),
+
+Hasil dan interpretasi. Rata-rata kelompok 5, 8, 11; rata-rata gabungan
+8. SSB=54 dan SSW=6, sehingga F=27 dengan derajat bebas (2,6).
+p=0.001000; tolak H0. Analisis pasangan lanjutan diperlukan, dan asumsi
+ANOVA tetap harus diperhatikan.
+
+\section{11. Bilangan acak}\label{bilangan-acak}
+
+Bilangan acak semu dibangkitkan melalui algoritme. Distribusi seragam
+memberikan peluang sama pada interval dengan panjang sama; frekuensi
+empiris tidak harus tepat sama dalam sampel terbatas.
+
+Bilangan acak seragam memiliki peluang yang sama pada interval dengan
+panjang sama. Jarak antar kejadian Bernoulli mengikuti distribusi
+geometrik.
+
+Membangkitkan bilangan acak seragam. Ulangi blok ini tiga kali; hasil
+acak dapat berubah. Jalankan kembali perintah terkait sebelum
+membandingkan.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}n:=10000000; r:=random(1,n);}
+\end{Highlighting}
+\end{Shaded}
+
+Menyiapkan variabel, parameter, atau operasi yang digunakan pada langkah
+berikutnya.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}a:=0.05; d:=differences(nonzeros(r\textless{}a));}
+\end{Highlighting}
+\end{Shaded}
+
+Menggambar data atau fungsi dua dimensi; add menambahkan kurva pada
+grafik sebelumnya. Menghitung banyak kemunculan setiap nilai.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}m=getmultiplicities(1:100,d); plot2d(m); ...}
+\NormalTok{\textgreater{} plot2d("n*(1{-}a)\^{}(x{-}1)*a\^{}2",color=red,\textgreater{}add):}
+\end{Highlighting}
+\end{Shaded}
+
+Menyiapkan variabel, parameter, atau operasi yang digunakan pada langkah
+berikutnya.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}remvalue n;}
+\end{Highlighting}
+\end{Shaded}
+
+\subsection{Pengembangan materi dan latihan: Bilangan acak
+seragam}\label{pengembangan-materi-dan-latihan-bilangan-acak-seragam}
+
+Uraian materi. Distribusi seragam kontinu pada interval {[}0,1{]}
+memiliki peluang yang sebanding dengan panjang interval. Generator acak
+digunakan untuk membangun simulasi distribusi lain.
+
+\[P(a < U < b) = b - a\]
+
+Soal. Bangkitkan 1000 bilangan seragam dan estimasi peluang nilai kurang
+dari 0,25.
+
+Penyelesaian menggunakan EMT.
+
+u=random(1,1000); sum(u\textless0.25)/1000,\\
+plot2d(u,distribution=10):
+
+Hasil dan interpretasi. Peluang teoritis 0,25, sehingga frekuensi
+harapan 250. Hasil aktual dapat berbeda; ulangi perintah untuk
+membandingkan fluktuasi.
+
+\section{12. Pengantar bagi pengguna R}\label{pengantar-bagi-pengguna-r}
+
+EMT menyediakan operasi numerik dan statistika, tetapi sintaksnya
+berbeda dari R.
+
+Menyiapkan variabel, parameter, atau operasi yang digunakan pada langkah
+berikutnya.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}//}
+\end{Highlighting}
+\end{Shaded}
+
+Menyiapkan variabel, parameter, atau operasi yang digunakan pada langkah
+berikutnya.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}//}
+\end{Highlighting}
+\end{Shaded}
+
+\section{13. Sintaks dasar}\label{sintaks-dasar}
+
+Vektor dibentuk dengan kurung siku; operator titik dua membentuk
+barisan. Penugasan menggunakan = atau :=.
+
+Menyiapkan variabel, parameter, atau operasi yang digunakan pada langkah
+berikutnya.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}n=10; 0:n/20:n{-}1}
+\end{Highlighting}
+\end{Shaded}
+
+Menyiapkan variabel, parameter, atau operasi yang digunakan pada langkah
+berikutnya.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}x=[10.4, 5.6, 3.1, 6.4, 21.7]; [x,0,x]}
+\end{Highlighting}
+\end{Shaded}
+
+Menyiapkan variabel, parameter, atau operasi yang digunakan pada langkah
+berikutnya.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}function seq(a,b,c) := a:b:c; ...}
+\NormalTok{\textgreater{}seq(0,{-}0.1,{-}1)}
+\end{Highlighting}
+\end{Shaded}
+
+Menyiapkan variabel, parameter, atau operasi yang digunakan pada langkah
+berikutnya.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}function rep(x:vector,n:index) := flatten(dup(x,n)); ...}
+\NormalTok{\textgreater{}rep(x,2)}
+\end{Highlighting}
+\end{Shaded}
+
+Menyiapkan variabel, parameter, atau operasi yang digunakan pada langkah
+berikutnya.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}125km {-}\textgreater{} " miles"}
+\end{Highlighting}
+\end{Shaded}
+
+Menyiapkan variabel, parameter, atau operasi yang digunakan pada langkah
+berikutnya.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}a=2; a\textless{}{-}4}
+\end{Highlighting}
+\end{Shaded}
+
+Menyiapkan variabel, parameter, atau operasi yang digunakan pada langkah
+berikutnya.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}x\textless{}5, \%*x}
+\end{Highlighting}
+\end{Shaded}
+
+Menyiapkan variabel, parameter, atau operasi yang digunakan pada langkah
+berikutnya.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}errors off; 0/0, isNAN(sqrt({-}1)), errors on;}
+\end{Highlighting}
+\end{Shaded}
+
+Menyiapkan variabel, parameter, atau operasi yang digunakan pada langkah
+berikutnya.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}u"\&\#169; Ren\&eacut; Grothmann"}
+\end{Highlighting}
+\end{Shaded}
+
+Menyiapkan variabel, parameter, atau operasi yang digunakan pada langkah
+berikutnya.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}chartoutf([480])}
+\end{Highlighting}
+\end{Shaded}
+
+Menyiapkan variabel, parameter, atau operasi yang digunakan pada langkah
+berikutnya.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}"pi = "+pi}
+\end{Highlighting}
+\end{Shaded}
+
+\section{14. Pengindeksan}\label{pengindeksan}
+
+Indeks EMT dimulai dari satu; indeks negatif dihitung dari akhir vektor.
+
+Menyiapkan variabel, parameter, atau operasi yang digunakan pada langkah
+berikutnya.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}x, x[1:3], x[{-}2]}
+\end{Highlighting}
+\end{Shaded}
+
+Menyiapkan variabel, parameter, atau operasi yang digunakan pada langkah
+berikutnya.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}drop(x,2)}
+\end{Highlighting}
+\end{Shaded}
+
+Menyiapkan variabel, parameter, atau operasi yang digunakan pada langkah
+berikutnya.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}x, x\textgreater{}5, x[nonzeros(x\textgreater{}5)]}
+\end{Highlighting}
+\end{Shaded}
+
+Menyiapkan variabel, parameter, atau operasi yang digunakan pada langkah
+berikutnya.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}x[[1,2,2,1]]}
+\end{Highlighting}
+\end{Shaded}
+
+Mencari indeks nilai.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}function sel (v,i,s) := v[indexof(s,i)]; ...}
+\NormalTok{\textgreater{}s=["first","second","third","fourth"]; sel(x,["first","third"],s)}
+\end{Highlighting}
+\end{Shaded}
+
+\section{15. Tipe data}\label{tipe-data}
+
+EMT menggunakan tipe data numerik, kompleks, string dan matriks.
+
+Menyiapkan variabel, parameter, atau operasi yang digunakan pada langkah
+berikutnya.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}v=[]; for i=1 to 10000; v=v|i; end;}
+\end{Highlighting}
+\end{Shaded}
+
+Menyiapkan variabel, parameter, atau operasi yang digunakan pada langkah
+berikutnya.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}v=zeros(10000); for i=1 to 10000; v[i]=i; end;}
+\end{Highlighting}
+\end{Shaded}
+
+Menyiapkan variabel, parameter, atau operasi yang digunakan pada langkah
+berikutnya.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}complex(1:4)}
+\end{Highlighting}
+\end{Shaded}
+
+Menyiapkan variabel, parameter, atau operasi yang digunakan pada langkah
+berikutnya.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}function tostr (v) ...}
+\NormalTok{$s="[";}
+\NormalTok{$loop 1 to length(v);}
+\NormalTok{$ s=s+print(v[\#],2,0);}
+\NormalTok{$ if \#\textless{}length(v) then s=s+","; endif;}
+\NormalTok{$end;}
+\NormalTok{$return s+"]";}
+\NormalTok{$endfunction}
+\end{Highlighting}
+\end{Shaded}
+
+Menyiapkan variabel, parameter, atau operasi yang digunakan pada langkah
+berikutnya.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}tostr(linspace(0,1,10))}
+\end{Highlighting}
+\end{Shaded}
+
+Menyiapkan variabel, parameter, atau operasi yang digunakan pada langkah
+berikutnya.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}convertmxm(1:10)}
+\end{Highlighting}
+\end{Shaded}
+
+Menyiapkan variabel, parameter, atau operasi yang digunakan pada langkah
+berikutnya.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}tex(\&[1,2,3])}
+\end{Highlighting}
+\end{Shaded}
+
+\section{16. Faktor dan tabel}\label{faktor-dan-tabel}
+
+Faktor adalah kategori; statistik kelompok dapat dihitung dengan indeks
+kategori.
+
+Menyiapkan variabel, parameter, atau operasi yang digunakan pada langkah
+berikutnya.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}austates = ["tas", "sa", "qld", "nsw", "nsw", "nt", "wa", "wa", ...}
+\NormalTok{\textgreater{}"qld", "vic", "nsw", "vic", "qld", "qld", "sa", "tas", ...}
+\NormalTok{\textgreater{}"sa", "nt", "wa", "vic", "qld", "nsw", "nsw", "wa", ...}
+\NormalTok{\textgreater{}"sa", "act", "nsw", "vic", "vic", "act"];}
+\end{Highlighting}
+\end{Shaded}
+
+Menyiapkan variabel, parameter, atau operasi yang digunakan pada langkah
+berikutnya.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}incomes = [60, 49, 40, 61, 64, 60, 59, 54, 62, 69, 70, 42, 56, ...}
+\NormalTok{\textgreater{}61, 61, 61, 58, 51, 48, 65, 49, 49, 41, 48, 52, 46, ...}
+\NormalTok{\textgreater{}59, 46, 58, 43];}
+\end{Highlighting}
+\end{Shaded}
+
+Mengurutkan data. Mengambil nilai unik.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}auterr=sort(unique(austates)); f=indexofsorted(auterr,austates)}
+\end{Highlighting}
+\end{Shaded}
+
+Mengurutkan data. Mengambil nilai unik. Mencari indeks nilai.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}function map tappl (i; f$:call, cat, x) ...}
+\NormalTok{$u=sort(unique(cat));}
+\NormalTok{$f=indexof(u,cat);}
+\NormalTok{$return f$(x[nonzeros(f==indexof(u,i))]);}
+\NormalTok{$endfunction}
+\end{Highlighting}
+\end{Shaded}
+
+Menyiapkan variabel, parameter, atau operasi yang digunakan pada langkah
+berikutnya.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}tappl(auterr,"mean",austates,incomes)}
+\end{Highlighting}
+\end{Shaded}
+
+Menyiapkan variabel, parameter, atau operasi yang digunakan pada langkah
+berikutnya.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}tappl(["act","nsw"],"mean",austates,incomes)}
+\end{Highlighting}
+\end{Shaded}
+
+Menampilkan atau menyimpan tabel dengan label.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}writetable(tappl(auterr,"mean",austates,incomes),labc=auterr,wc=7)}
+\end{Highlighting}
+\end{Shaded}
+
+Mengurutkan data. Mengambil nilai unik.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}function makef (t) ...}
+\NormalTok{$\#\# Factor data}
+\NormalTok{$\#\# Returns a collection with data t, unique data, indices.}
+\NormalTok{$\#\# See: tapply}
+\NormalTok{$u=sort(unique(t));}
+\NormalTok{$return \{\{t,u,indexofsorted(u,t)\}\};}
+\NormalTok{$endfunction}
+\end{Highlighting}
+\end{Shaded}
+
+Menyiapkan variabel, parameter, atau operasi yang digunakan pada langkah
+berikutnya.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}statef=makef(austates);}
+\end{Highlighting}
+\end{Shaded}
+
+Menyiapkan variabel, parameter, atau operasi yang digunakan pada langkah
+berikutnya.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}statef[3]}
+\end{Highlighting}
+\end{Shaded}
+
+Menyiapkan variabel, parameter, atau operasi yang digunakan pada langkah
+berikutnya.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}function tapply (t:vector,tf,f$:call) ...}
+\NormalTok{$\#\# Makes a table of data and factors}
+\NormalTok{$\#\# tf : output of makef()}
+\NormalTok{$\#\# See: makef}
+\NormalTok{$uf=tf[2]; f=tf[3]; x=zeros(length(uf));}
+\NormalTok{$for i=1 to length(uf);}
+\NormalTok{$ ind=nonzeros(f==i);}
+\NormalTok{$ if length(ind)==0 then x[i]=NAN;}
+\NormalTok{$ else x[i]=f$(t[ind]);}
+\NormalTok{$ endif;}
+\NormalTok{$end;}
+\NormalTok{$return \{\{x,uf\}\};}
+\NormalTok{$endfunction}
+\end{Highlighting}
+\end{Shaded}
+
+Menampilkan atau menyimpan tabel dengan label.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}writetable(tapply(incomes,statef,"mean"),wc=7)}
+\end{Highlighting}
+\end{Shaded}
+
+\section{17. Larik dan matriks}\label{larik-dan-matriks}
+
+Matriks EMT memiliki dua dimensi. Operasi vektor dapat membentuk hasil
+kali luar.
+
+Mengubah dimensi matriks.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}shortformat; X=redim(1:20,4,5)}
+\end{Highlighting}
+\end{Shaded}
+
+Menyiapkan variabel, parameter, atau operasi yang digunakan pada langkah
+berikutnya.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}X[,2:3]}
+\end{Highlighting}
+\end{Shaded}
+
+Menyiapkan variabel, parameter, atau operasi yang digunakan pada langkah
+berikutnya.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}function setmatrixvalue (M, i, j, v) ...}
+\NormalTok{$loop 1 to max(length(i),length(j),length(v))}
+\NormalTok{$ M[i\{\#\},j\{\#\}] = v\{\#\};}
+\NormalTok{$end;}
+\NormalTok{$endfunction}
+\end{Highlighting}
+\end{Shaded}
+
+Menyiapkan variabel, parameter, atau operasi yang digunakan pada langkah
+berikutnya.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}setmatrixvalue(X,1:3,3:{-}1:1,0); X,}
+\end{Highlighting}
+\end{Shaded}
+
+Menyiapkan variabel, parameter, atau operasi yang digunakan pada langkah
+berikutnya.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}(1:5)*(1:5)\textbackslash{}\textquotesingle{}}
+\end{Highlighting}
+\end{Shaded}
+
+Menghitung banyak kemunculan setiap nilai. Mengurutkan data. Mengambil
+nilai unik. Menampilkan grafik statistik.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}a=0:6; b=a\textbackslash{}\textquotesingle{}; p=flatten(a*b); q=flatten(p{-}p\textbackslash{}\textquotesingle{}); ...}
+\NormalTok{\textgreater{}u=sort(unique(q)); f=getmultiplicities(u,q); ...}
+\NormalTok{\textgreater{}statplot(u,f,"h"):}
+\end{Highlighting}
+\end{Shaded}
+
+Menyiapkan variabel, parameter, atau operasi yang digunakan pada langkah
+berikutnya.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}getfrequencies(q,{-}50:10:50)}
+\end{Highlighting}
+\end{Shaded}
+
+Menggambar data atau fungsi dua dimensi; add menambahkan kurva pada
+grafik sebelumnya.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}plot2d(q,distribution=11):}
+\end{Highlighting}
+\end{Shaded}
+
+Menggambar data atau fungsi dua dimensi; add menambahkan kurva pada
+grafik sebelumnya. Menghitung frekuensi histogram.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}\{x,y\}=histo(q,v={-}55:10:55); y=y/sum(y)/differences(x); ...}
+\NormalTok{\textgreater{}plot2d(x,y,\textgreater{}bar,style="/"):}
+\end{Highlighting}
+\end{Shaded}
+
+\includegraphics[width=4.9in,height=2.79809in]{./media/image38.png}
+
+\emph{Gambar 38. Keluaran grafik EMT pada PDF sumber, halaman 44.}
+
+\includegraphics[width=4.9in,height=2.79809in]{./media/image39.png}
+
+\emph{Gambar 39. Keluaran grafik EMT pada PDF sumber, halaman 44.}
+
+\section{18. Koleksi}\label{koleksi}
+
+Koleksi menyimpan beberapa objek dengan tipe berbeda dan diakses melalui
+indeks.
+
+Menyiapkan variabel, parameter, atau operasi yang digunakan pada langkah
+berikutnya.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}L=\{\{"Fred","Flintstone",40,[1990,1992]\}\}}
+\end{Highlighting}
+\end{Shaded}
+
+Menyiapkan variabel, parameter, atau operasi yang digunakan pada langkah
+berikutnya.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}(L[4])[2]}
+\end{Highlighting}
+\end{Shaded}
+
+\includegraphics[width=4.9in,height=2.79809in]{./media/image40.png}
+
+\emph{Gambar 40. Keluaran grafik EMT pada PDF sumber, halaman 45.}
+
+\section{19. Masukan dan keluaran
+berkas}\label{masukan-dan-keluaran-berkas}
+
+readmatrix dan writematrix membaca serta menulis matriks. Gunakan berkas
+sementara agar data sumber tetap aman.
+
+Menghitung rata-rata aritmetika. Mengukur simpangan baku sampel.
+Membangkitkan bilangan acak seragam. Ulangi blok ini tiga kali; hasil
+acak dapat berubah. Jalankan kembali perintah terkait sebelum
+membandingkan.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}a=random(1,100); mean(a), dev(a),}
+\end{Highlighting}
+\end{Shaded}
+
+Menyiapkan variabel, parameter, atau operasi yang digunakan pada langkah
+berikutnya.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}filename="latihan\_test.dat";}
+\end{Highlighting}
+\end{Shaded}
+
+Menulis matriks ke berkas.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}writematrix(a\textbackslash{}\textquotesingle{},filename);}
+\end{Highlighting}
+\end{Shaded}
+
+Membaca matriks dari berkas.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}a=readmatrix(filename)\textbackslash{}\textquotesingle{};}
+\end{Highlighting}
+\end{Shaded}
+
+Menghapus berkas sementara yang dibuat dalam latihan.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}fileremove(filename);}
+\end{Highlighting}
+\end{Shaded}
+
+Menghitung rata-rata aritmetika. Mengukur simpangan baku sampel.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}mean(a), dev(a),}
+\end{Highlighting}
+\end{Shaded}
+
+Membangkitkan bilangan acak seragam. Menulis matriks ke berkas. Ulangi
+blok ini tiga kali; hasil acak dapat berubah. Jalankan kembali perintah
+terkait sebelum membandingkan.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}filename="latihan\_test.csv"; ...}
+\NormalTok{\textgreater{}writematrix(random(5,3),file=filename,separator=",");}
+\end{Highlighting}
+\end{Shaded}
+
+Menghapus berkas sementara yang dibuat dalam latihan.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}fileremove(filename);}
+\end{Highlighting}
+\end{Shaded}
+
+Menyiapkan variabel, parameter, atau operasi yang digunakan pada langkah
+berikutnya.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}s1:="f m m f m m m f f f m m f"; ...}
+\NormalTok{\textgreater{}s2:="f f f m m f f";}
+\end{Highlighting}
+\end{Shaded}
+
+Menyiapkan variabel, parameter, atau operasi yang digunakan pada langkah
+berikutnya.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}tok:=["f","m"]}
+\end{Highlighting}
+\end{Shaded}
+
+Menghitung banyak kemunculan setiap nilai. Memisahkan teks menjadi
+token.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}M:=getmultiplicities(tok,strtokens(s1))\_ ...}
+\NormalTok{\textgreater{} getmultiplicities(tok,strtokens(s2));}
+\end{Highlighting}
+\end{Shaded}
+
+Menampilkan atau menyimpan tabel dengan label.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}writetable(M,labc=tok,labr=1:2,wc=8)}
+\end{Highlighting}
+\end{Shaded}
+
+Membangkitkan bilangan acak seragam. Menulis matriks ke berkas. Ulangi
+blok ini tiga kali; hasil acak dapat berubah. Jalankan kembali perintah
+terkait sebelum membandingkan.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}file="latihan\_test.dat"; open(file,"w"); ...}
+\NormalTok{\textgreater{}writeln("A,B,C"); writematrix(random(3,3)); ...}
+\NormalTok{\textgreater{}close();}
+\end{Highlighting}
+\end{Shaded}
+
+Menyiapkan variabel, parameter, atau operasi yang digunakan pada langkah
+berikutnya.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}printfile(file)}
+\end{Highlighting}
+\end{Shaded}
+
+Membaca tabel beserta kategori atau judul kolom.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}L=readtable(file,\textgreater{}list);}
+\end{Highlighting}
+\end{Shaded}
+
+Menampilkan atau menyimpan tabel dengan label.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}writetable(L,wc=10,dc=5)}
+\end{Highlighting}
+\end{Shaded}
+
+Menghitung rata-rata aritmetika.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}mean(L[1])}
+\end{Highlighting}
+\end{Shaded}
+
+Menyiapkan variabel, parameter, atau operasi yang digunakan pada langkah
+berikutnya.
+
+Menyiapkan variabel, parameter, atau operasi yang digunakan pada langkah
+berikutnya.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}//}
+\end{Highlighting}
+\end{Shaded}
+
+\section{20. Berkas CSV}\label{berkas-csv}
+
+CSV menyimpan data dengan pemisah kolom. Perhatikan tanda desimal dan
+pemisah sesuai format berkas.
+
+Membangkitkan bilangan acak seragam. Menulis matriks ke berkas. Ulangi
+blok ini tiga kali; hasil acak dapat berubah. Jalankan kembali perintah
+terkait sebelum membandingkan.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}file="latihan\_test.csv"; ...}
+\NormalTok{\textgreater{}M=random(3,3); writematrix(M,file);}
+\end{Highlighting}
+\end{Shaded}
+
+Menyiapkan variabel, parameter, atau operasi yang digunakan pada langkah
+berikutnya.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}printfile(file)}
+\end{Highlighting}
+\end{Shaded}
+
+Membaca matriks dari berkas.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}readmatrix(file)}
+\end{Highlighting}
+\end{Shaded}
+
+Menulis matriks ke berkas.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}open(file,"w"); writematrix(M); writematrix(M\textbackslash{}\textquotesingle{}); close();}
+\end{Highlighting}
+\end{Shaded}
+
+Membaca matriks dari berkas.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}open(file); A=readmatrix(); B=readmatrix(); A==B, close();}
+\end{Highlighting}
+\end{Shaded}
+
+Menyiapkan variabel, parameter, atau operasi yang digunakan pada langkah
+berikutnya.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}printfile("excel{-}data.csv")}
+\end{Highlighting}
+\end{Shaded}
+
+Membaca matriks dari berkas.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}M=readmatrix("excel{-}data.csv",\textgreater{}comma)}
+\end{Highlighting}
+\end{Shaded}
+
+Menggambar data atau fungsi dua dimensi; add menambahkan kurva pada
+grafik sebelumnya.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}plot2d(M\textbackslash{}\textquotesingle{}[1],M\textbackslash{}\textquotesingle{}[2:3],\textgreater{}points,color=[red,green]\textbackslash{}\textquotesingle{}):}
+\end{Highlighting}
+\end{Shaded}
+
+Menyiapkan variabel, parameter, atau operasi yang digunakan pada langkah
+berikutnya.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}function myload (file) ...}
+\NormalTok{$open(file);}
+\NormalTok{$M=[];}
+\NormalTok{$repeat}
+\NormalTok{$ until eof();}
+\NormalTok{$ v=getvectorline(3);}
+\NormalTok{$ if length(v)\textgreater{}0 then M=M\_v; else break; endif;}
+\NormalTok{$end;}
+\NormalTok{$return M;}
+\NormalTok{$close(file);}
+\NormalTok{$endfunction}
+\end{Highlighting}
+\end{Shaded}
+
+Menyiapkan variabel, parameter, atau operasi yang digunakan pada langkah
+berikutnya.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}myload(file)}
+\end{Highlighting}
+\end{Shaded}
+
+Mengubah dimensi matriks.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}open(file); v=getvector(10000); close(); redim(v[1:9],3,3)}
+\end{Highlighting}
+\end{Shaded}
+
+Menghitung rata-rata aritmetika. Membangkitkan bilangan acak seragam.
+Ulangi blok ini tiga kali; hasil acak dapat berubah. Jalankan kembali
+perintah terkait sebelum membandingkan.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}v=random(1000); mean(v)}
+\end{Highlighting}
+\end{Shaded}
+
+Menghitung rata-rata aritmetika. Membaca matriks dari berkas. Menulis
+matriks ke berkas.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}writematrix(v\textbackslash{}\textquotesingle{},file); mean(readmatrix(file)\textbackslash{}\textquotesingle{})}
+\end{Highlighting}
+\end{Shaded}
+
+\includegraphics[width=4.9in,height=2.79809in]{./media/image41.png}
+
+\emph{Gambar 41. Keluaran grafik EMT pada PDF sumber, halaman 49.}
+
+\section{21. Penggunaan tabel}\label{penggunaan-tabel}
+
+readtable dan writetable mendukung judul kolom serta data numerik.
+
+Menampilkan atau menyimpan tabel dengan label. Membangkitkan bilangan
+acak seragam. Ulangi blok ini tiga kali; hasil acak dapat berubah.
+Jalankan kembali perintah terkait sebelum membandingkan.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}file="latihan\_test.tab"; M=random(3,3); ...}
+\NormalTok{\textgreater{}open(file,"w"); ...}
+\NormalTok{\textgreater{}writetable(M,separator=",",labc=["one","two","three"]); ...}
+\NormalTok{\textgreater{}close(); ...}
+\NormalTok{\textgreater{}printfile(file)}
+\end{Highlighting}
+\end{Shaded}
+
+Membaca tabel beserta kategori atau judul kolom. Menampilkan atau
+menyimpan tabel dengan label.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}\{M,headings\}=readtable(file,\textgreater{}clabs); ...}
+\NormalTok{\textgreater{}writetable(M,labc=headings)}
+\end{Highlighting}
+\end{Shaded}
+
+\section{22. Analisis baris teks}\label{analisis-baris-teks}
+
+Tokenisasi dan ekspresi reguler memisahkan bagian teks sebelum konversi
+numerik.
+
+Menyiapkan variabel, parameter, atau operasi yang digunakan pada langkah
+berikutnya.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}line="2020{-}11{-}03,Tue,1\textbackslash{}\textquotesingle{}114.05"}
+\end{Highlighting}
+\end{Shaded}
+
+Memisahkan teks menjadi token.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}vt=strtokens(line)}
+\end{Highlighting}
+\end{Shaded}
+
+Mencari indeks nilai.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}day(vt[1]), ...}
+\NormalTok{\textgreater{}indexof(["mon","tue","wed","thu","fri","sat","sun"],tolower(vt[2])), ...}
+\NormalTok{\textgreater{}strrepl(vt[3],"\textbackslash{}\textquotesingle{}","")()}
+\end{Highlighting}
+\end{Shaded}
+
+Menyiapkan variabel, parameter, atau operasi yang digunakan pada langkah
+berikutnya.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}line="\textless{}tr\textgreater{}\textless{}td\textgreater{}1145.45\textless{}/td\textgreater{}\textless{}td\textgreater{}5.6\textless{}/td\textgreater{}\textless{}td\textgreater{}{-}4.5\textless{}/td\textgreater{}\textless{}tr\textgreater{}"}
+\end{Highlighting}
+\end{Shaded}
+
+Menyiapkan variabel, parameter, atau operasi yang digunakan pada langkah
+berikutnya.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}\{pos,s,vt\}=strxfind(line,"\textgreater{}([\^{}\textless{}\textgreater{}]+)\textless{}.+?\textgreater{}([\^{}\textless{}\textgreater{}]+)\textless{}");}
+\end{Highlighting}
+\end{Shaded}
+
+Menyiapkan variabel, parameter, atau operasi yang digunakan pada langkah
+berikutnya.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}for k=1:length(vt); vt[k](), end;}
+\end{Highlighting}
+\end{Shaded}
+
+Menyiapkan variabel, parameter, atau operasi yang digunakan pada langkah
+berikutnya.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}function readtd (line) ...}
+\NormalTok{$v=[]; cp=0;}
+\NormalTok{$repeat}
+\NormalTok{$ \{pos,s,vt\}=strxfind(line,"\textless{}td.*?\textgreater{}(.+?)\textless{}/td\textgreater{}",cp);}
+\NormalTok{$ until pos==0;}
+\NormalTok{$ if length(vt)\textgreater{}0 then v=v|vt[1]; endif;}
+\NormalTok{$ cp=pos+strlen(s);}
+\NormalTok{$end;}
+\NormalTok{$return v;}
+\NormalTok{$endfunction}
+\end{Highlighting}
+\end{Shaded}
+
+Menyiapkan variabel, parameter, atau operasi yang digunakan pada langkah
+berikutnya.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}readtd(line+"\textless{}td\textgreater{}non{-}numerical\textless{}/td\textgreater{}")}
+\end{Highlighting}
+\end{Shaded}
+
+\section{23. Pembacaan web}\label{pembacaan-web}
+
+Pembacaan URL memerlukan koneksi internet dan alamat yang masih aktif.
+
+Menyiapkan variabel, parameter, atau operasi yang digunakan pada langkah
+berikutnya.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}function readversion () ...}
+\NormalTok{$urlopen("http://www.euler{-}math{-}toolbox.de/Programs/Changes.html");}
+\NormalTok{$repeat}
+\NormalTok{$ until urleof();}
+\NormalTok{$ s=urlgetline();}
+\NormalTok{$ k=strfind(s,"Version ",1);}
+\NormalTok{$ if k\textgreater{}0 then substring(s,k,strfind(s,"\textless{}",k){-}1), break; endif;}
+\NormalTok{$end;}
+\NormalTok{$urlclose();}
+\NormalTok{$endfunction}
+\end{Highlighting}
+\end{Shaded}
+
+Menyiapkan variabel, parameter, atau operasi yang digunakan pada langkah
+berikutnya.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}readversion}
+\end{Highlighting}
+\end{Shaded}
+
+Menyiapkan variabel, parameter, atau operasi yang digunakan pada langkah
+berikutnya.
+
+\section{24. Masukan dan keluaran
+variabel}\label{masukan-dan-keluaran-variabel}
+
+writevar menyimpan definisi variabel; load membaca definisi tersebut
+kembali.
+
+Menyimpan definisi variabel.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}writevar(pi,"mypi");}
+\end{Highlighting}
+\end{Shaded}
+
+Membangkitkan bilangan acak seragam. Menyimpan definisi variabel. Ulangi
+blok ini tiga kali; hasil acak dapat berubah. Jalankan kembali perintah
+terkait sebelum membandingkan.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}file="latihan\_test.e"; ...}
+\NormalTok{\textgreater{}writevar(random(2,2),"M",file); ...}
+\NormalTok{\textgreater{}printfile(file,3)}
+\end{Highlighting}
+\end{Shaded}
+
+Memuat berkas atau pustaka EMT.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}load(file); show M,}
+\end{Highlighting}
+\end{Shaded}
+
+Menyimpan definisi variabel.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}writevar(M); writevar(inch$)}
+\end{Highlighting}
+\end{Shaded}
+
+Membangkitkan bilangan acak seragam. Menyimpan definisi variabel. Ulangi
+blok ini tiga kali; hasil acak dapat berubah. Jalankan kembali perintah
+terkait sebelum membandingkan.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}open(file,"a"); ...}
+\NormalTok{\textgreater{}writevar(random(2,2),"M1"); ...}
+\NormalTok{\textgreater{}writevar(random(3,1),"M2"); ...}
+\NormalTok{\textgreater{}close();}
+\end{Highlighting}
+\end{Shaded}
+
+Memuat berkas atau pustaka EMT.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}load(file); show M1; show M2;}
+\end{Highlighting}
+\end{Shaded}
+
+Menghapus berkas sementara yang dibuat dalam latihan.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}fileremove(file);}
+\end{Highlighting}
+\end{Shaded}
+
+Membangkitkan bilangan acak seragam. Ulangi blok ini tiga kali; hasil
+acak dapat berubah. Jalankan kembali perintah terkait sebelum
+membandingkan.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}open(file,"w"); writeln("M = ["); ...}
+\NormalTok{\textgreater{}for i=1 to 5; writeln(""+random()); end; ...}
+\NormalTok{\textgreater{}writeln("];"); close(); ...}
+\NormalTok{\textgreater{}printfile(file)}
+\end{Highlighting}
+\end{Shaded}
+
+Memuat berkas atau pustaka EMT.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}load(file); M}
+\end{Highlighting}
+\end{Shaded}
+
+Menyiapkan variabel, parameter, atau operasi yang digunakan pada langkah
+berikutnya.
+
+Menyiapkan variabel, parameter, atau operasi yang digunakan pada langkah
+berikutnya.
+
+Menyiapkan variabel, parameter, atau operasi yang digunakan pada langkah
+berikutnya.
+
+\section{25. Analisis tambahan 1 - Survei A.
+Handl}\label{analisis-tambahan-1---survei-a.-handl}
+
+\[\chi^{2} = \sum_{i,j}^{}\frac{\left( O_{ij} - E_{ij} \right)^{2}}{E_{ij}}\]
+
+Data table.dat berasal dari contoh buku A. Handl yang disebut notebook.
+Analisis hubungan kategori jenis kelamin dan Titanic menggunakan uji
+independensi.
+
+H0: kedua kategori independen. H1: kedua kategori berasosiasi.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}ctok=[2,4,5,7]; \{MT,hd,tok\}=readtable("table.dat",ctok=ctok);}
+\NormalTok{\textgreater{}MT24=tablecol(MT,[2,4]); \{xu1,xu2,count\}=getstatistics(MT24[1],MT24[2]);}
+\NormalTok{\textgreater{}writetable(count,labr=tok[xu1],labc=tok[xu2])}
+\NormalTok{\textgreater{}expectedtable(count)}
+\NormalTok{\textgreater{}tabletest(count)}
+\end{Highlighting}
+\end{Shaded}
+
+Frekuensi observasi adalah 7,5 dan 1,12. Beberapa frekuensi harapan
+mendekati batas lima; tafsirkan uji asimtotik secara hati-hati.
+
+\section{26. Analisis tambahan 2 - Usia orang
+tua}\label{analisis-tambahan-2---usia-orang-tua}
+
+\[t = \frac{\bar{d}}{s_{d}/\sqrt{n}}\]
+
+Gunakan data table1.dat. Selisih usia dihitung untuk setiap pasangan,
+bukan dua sampel independen.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}\{MS,hd\}=readtable("table1.dat",tok2:=["m","f"]);}
+\NormalTok{\textgreater{}cs=MS[,4:5]\textbackslash{}\textquotesingle{}; da=cs[2]{-}cs[1];}
+\NormalTok{\textgreater{}mean(da), dev(da), median(da),}
+\NormalTok{\textgreater{}boxplot(da):}
+\NormalTok{\textgreater{}ttest(mean(da),dev(da),cols(da),0)}
+\end{Highlighting}
+\end{Shaded}
+
+Rata-rata selisih adalah 3.65 tahun. Uji t berpasangan setara dengan uji
+t satu sampel terhadap selisih jika asumsi terpenuhi.
+
+\section{27. Analisis tambahan 3 - Pengulangan
+simulasi}\label{analisis-tambahan-3---pengulangan-simulasi}
+
+Pemeriksaan independen simulasi dadu: 6000 lemparan per pengulangan,
+frekuensi harapan 1000 per sisi.
+
+Pengulangan 1: 975, 956, 1043, 968, 1040, 1018; jumlah = 6000.
+
+Pengulangan 2: 979, 972, 1031, 1023, 974, 1021; jumlah = 6000.
+
+Pengulangan 3: 1061, 976, 1004, 1003, 960, 996; jumlah = 6000.
+
+Bandingkan tiga percobaan independen pelemparan dadu. Frekuensi harapan
+setiap sisi adalah 1000.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}for j=1 to 3; k=intrandom(1,6000,6); getmultiplicities(1:6,k), end;}
+\end{Highlighting}
+\end{Shaded}
+
+Tingkatkan ukuran sampel dan bandingkan frekuensi relatif.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}k=intrandom(1,60000,6); getmultiplicities(1:6,k)/60000}
+\end{Highlighting}
+\end{Shaded}
+
+\section{28. Kesimpulan}\label{kesimpulan}
+
+EMT mendukung pengolahan data, visualisasi, distribusi peluang, regresi,
+simulasi dan pengujian hipotesis. Hasil acak tidak harus sama pada
+setiap pengulangan. Kesimpulan inferensial harus mempertimbangkan asumsi
+uji.
+
+\end{document}

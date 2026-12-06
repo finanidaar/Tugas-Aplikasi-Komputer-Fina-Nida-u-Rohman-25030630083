@@ -1,0 +1,760 @@
+﻿% * EMT untuk Statistika - edisi catatan Indonesia
+% Jalankan dari atas ke bawah. Hasil numerik dan gambar baru harus dibuat di EMT.
+% Catatan disusun ulang dalam bahasa Indonesia; bukan terjemahan kalimat demi kalimat.
+% Untuk simulasi, ulangi blok pembangkit dan grafik tiga kali. Catat perbedaan hasil.
+% Berkas sementara diberi awalan latihan_ agar tidak menimpa data asli.
+% * Statistika deskriptif
+% Rata-rata adalah jumlah data dibagi banyak data. Median adalah nilai tengah; simpangan baku sampel mengukur penyebaran. Boxplot menampilkan kuartil dan pencilan.
+% Menghitung rata-rata aritmetika. Mengukur simpangan baku sampel. Menentukan nilai tengah atau kuantil.
+>M=[1000,1004,998,997,1002,1001,998,1004,998,997]; ...
+>median(M), mean(M), dev(M),
+% Membandingkan median, kuartil, penyebaran dan pencilan.
+>aspect(1.75); boxplot(M):
+% latex: \text{normaldis(x,m,d)}=\int_{-\infty}^x \frac{1}{d\sqrt{2\pi}}e^{-\frac{1}{2}(\frac{t-m}{d})^2}\ dt.
+% Menghitung rata-rata aritmetika. Mengukur simpangan baku sampel. Menghitung peluang kumulatif normal; selisih dua CDF memberikan peluang interval.
+>print((1-normaldis(1005,mean(M),dev(M)))*100,2,unit=" %")
+% Menyiapkan variabel, parameter, atau operasi yang digunakan pada langkah berikutnya.
+>r=155.5:4:187.5; v=[22,71,136,169,139,71,32,8];
+% Menggambar data atau fungsi dua dimensi; add menambahkan kurva pada grafik sebelumnya.
+>plot2d(r,v,a=150,b=200,c=0,d=190,bar=1,style="\/"):
+% Menampilkan atau menyimpan tabel dengan label.
+>T:=r[1:8]' | r[2:9]' | v'; writetable(T,labc=["BB","BA","Frek"])
+% Menyiapkan variabel, parameter, atau operasi yang digunakan pada langkah berikutnya.
+>(T[,1]+T[,2])/2 // titik tengah setiap interval
+% Menggabungkan nilai berdekatan dengan bobot tertentu.
+>M=fold(r,[0.5,0.5])
+% Menghitung rata-rata dan simpangan baku berbobot frekuensi.
+>{m,d}=meandev(M,v); m, d,
+% latex: y=\frac{1}{d\sqrt{2\pi}}e^{\frac{-(x-m)^2}{2d^2}}.
+% Menyiapkan variabel, parameter, atau operasi yang digunakan pada langkah berikutnya.
+>
+% Menghitung kepadatan normal. Menggambar data atau fungsi dua dimensi; add menambahkan kurva pada grafik sebelumnya.
+>plot2d("qnormal(x,m,d)*sum(v)*4", ...
+>  xmin=min(r),xmax=max(r),thickness=3,add=1):
+% * Tabel data
+% Data kategorik dapat dikodekan sebagai token; NAN menandai data hilang. Frekuensi silang merangkum dua variabel kategorik.
+% Menyiapkan variabel, parameter, atau operasi yang digunakan pada langkah berikutnya.
+>printfile("table.dat",4);
+% Memisahkan teks menjadi token.
+>mf:=["m","f"]; yn:=["y","n"]; ev:=strtokens("g vg m b vb");
+% Membaca tabel beserta kategori atau judul kolom.
+>{MT,hd}=readtable("table.dat",tok2:=mf,tok4:=yn,tok5:=ev,tok7:=yn);
+% Menyiapkan variabel, parameter, atau operasi yang digunakan pada langkah berikutnya.
+>load over statistics;
+% Menampilkan atau menyimpan tabel dengan label.
+>writetable(MT[1:10],labc=hd,wc=5,tok2:=mf,tok4:=yn,tok5:=ev,tok7:=yn);
+% Membaca tabel beserta kategori atau judul kolom.
+>ctok=[2,4,5,7]; {MT,hd,tok}=readtable("table.dat",ctok=ctok);
+% Menyiapkan variabel, parameter, atau operasi yang digunakan pada langkah berikutnya.
+>tok
+% Menyiapkan variabel, parameter, atau operasi yang digunakan pada langkah berikutnya.
+>MT[1]
+% Menampilkan atau menyimpan tabel dengan label.
+>writetable(MT,wc=5)
+% Membaca tabel beserta kategori atau judul kolom.
+>Table={{readtable("table.dat",ctok=ctok)}};
+% Menampilkan atau menyimpan tabel dengan label.
+>writetable(Table,ctok=ctok,wc=5);
+% Mengambil kolom dengan mengabaikan baris yang memiliki data hilang pada kolom terpilih.
+>{c,i}=tablecol(MT,[5,6]);
+% Menampilkan atau menyimpan tabel dengan label.
+>j=[1,5,6]; writetable(MT[i,j],labc=hd[j],ctok=[2],tok=tok)
+% Menyiapkan variabel, parameter, atau operasi yang digunakan pada langkah berikutnya.
+>MT=Table[1];
+% Menghitung rata-rata aritmetika. Mengambil kolom dengan mengabaikan baris yang memiliki data hilang pada kolom terpilih.
+>mean(tablecol(MT,6))
+% Mengambil kolom dengan mengabaikan baris yang memiliki data hilang pada kolom terpilih. Menghitung frekuensi nilai atau pasangan kategori.
+>{xu,count}=getstatistics(tablecol(MT,2)); xu, count,
+% Menampilkan atau menyimpan tabel dengan label.
+>writetable(count',labr=tok[xu])
+% Mencari indeks nilai.
+>v:=indexof(tok,["g","vg"])
+% Memilih baris menurut kategori. Mengurutkan baris menurut kolom.
+>MT1:=MT[selectrows(MT,5,v)]; i:=sortedrows(MT1,5);
+% Menampilkan atau menyimpan tabel dengan label.
+>writetable(MT1[i],labc=hd,ctok=ctok,tok=tok,wc=7);
+% Menampilkan atau menyimpan tabel dengan label. Mengambil kolom dengan mengabaikan baris yang memiliki data hilang pada kolom terpilih. Mengurutkan baris menurut kolom.
+>i=sortedrows(MT,[2,4]);  ...
+>  writetable(tablecol(MT[i],[2,4])',ctok=[1,2],tok=tok)
+% Menampilkan atau menyimpan tabel dengan label. Mengambil kolom dengan mengabaikan baris yang memiliki data hilang pada kolom terpilih. Menghitung frekuensi nilai atau pasangan kategori.
+>MT24=tablecol(MT,[2,4]); ...
+>{xu1,xu2,count}=getstatistics(MT24[1],MT24[2]); ...
+>writetable(count,labr=tok[xu1],labc=tok[xu2])
+% Menampilkan atau menyimpan tabel dengan label.
+>filename="latihan_test.dat"; ...
+>writetable(count,labr=tok[xu1],labc=tok[xu2],file=filename);
+% Membaca tabel beserta kategori atau judul kolom. Menampilkan atau menyimpan tabel dengan label.
+>{MT2,hd,tok2,hdr}=readtable(filename,>clabs,>rlabs); ...
+>writetable(MT2,labr=hdr,labc=hd)
+% Menghapus berkas sementara yang dibuat dalam latihan.
+>fileremove(filename);
+% * Distribusi peluang
+% Fungsi distribusi kumulatif F(x)=P(X<=x). Luas di bawah fungsi kepadatan adalah satu. Histogram sampel mendekati kepadatan ketika ukuran sampel meningkat.
+% Membangkitkan sampel normal standar. Ulangi blok ini tiga kali; hasil acak dapat berubah. Jalankan kembali perintah terkait sebelum membandingkan.
+>p=normal(1,1000); // 1000 sampel normal acak
+% Menggambar data atau fungsi dua dimensi; add menambahkan kurva pada grafik sebelumnya.
+>plot2d(p,distribution=20,style="\/"); // grafik sampel acak
+% Menghitung kepadatan normal. Menggambar data atau fungsi dua dimensi; add menambahkan kurva pada grafik sebelumnya.
+>plot2d("qnormal(x,0,1)",add=1): // tambahkan kurva normal standar
+% Menyiapkan variabel, parameter, atau operasi yang digunakan pada langkah berikutnya.
+>
+% Membandingkan median, kuartil, penyebaran dan pencilan. Membangkitkan sampel normal standar. Ulangi blok ini tiga kali; hasil acak dapat berubah. Jalankan kembali perintah terkait sebelum membandingkan.
+>p=normal(10,1000); boxplot(p):
+% Menghitung banyak kemunculan setiap nilai. Membangkitkan bilangan bulat acak seragam. Menampilkan frekuensi atau besaran kategori sebagai batang. Ulangi blok ini tiga kali; hasil acak dapat berubah. Jalankan kembali perintah terkait sebelum membandingkan.
+>k=intrandom(1,6000,6);  ...
+>columnsplot(getmultiplicities(1:6,k));  ...
+>ygrid(1000,color=red):
+% Menghitung banyak kemunculan setiap nilai. Membangkitkan kategori dengan peluang yang ditentukan. Ulangi blok ini tiga kali; hasil acak dapat berubah. Jalankan kembali perintah terkait sebelum membandingkan.
+>randpint(1,1000,[0.4,0.1,0.5]); getmultiplicities(1:3,%)
+% Menggambar data atau fungsi dua dimensi; add menambahkan kurva pada grafik sebelumnya. Membangkitkan sampel eksponensial. Ulangi blok ini tiga kali; hasil acak dapat berubah. Jalankan kembali perintah terkait sebelum membandingkan.
+>plot2d(randexponential(1,1000,2),>distribution):
+% Menggambar data atau fungsi dua dimensi; add menambahkan kurva pada grafik sebelumnya.
+>plot2d("normaldis",-4,4): 
+% Menghitung kepadatan normal. Menggambar data atau fungsi dua dimensi; add menambahkan kurva pada grafik sebelumnya.
+>plot2d("qnormal(x,1,1.5)",-4,6);  ...
+>plot2d("qnormal(x,1,1.5)",a=2,b=5,>add,>filled):
+% latex: \text{normaldis(x,m,d)}=\int_{-\infty}^x \frac{1}{d\sqrt{2\pi}}e^{-\frac{1}{2}(\frac{t-m}{d})^2}\ dt.
+% Menghitung peluang kumulatif normal; selisih dua CDF memberikan peluang interval.
+>normaldis(5,1,1.5)-normaldis(2,1,1.5)
+% Menghitung kepadatan normal. Menghitung integral numerik.
+>gauss("qnormal(x,1,1.5)",2,5)
+% Menghitung kuantil binomial dengan interpolasi. Menghitung kuantil normal.
+>invbindis(0.95,1000,0.5), invnormaldis(0.95,500,0.5*sqrt(1000))
+% Menggambar data atau fungsi dua dimensi; add menambahkan kurva pada grafik sebelumnya. Menghitung kepadatan khi-kuadrat.
+>plot2d("qchidis(x,(5:5:50)')",0,50):
+% Menghitung integral. Menghitung CDF khi-kuadrat. Menghitung kepadatan khi-kuadrat.
+>chidis(1.5,2), integrate("qchidis(x,2)",0,1.5)
+% * Distribusi diskret
+% Peluang diskret dijumlahkan pada setiap nilai. Binomial memiliki parameter n dan p; multinomial memperluasnya ke beberapa kategori.
+% Menyiapkan variabel, parameter, atau operasi yang digunakan pada langkah berikutnya.
+>wd = 0|((1:6)+[-0.01,0.01,0,0,0,0])/6
+% Membangkitkan bilangan acak seragam. Ulangi blok ini tiga kali; hasil acak dapat berubah. Jalankan kembali perintah terkait sebelum membandingkan.
+>function wrongdice (n,m) := find(wd,random(n,m))
+% Menghitung banyak kemunculan setiap nilai. Menampilkan frekuensi atau besaran kategori sebagai batang.
+>columnsplot(getmultiplicities(1:6,wrongdice(1,1000000))):
+% latex: \left|f_i-\frac{1}{K}\right| < \frac{\delta}{\sqrt{n}}.
+% Menyiapkan variabel, parameter, atau operasi yang digunakan pada langkah berikutnya.
+>function checkrandom (v, delta=1) ...
+$  K=max(v); n=cols(v);
+$  fr=getfrequencies(v,1:K);
+$  return max(fr/n-1/K)<delta/sqrt(n);
+$  endfunction
+% Menyiapkan variabel, parameter, atau operasi yang digunakan pada langkah berikutnya.
+>checkrandom(wrongdice(1,1000000))
+% Membangkitkan bilangan bulat acak seragam. Ulangi blok ini tiga kali; hasil acak dapat berubah. Jalankan kembali perintah terkait sebelum membandingkan.
+>checkrandom(intrandom(1,1000000,6))
+% Menghitung peluang kumulatif binomial.
+>bindis(410,1000,0.4)
+% Menghitung interval kepercayaan eksak proporsi binomial.
+>clopperpearson(410,1000)
+% Menyiapkan variabel, parameter, atau operasi yang digunakan pada langkah berikutnya.
+>p=0.4; i=0:410; n=1000; sum(bin(n,i)*p^i*(1-p)^(n-i))
+% Menghitung kuantil binomial dengan interpolasi.
+>invbindis(0.75,1000,0.4)
+% Menghitung peluang kumulatif hipergeometrik.
+>2*hypergeomsum(1,5,13,26)
+% Membangkitkan frekuensi kategori multinomial. Ulangi blok ini tiga kali; hasil acak dapat berubah. Jalankan kembali perintah terkait sebelum membandingkan.
+>randmultinomial(10,1000,[0.4,0.1,0.5])
+% * Visualisasi data
+% Diagram batang membandingkan kategori, diagram garis menunjukkan perubahan, dan diagram pencar menunjukkan hubungan. Plot Q-Q membandingkan kuantil.
+% Menyiapkan variabel, parameter, atau operasi yang digunakan pada langkah berikutnya.
+>BW := [ ...
+>1990,662,319,239,79,8,17; ...
+>1994,672,294,252,47,49,30; ...
+>1998,669,245,298,43,47,36; ...
+>2002,603,248,251,47,55,2; ...
+>2005,614,226,222,61,51,54; ...
+>2009,622,239,146,93,68,76; ...
+>2013,631,311,193,0,63,64];
+% Menyiapkan variabel, parameter, atau operasi yang digunakan pada langkah berikutnya.
+>P:=["CDU/CSU","SPD","FDP","Gr","Li"];
+% Menyiapkan variabel, parameter, atau operasi yang digunakan pada langkah berikutnya.
+>BT:=BW[,3:7]; BT:=BT/sum(BT); YT:=BW[,1]';
+% Menampilkan atau menyimpan tabel dengan label.
+>writetable(BT*100,wc=6,dc=0,>fixed,labc=P,labr=YT)
+% Menyiapkan variabel, parameter, atau operasi yang digunakan pada langkah berikutnya.
+>BT1:=(BT.[1;1;0;0;0])'*100
+% Menampilkan grafik statistik.
+>statplot(YT,BT1,"b"):
+% Menyiapkan variabel, parameter, atau operasi yang digunakan pada langkah berikutnya.
+>CP:=[rgb(0.5,0.5,0.5),red,yellow,green,rgb(0.8,0,0)];
+% Menampilkan frekuensi atau besaran kategori sebagai batang.
+>figure(2,1);  ...
+>figure(1); columnsplot(BW[6,3:7],P,color=CP); ...
+>figure(2); columnsplot(BW[6,3:7]-BW[5,3:7],P,color=CP);  ...
+>figure(0):
+% Menyiapkan variabel, parameter, atau operasi yang digunakan pada langkah berikutnya.
+>J:=BW[,1]'; DP:=BW[,3:7]'; ...
+>dataplot(YT,BT',color=CP);  ...
+>labelbox(P,colors=CP,styles="[]",>points,w=0.2,x=0.3,y=0.4):
+% Menyiapkan variabel, parameter, atau operasi yang digunakan pada langkah berikutnya.
+>columnsplot3d(BT,scols=P,srows=YT, ...
+>  angle=30°,ccols=CP):
+% Menyiapkan variabel, parameter, atau operasi yang digunakan pada langkah berikutnya.
+>shrinkwindow(>smaller);  ...
+>mosaicplot(BT',srows=YT,scols=P,color=CP,style="#"); ...
+>shrinkwindow():
+% Menyiapkan variabel, parameter, atau operasi yang digunakan pada langkah berikutnya.
+>i=[1,3,5,4,2]; piechart(BW[6,3:7][i],color=CP[i],lab=P[i]):
+% Membangkitkan sampel normal standar. Ulangi blok ini tiga kali; hasil acak dapat berubah. Jalankan kembali perintah terkait sebelum membandingkan.
+>starplot(normal(1,10)+4,lab=1:10,>rays):
+% Menggambar data atau fungsi dua dimensi; add menambahkan kurva pada grafik sebelumnya. Membangkitkan bilangan acak seragam. Ulangi blok ini tiga kali; hasil acak dapat berubah. Jalankan kembali perintah terkait sebelum membandingkan.
+>plot2d(makeimpulse(1:10,random(1,10)),>bar):
+% Membangkitkan bilangan acak seragam. Ulangi blok ini tiga kali; hasil acak dapat berubah. Jalankan kembali perintah terkait sebelum membandingkan.
+>logimpulseplot(1:10,-log(random(1,10))*10):
+% Menghitung banyak kemunculan setiap nilai. Menampilkan frekuensi atau besaran kategori sebagai batang.
+>v=strtochar("the quick brown fox jumps over the lazy dog"); ...
+>w=ascii("a"):ascii("z"); x=getmultiplicities(w,v); ...
+>cw=[]; for k=w; cw=cw|char(k); end; ...
+>columnsplot(x,lab=cw,width=0.05):
+% Menampilkan frekuensi atau besaran kategori sebagai batang.
+>n=10; p=0.4; i=0:n; x=bin(n,i)*p^i*(1-p)^(n-i); ...
+>columnsplot(x,lab=i,width=0.05,<frame,<grid); ...
+>yaxis(0,0:0.1:1,style="->",>left); xaxis(0,style="."); ...
+>label("p",0,0.25), label("i",11,0); ...
+>textbox(["Binomial distribution","with p=0.4"]):
+% Membangkitkan bilangan bulat acak seragam. Ulangi blok ini tiga kali; hasil acak dapat berubah. Jalankan kembali perintah terkait sebelum membandingkan.
+>v:=intrandom(1,10,10)
+% Mengambil nilai unik.
+>vu:=unique(v)
+% Menghitung banyak kemunculan setiap nilai. Menampilkan frekuensi atau besaran kategori sebagai batang.
+>columnsplot(getmultiplicities(vu,v),lab=vu,style="/"):
+% Membangkitkan sampel normal standar. Ulangi blok ini tiga kali; hasil acak dapat berubah. Jalankan kembali perintah terkait sebelum membandingkan.
+>x=normal(1,20);
+% Mengurutkan data.
+>xs=sort(x);
+% Menggambar data atau fungsi dua dimensi; add menambahkan kurva pada grafik sebelumnya. Menghitung frekuensi histogram.
+>figure(2,1); ...
+>figure(1); plot2d("empdist",-4,4;xs); ...
+>figure(2); plot2d(histo(x,v=-4:0.2:4,<bar));  ...
+>figure(0):
+% Menggambar data atau fungsi dua dimensi; add menambahkan kurva pada grafik sebelumnya. Membangkitkan sampel normal standar. Ulangi blok ini tiga kali; hasil acak dapat berubah. Jalankan kembali perintah terkait sebelum membandingkan.
+>x=normal(1,100); plot2d(x,x+rotright(x),>points,style=".."):
+% Menghitung rata-rata aritmetika. Mengukur simpangan baku sampel. Menggambar data atau fungsi dua dimensi; add menambahkan kurva pada grafik sebelumnya. Mengurutkan data. Ulangi blok ini tiga kali; hasil acak dapat berubah. Jalankan kembali perintah terkait sebelum membandingkan.
+>x=randt(1,1000,5); y=randnormal(1,1000,mean(x),dev(x)); ...
+>plot2d("x",r=6,style="--",yl="normal",xl="student-t",>vertical); ...
+>plot2d(sort(x),sort(y),>points,color=red,style="x",>add):
+% Menentukan nilai tengah atau kuantil.
+>function medianexpand (x,n) := median(x,p=linspace(0,1,n-1));
+% Menggambar data atau fungsi dua dimensi; add menambahkan kurva pada grafik sebelumnya. Membangkitkan bilangan acak seragam. Mengurutkan data. Ulangi blok ini tiga kali; hasil acak dapat berubah. Jalankan kembali perintah terkait sebelum membandingkan.
+>x=random(1000); y=random(400); ...
+>plot2d("x",0,1,style="--"); ...
+>plot2d(sort(medianexpand(x,400)),sort(y),>points,color=red,style="x",>add):
+% * Regresi dan korelasi
+% Regresi kuadrat terkecil meminimalkan jumlah kuadrat residual. Korelasi Pearson mengukur hubungan linear, sedangkan Spearman mengukur hubungan peringkat.
+% Menampilkan atau menyimpan tabel dengan label.
+>x=1:10; y=[2,3,1,5,6,3,7,8,9,8]; writetable(x'|y',labc=["x","y"])
+% Mengestimasi koefisien polinom dengan kuadrat terkecil.
+>p=polyfit(x,y,1)
+% Mengestimasi koefisien polinom dengan kuadrat terkecil.
+>w &= "exp(-(x-10)^2/10)"; pw=polyfit(x,y,1,w=w(x))
+% Menggambar data atau fungsi dua dimensi; add menambahkan kurva pada grafik sebelumnya. Menampilkan grafik statistik.
+>figure(2,1);  ...
+>figure(1); statplot(x,y,"b",xl="Regression"); ...
+>  plot2d("evalpoly(x,p)",>add,color=blue,style="--"); ...
+>  plot2d("evalpoly(x,pw)",5,10,>add,color=red,style="--"); ...
+>figure(2); plot2d(w,1,10,>filled,style="/",fillcolor=red,xl=w); ...
+>figure(0):
+% Membaca tabel beserta kategori atau judul kolom. Menampilkan atau menyimpan tabel dengan label.
+>{MS,hd}:=readtable("table1.dat",tok2:=["m","f"]);  ...
+>writetable(MS,labc=hd,tok2:=["m","f"]);
+% Mengambil kolom dengan mengabaikan baris yang memiliki data hilang pada kolom terpilih. Membandingkan pasangan variabel dengan diagram pencar.
+>scatterplots(tablecol(MS,3:5),hd[3:5]):
+% Mengestimasi koefisien polinom dengan kuadrat terkecil.
+>cs:=MS[,4:5]'; ps:=polyfit(cs[1],cs[2],1)
+% Menghitung rata-rata aritmetika.
+>da:=mean(cs[2]-cs[1])
+% Menggambar data atau fungsi dua dimensi; add menambahkan kurva pada grafik sebelumnya.
+>plot2d(cs[1],cs[2],>points);  ...
+>plot2d("evalpoly(x,ps)",color=red,style=".",>add);  ...
+>plot2d("x+da",color=blue,>add):
+% Membandingkan median, kuartil, penyebaran dan pencilan.
+>boxplot(cs,["mothers","fathers"]):
+% Menentukan nilai tengah atau kuantil.
+>median(cs[2])-median(cs[1])
+% Menghitung korelasi Pearson.
+>correl(cs[1],cs[2])
+% Menghitung korelasi peringkat.
+>rankcorrel(cs[1],cs[2])
+% * Pembuatan fungsi
+% Kemencengan mengukur asimetri distribusi. Fungsi buatan dapat menggunakan operasi vektor.
+% latex: \text{sk}(x) = \dfrac{\sqrt{n} \sum_i (x_i-m)^3}{\left(\sum_i (x_i-m)^2\right)^{3/2}}
+% Menghitung rata-rata aritmetika.
+>function skew (x:vector) ...
+$m=mean(x);
+$return sqrt(cols(x))*sum((x-m)^3)/(sum((x-m)^2))^(3/2);
+$endfunction
+% Membangkitkan sampel normal standar. Ulangi blok ini tiga kali; hasil acak dapat berubah. Jalankan kembali perintah terkait sebelum membandingkan.
+>data=normal(20); skew(normal(10))
+% Menghitung rata-rata aritmetika. Mengukur simpangan baku sampel. Menentukan nilai tengah atau kuantil.
+>function skew1 (x) := 3*(mean(x)-median(x))/dev(x)
+% Menyiapkan variabel, parameter, atau operasi yang digunakan pada langkah berikutnya.
+>skew1(data)
+% * Simulasi Monte Carlo
+% Simulasi Monte Carlo mengulang percobaan acak. Galat baku rata-rata sampel independen adalah sigma/sqrt(n).
+% Menghitung banyak kemunculan setiap nilai. Membangkitkan bilangan bulat acak seragam. Ulangi blok ini tiga kali; hasil acak dapat berubah. Jalankan kembali perintah terkait sebelum membandingkan.
+>ds:=sum(intrandom(1000,3,6))';  fs=getmultiplicities(3:18,ds)
+% Menampilkan frekuensi atau besaran kategori sebagai batang.
+>columnsplot(fs,lab=3:18):
+% Menyiapkan variabel, parameter, atau operasi yang digunakan pada langkah berikutnya.
+>function map countways (k; n, m) ...
+$  if n==1 then return k>=1 && k<=m
+$  else
+$    sum=0; 
+$    loop 1 to m; sum=sum+countways(k-#,n-1,m); end;
+$    return sum;
+$  end;
+$endfunction
+% Menyiapkan variabel, parameter, atau operasi yang digunakan pada langkah berikutnya.
+>countways(5:25,5,5)
+% Menyiapkan variabel, parameter, atau operasi yang digunakan pada langkah berikutnya.
+>cw=countways(3:18,3,6)
+% Menggambar data atau fungsi dua dimensi; add menambahkan kurva pada grafik sebelumnya.
+>plot2d(cw/6^3*1000,>add); plot2d(cw/6^3*1000,>points,>add):
+% Menyiapkan variabel, parameter, atau operasi yang digunakan pada langkah berikutnya.
+>longformat; 1/sqrt(10)
+% Menghitung rata-rata aritmetika. Mengukur simpangan baku sampel. Membangkitkan sampel normal standar. Ulangi blok ini tiga kali; hasil acak dapat berubah. Jalankan kembali perintah terkait sebelum membandingkan.
+>M=normal(10000,10); dev(mean(M)')
+% Menghitung rata-rata aritmetika. Menggambar data atau fungsi dua dimensi; add menambahkan kurva pada grafik sebelumnya.
+>plot2d(mean(M)',>distribution):
+% Mengukur simpangan baku sampel. Menentukan nilai tengah atau kuantil.
+>dev(median(M)')
+% Menghitung rata-rata aritmetika. Mengukur simpangan baku sampel. Menggambar data atau fungsi dua dimensi; add menambahkan kurva pada grafik sebelumnya. Membangkitkan sampel normal standar. Ulangi blok ini tiga kali; hasil acak dapat berubah. Jalankan kembali perintah terkait sebelum membandingkan.
+>n=1000; m=1000; M=cumsum(normal(n,m)/sqrt(m)); ...
+>t=(1:n)/n; figure(2,1); ...
+>figure(1); plot2d(t,mean(M')'); plot2d(t,0,color=red,>add); ...
+>figure(2); plot2d(t,dev(M')'); plot2d(t,sqrt(t),color=red,>add); ...
+>figure(0):
+% * Pengujian hipotesis
+% Nilai p adalah peluang memperoleh statistik setidaknya seekstrem hasil pengamatan jika H0 benar. Tolak H0 jika p<0.05; selain itu gagal menolak H0.
+% Menguji kesesuaian frekuensi observasi dan harapan.
+>chitest([90,103,114,101,103,89],dup(100,6)')
+% Menguji kesesuaian frekuensi observasi dan harapan.
+>chitest([90,103,114,101,103,89],dup(1/6,6)',>p,>montecarlo)
+% Membangkitkan bilangan acak seragam. Menguji kesesuaian frekuensi observasi dan harapan. Ulangi blok ini tiga kali; hasil acak dapat berubah. Jalankan kembali perintah terkait sebelum membandingkan.
+>n=1000; t=random([1,n*6]); chitest(count(t*6,6),dup(n,6)')
+% Menghitung rata-rata aritmetika. Mengukur simpangan baku sampel. Membangkitkan sampel normal standar. Menguji hipotesis rata-rata satu sampel. Ulangi blok ini tiga kali; hasil acak dapat berubah. Jalankan kembali perintah terkait sebelum membandingkan.
+>s=200+normal([1,100])*10; ...
+>ttest(mean(s),dev(s),100,200)
+% Membangkitkan sampel normal standar. Membandingkan rata-rata dua sampel. Ulangi blok ini tiga kali; hasil acak dapat berubah. Jalankan kembali perintah terkait sebelum membandingkan.
+>tcomparedata(normal(1,10),normal(1,10))
+% Membangkitkan sampel normal standar. Membandingkan rata-rata dua sampel. Ulangi blok ini tiga kali; hasil acak dapat berubah. Jalankan kembali perintah terkait sebelum membandingkan.
+>tcomparedata(normal(1,10),normal(1,10)+2)
+% Menghitung rata-rata aritmetika. Membangkitkan bilangan acak seragam. Ulangi blok ini tiga kali; hasil acak dapat berubah. Jalankan kembali perintah terkait sebelum membandingkan.
+>R=random(100,20); R=sum(R*6<=1)'; mean(R)
+% Menggambar data atau fungsi dua dimensi; add menambahkan kurva pada grafik sebelumnya.
+>plot2d(R,distribution=max(R)+1,even=1,style="\/"):
+% Menyiapkan variabel, parameter, atau operasi yang digunakan pada langkah berikutnya.
+>t=count(R,21);
+% Menyiapkan variabel, parameter, atau operasi yang digunakan pada langkah berikutnya.
+>n=0:20; b=bin(20,n)*(1/6)^n*(5/6)^(20-n)*100;
+% Menyiapkan variabel, parameter, atau operasi yang digunakan pada langkah berikutnya.
+>t1=sum(t[1:2])|t[3:7]|sum(t[8:21]); ...
+>b1=sum(b[1:2])|b[3:7]|sum(b[8:21]);
+% Menguji kesesuaian frekuensi observasi dan harapan.
+>chitest(t1,b1)
+% Menampilkan atau menyimpan tabel dengan label.
+>A=[23,37,43,52,64,74;27,39,41,49,63,76];  ...
+>  writetable(A,wc=6,labr=["m","f"],labc=1:6)
+% Menguji independensi dalam tabel kontingensi.
+>tabletest(A)
+% Menampilkan atau menyimpan tabel dengan label. Menghitung frekuensi harapan di bawah independensi.
+>writetable(expectedtable(A),wc=6,dc=1,labr=["m","f"],labc=1:6)
+% Mengukur kekuatan asosiasi kategorik.
+>contingency(A)
+% * Pengujian lanjutan
+% ANOVA menguji kesamaan rata-rata beberapa kelompok independen dengan asumsi normalitas residual dan homogenitas varians. Uji peringkat dan uji berpasangan memiliki asumsi berbeda.
+% Menghitung rata-rata aritmetika.
+>x1=[109,111,98,119,91,118,109,99,115,109,94]; mean(x1),
+% Menghitung rata-rata aritmetika.
+>x2=[120,124,115,139,114,110,113,120,117]; mean(x2),
+% Menghitung rata-rata aritmetika.
+>x3=[120,112,115,110,105,134,105,130,121,111]; mean(x3)
+% Melakukan ANOVA untuk membandingkan rata-rata kelompok.
+>varanalysis(x1,x2,x3)
+% Menyiapkan variabel, parameter, atau operasi yang digunakan pada langkah berikutnya.
+>a=[56,66,68,49,61,53,45,58,54];
+% Menyiapkan variabel, parameter, atau operasi yang digunakan pada langkah berikutnya.
+>b=[72,81,51,73,69,78,59,67,65,71,68,71];
+% Membandingkan kelompok berdasarkan median gabungan.
+>mediantest(a,b)
+% Membandingkan distribusi dua sampel melalui peringkat.
+>ranktest(a,b)
+% Membangkitkan bilangan acak seragam. Membandingkan distribusi dua sampel melalui peringkat. Ulangi blok ini tiga kali; hasil acak dapat berubah. Jalankan kembali perintah terkait sebelum membandingkan.
+>ranktest(random(1,100),random(1,50)*3-1)
+% Menyiapkan variabel, parameter, atau operasi yang digunakan pada langkah berikutnya.
+>a=[8.0,7.4,5.9,9.4,8.6,8.2,7.6,8.1,6.2,8.9];
+% Menyiapkan variabel, parameter, atau operasi yang digunakan pada langkah berikutnya.
+>b=[6.8,7.1,6.8,8.3,7.9,7.2,7.4,6.8,6.8,8.1];
+% Menguji arah selisih pasangan.
+>signtest(a,b)
+% Menguji selisih berpasangan berdasarkan peringkat bertanda.
+>wilcoxon(a,b)
+% Membangkitkan sampel normal standar. Menguji selisih berpasangan berdasarkan peringkat bertanda. Ulangi blok ini tiga kali; hasil acak dapat berubah. Jalankan kembali perintah terkait sebelum membandingkan.
+>wilcoxon(normal(1,20),normal(1,20)-1)
+% Membangkitkan sampel normal standar. Menguji selisih berpasangan berdasarkan peringkat bertanda. Ulangi blok ini tiga kali; hasil acak dapat berubah. Jalankan kembali perintah terkait sebelum membandingkan.
+>wilcoxon(normal(1,20),normal(1,20))
+% * Bilangan acak
+% Bilangan acak seragam memiliki peluang yang sama pada interval dengan panjang sama. Jarak antar kejadian Bernoulli mengikuti distribusi geometrik.
+% Membangkitkan bilangan acak seragam. Ulangi blok ini tiga kali; hasil acak dapat berubah. Jalankan kembali perintah terkait sebelum membandingkan.
+>n:=10000000; r:=random(1,n);
+% Menyiapkan variabel, parameter, atau operasi yang digunakan pada langkah berikutnya.
+>a:=0.05; d:=differences(nonzeros(r<a));
+% Menggambar data atau fungsi dua dimensi; add menambahkan kurva pada grafik sebelumnya. Menghitung banyak kemunculan setiap nilai.
+>m=getmultiplicities(1:100,d); plot2d(m); ...
+>  plot2d("n*(1-a)^(x-1)*a^2",color=red,>add):
+% Menyiapkan variabel, parameter, atau operasi yang digunakan pada langkah berikutnya.
+>remvalue n;
+% * Pengantar bagi pengguna R
+% EMT menyediakan operasi numerik dan statistika, tetapi sintaksnya berbeda dari R.
+% Menyiapkan variabel, parameter, atau operasi yang digunakan pada langkah berikutnya.
+>//
+% Menyiapkan variabel, parameter, atau operasi yang digunakan pada langkah berikutnya.
+>//
+% * Sintaks dasar
+% Vektor dibentuk dengan kurung siku; operator titik dua membentuk barisan. Penugasan menggunakan = atau :=.
+% Menyiapkan variabel, parameter, atau operasi yang digunakan pada langkah berikutnya.
+>n=10; 0:n/20:n-1
+% Menyiapkan variabel, parameter, atau operasi yang digunakan pada langkah berikutnya.
+>x=[10.4, 5.6, 3.1, 6.4, 21.7]; [x,0,x]
+% Menyiapkan variabel, parameter, atau operasi yang digunakan pada langkah berikutnya.
+>function seq(a,b,c) := a:b:c; ...
+>seq(0,-0.1,-1)
+% Menyiapkan variabel, parameter, atau operasi yang digunakan pada langkah berikutnya.
+>function rep(x:vector,n:index) := flatten(dup(x,n)); ...
+>rep(x,2)
+% Menyiapkan variabel, parameter, atau operasi yang digunakan pada langkah berikutnya.
+>125km -> " miles"
+% Menyiapkan variabel, parameter, atau operasi yang digunakan pada langkah berikutnya.
+>a=2; a<-4
+% Menyiapkan variabel, parameter, atau operasi yang digunakan pada langkah berikutnya.
+>x<5, %*x
+% Menyiapkan variabel, parameter, atau operasi yang digunakan pada langkah berikutnya.
+>errors off; 0/0, isNAN(sqrt(-1)), errors on;
+% Menyiapkan variabel, parameter, atau operasi yang digunakan pada langkah berikutnya.
+>u"&#169; Ren&eacut; Grothmann"
+% Menyiapkan variabel, parameter, atau operasi yang digunakan pada langkah berikutnya.
+>chartoutf([480])
+% Menyiapkan variabel, parameter, atau operasi yang digunakan pada langkah berikutnya.
+>"pi = "+pi
+% * Pengindeksan
+% Indeks EMT dimulai dari satu; indeks negatif dihitung dari akhir vektor.
+% Menyiapkan variabel, parameter, atau operasi yang digunakan pada langkah berikutnya.
+>x, x[1:3], x[-2]
+% Menyiapkan variabel, parameter, atau operasi yang digunakan pada langkah berikutnya.
+>drop(x,2)
+% Menyiapkan variabel, parameter, atau operasi yang digunakan pada langkah berikutnya.
+>x, x>5, x[nonzeros(x>5)]
+% Menyiapkan variabel, parameter, atau operasi yang digunakan pada langkah berikutnya.
+>x[[1,2,2,1]]
+% Mencari indeks nilai.
+>function sel (v,i,s) := v[indexof(s,i)]; ...
+>s=["first","second","third","fourth"]; sel(x,["first","third"],s)
+% * Tipe data
+% EMT menggunakan tipe data numerik, kompleks, string dan matriks.
+% Menyiapkan variabel, parameter, atau operasi yang digunakan pada langkah berikutnya.
+>v=[]; for i=1 to 10000; v=v|i; end;
+% Menyiapkan variabel, parameter, atau operasi yang digunakan pada langkah berikutnya.
+>v=zeros(10000); for i=1 to 10000; v[i]=i; end;
+% Menyiapkan variabel, parameter, atau operasi yang digunakan pada langkah berikutnya.
+>complex(1:4)
+% Menyiapkan variabel, parameter, atau operasi yang digunakan pada langkah berikutnya.
+>function tostr (v) ...
+$s="[";
+$loop 1 to length(v);
+$   s=s+print(v[#],2,0);
+$   if #<length(v) then s=s+","; endif;
+$end;
+$return s+"]";
+$endfunction
+% Menyiapkan variabel, parameter, atau operasi yang digunakan pada langkah berikutnya.
+>tostr(linspace(0,1,10))
+% Menyiapkan variabel, parameter, atau operasi yang digunakan pada langkah berikutnya.
+>convertmxm(1:10)
+% Menyiapkan variabel, parameter, atau operasi yang digunakan pada langkah berikutnya.
+>tex(&[1,2,3])
+% * Faktor dan tabel
+% Faktor adalah kategori; statistik kelompok dapat dihitung dengan indeks kategori.
+% Menyiapkan variabel, parameter, atau operasi yang digunakan pada langkah berikutnya.
+>austates = ["tas", "sa", "qld", "nsw", "nsw", "nt", "wa", "wa", ...
+>"qld", "vic", "nsw", "vic", "qld", "qld", "sa", "tas", ...
+>"sa", "nt", "wa", "vic", "qld", "nsw", "nsw", "wa", ...
+>"sa", "act", "nsw", "vic", "vic", "act"];
+% Menyiapkan variabel, parameter, atau operasi yang digunakan pada langkah berikutnya.
+>incomes = [60, 49, 40, 61, 64, 60, 59, 54, 62, 69, 70, 42, 56, ...
+>61, 61, 61, 58, 51, 48, 65, 49, 49, 41, 48, 52, 46, ...
+>59, 46, 58, 43];
+% Mengurutkan data. Mengambil nilai unik.
+>auterr=sort(unique(austates)); f=indexofsorted(auterr,austates)
+% Mengurutkan data. Mengambil nilai unik. Mencari indeks nilai.
+>function map tappl (i; f$:call, cat, x) ...
+$u=sort(unique(cat));
+$f=indexof(u,cat);
+$return f$(x[nonzeros(f==indexof(u,i))]);
+$endfunction
+% Menyiapkan variabel, parameter, atau operasi yang digunakan pada langkah berikutnya.
+>tappl(auterr,"mean",austates,incomes)
+% Menyiapkan variabel, parameter, atau operasi yang digunakan pada langkah berikutnya.
+>tappl(["act","nsw"],"mean",austates,incomes)
+% Menampilkan atau menyimpan tabel dengan label.
+>writetable(tappl(auterr,"mean",austates,incomes),labc=auterr,wc=7)
+% Mengurutkan data. Mengambil nilai unik.
+>function makef (t) ...
+$## Factor data
+$## Returns a collection with data t, unique data, indices.
+$## See: tapply
+$u=sort(unique(t));
+$return {{t,u,indexofsorted(u,t)}};
+$endfunction
+% Menyiapkan variabel, parameter, atau operasi yang digunakan pada langkah berikutnya.
+>statef=makef(austates);
+% Menyiapkan variabel, parameter, atau operasi yang digunakan pada langkah berikutnya.
+>statef[3]
+% Menyiapkan variabel, parameter, atau operasi yang digunakan pada langkah berikutnya.
+>function tapply (t:vector,tf,f$:call) ...
+$## Makes a table of data and factors
+$## tf : output of makef()
+$## See: makef
+$uf=tf[2]; f=tf[3]; x=zeros(length(uf));
+$for i=1 to length(uf);
+$   ind=nonzeros(f==i);
+$   if length(ind)==0 then x[i]=NAN;
+$   else x[i]=f$(t[ind]);
+$   endif;
+$end;
+$return {{x,uf}};
+$endfunction
+% Menampilkan atau menyimpan tabel dengan label.
+>writetable(tapply(incomes,statef,"mean"),wc=7)
+% * Larik dan matriks
+% Matriks EMT memiliki dua dimensi. Operasi vektor dapat membentuk hasil kali luar.
+% Mengubah dimensi matriks.
+>shortformat; X=redim(1:20,4,5)
+% Menyiapkan variabel, parameter, atau operasi yang digunakan pada langkah berikutnya.
+>X[,2:3]
+% Menyiapkan variabel, parameter, atau operasi yang digunakan pada langkah berikutnya.
+>function setmatrixvalue (M, i, j, v) ...
+$loop 1 to max(length(i),length(j),length(v))
+$   M[i{#},j{#}] = v{#};
+$end;
+$endfunction
+% Menyiapkan variabel, parameter, atau operasi yang digunakan pada langkah berikutnya.
+>setmatrixvalue(X,1:3,3:-1:1,0); X,
+% Menyiapkan variabel, parameter, atau operasi yang digunakan pada langkah berikutnya.
+>(1:5)*(1:5)'
+% Menghitung banyak kemunculan setiap nilai. Mengurutkan data. Mengambil nilai unik. Menampilkan grafik statistik.
+>a=0:6; b=a'; p=flatten(a*b); q=flatten(p-p'); ...
+>u=sort(unique(q)); f=getmultiplicities(u,q); ...
+>statplot(u,f,"h"):
+% Menyiapkan variabel, parameter, atau operasi yang digunakan pada langkah berikutnya.
+>getfrequencies(q,-50:10:50)
+% Menggambar data atau fungsi dua dimensi; add menambahkan kurva pada grafik sebelumnya.
+>plot2d(q,distribution=11):
+% Menggambar data atau fungsi dua dimensi; add menambahkan kurva pada grafik sebelumnya. Menghitung frekuensi histogram.
+>{x,y}=histo(q,v=-55:10:55); y=y/sum(y)/differences(x); ...
+>plot2d(x,y,>bar,style="/"):
+% * Koleksi
+% Koleksi menyimpan beberapa objek dengan tipe berbeda dan diakses melalui indeks.
+% Menyiapkan variabel, parameter, atau operasi yang digunakan pada langkah berikutnya.
+>L={{"Fred","Flintstone",40,[1990,1992]}}
+% Menyiapkan variabel, parameter, atau operasi yang digunakan pada langkah berikutnya.
+>(L[4])[2]
+% * Masukan dan keluaran berkas
+% readmatrix dan writematrix membaca serta menulis matriks. Gunakan berkas sementara agar data sumber tetap aman.
+% Menghitung rata-rata aritmetika. Mengukur simpangan baku sampel. Membangkitkan bilangan acak seragam. Ulangi blok ini tiga kali; hasil acak dapat berubah. Jalankan kembali perintah terkait sebelum membandingkan.
+>a=random(1,100); mean(a), dev(a),
+% Menyiapkan variabel, parameter, atau operasi yang digunakan pada langkah berikutnya.
+>filename="latihan_test.dat";
+% Menulis matriks ke berkas.
+>writematrix(a',filename);
+% Membaca matriks dari berkas.
+>a=readmatrix(filename)';
+% Menghapus berkas sementara yang dibuat dalam latihan.
+>fileremove(filename);
+% Menghitung rata-rata aritmetika. Mengukur simpangan baku sampel.
+>mean(a), dev(a),
+% Membangkitkan bilangan acak seragam. Menulis matriks ke berkas. Ulangi blok ini tiga kali; hasil acak dapat berubah. Jalankan kembali perintah terkait sebelum membandingkan.
+>filename="latihan_test.csv"; ...
+>writematrix(random(5,3),file=filename,separator=",");
+% Menghapus berkas sementara yang dibuat dalam latihan.
+>fileremove(filename);
+% Menyiapkan variabel, parameter, atau operasi yang digunakan pada langkah berikutnya.
+>s1:="f m m f m m m f f f m m f";  ...
+>s2:="f f f m m f f";
+% Menyiapkan variabel, parameter, atau operasi yang digunakan pada langkah berikutnya.
+>tok:=["f","m"]
+% Menghitung banyak kemunculan setiap nilai. Memisahkan teks menjadi token.
+>M:=getmultiplicities(tok,strtokens(s1))_ ...
+>  getmultiplicities(tok,strtokens(s2));
+% Menampilkan atau menyimpan tabel dengan label.
+>writetable(M,labc=tok,labr=1:2,wc=8)
+% Membangkitkan bilangan acak seragam. Menulis matriks ke berkas. Ulangi blok ini tiga kali; hasil acak dapat berubah. Jalankan kembali perintah terkait sebelum membandingkan.
+>file="latihan_test.dat"; open(file,"w"); ...
+>writeln("A,B,C"); writematrix(random(3,3)); ...
+>close();
+% Menyiapkan variabel, parameter, atau operasi yang digunakan pada langkah berikutnya.
+>printfile(file)
+% Membaca tabel beserta kategori atau judul kolom.
+>L=readtable(file,>list);
+% Menampilkan atau menyimpan tabel dengan label.
+>writetable(L,wc=10,dc=5)
+% Menghitung rata-rata aritmetika.
+>mean(L[1])
+% Menyiapkan variabel, parameter, atau operasi yang digunakan pada langkah berikutnya.
+>
+% Menyiapkan variabel, parameter, atau operasi yang digunakan pada langkah berikutnya.
+>//
+% * Berkas CSV
+% CSV menyimpan data dengan pemisah kolom. Perhatikan tanda desimal dan pemisah sesuai format berkas.
+% Membangkitkan bilangan acak seragam. Menulis matriks ke berkas. Ulangi blok ini tiga kali; hasil acak dapat berubah. Jalankan kembali perintah terkait sebelum membandingkan.
+>file="latihan_test.csv";  ...
+>M=random(3,3); writematrix(M,file);
+% Menyiapkan variabel, parameter, atau operasi yang digunakan pada langkah berikutnya.
+>printfile(file)
+% Membaca matriks dari berkas.
+>readmatrix(file)
+% Menulis matriks ke berkas.
+>open(file,"w"); writematrix(M); writematrix(M'); close();
+% Membaca matriks dari berkas.
+>open(file); A=readmatrix(); B=readmatrix(); A==B, close();
+% Menyiapkan variabel, parameter, atau operasi yang digunakan pada langkah berikutnya.
+>printfile("excel-data.csv")
+% Membaca matriks dari berkas.
+>M=readmatrix("excel-data.csv",>comma)
+% Menggambar data atau fungsi dua dimensi; add menambahkan kurva pada grafik sebelumnya.
+>plot2d(M'[1],M'[2:3],>points,color=[red,green]'):
+% Menyiapkan variabel, parameter, atau operasi yang digunakan pada langkah berikutnya.
+>function myload (file) ...
+$open(file);
+$M=[];
+$repeat
+$   until eof();
+$   v=getvectorline(3);
+$   if length(v)>0 then M=M_v; else break; endif;
+$end;
+$return M;
+$close(file);
+$endfunction
+% Menyiapkan variabel, parameter, atau operasi yang digunakan pada langkah berikutnya.
+>myload(file)
+% Mengubah dimensi matriks.
+>open(file); v=getvector(10000); close(); redim(v[1:9],3,3)
+% Menghitung rata-rata aritmetika. Membangkitkan bilangan acak seragam. Ulangi blok ini tiga kali; hasil acak dapat berubah. Jalankan kembali perintah terkait sebelum membandingkan.
+>v=random(1000); mean(v)
+% Menghitung rata-rata aritmetika. Membaca matriks dari berkas. Menulis matriks ke berkas.
+>writematrix(v',file); mean(readmatrix(file)')
+% * Penggunaan tabel
+% readtable dan writetable mendukung judul kolom serta data numerik.
+% Menampilkan atau menyimpan tabel dengan label. Membangkitkan bilangan acak seragam. Ulangi blok ini tiga kali; hasil acak dapat berubah. Jalankan kembali perintah terkait sebelum membandingkan.
+>file="latihan_test.tab"; M=random(3,3);  ...
+>open(file,"w");  ...
+>writetable(M,separator=",",labc=["one","two","three"]);  ...
+>close(); ...
+>printfile(file)
+% Membaca tabel beserta kategori atau judul kolom. Menampilkan atau menyimpan tabel dengan label.
+>{M,headings}=readtable(file,>clabs); ...
+>writetable(M,labc=headings)
+% * Analisis baris teks
+% Tokenisasi dan ekspresi reguler memisahkan bagian teks sebelum konversi numerik.
+% Menyiapkan variabel, parameter, atau operasi yang digunakan pada langkah berikutnya.
+>line="2020-11-03,Tue,1'114.05"
+% Memisahkan teks menjadi token.
+>vt=strtokens(line)
+% Mencari indeks nilai.
+>day(vt[1]),  ...
+>indexof(["mon","tue","wed","thu","fri","sat","sun"],tolower(vt[2])),  ...
+>strrepl(vt[3],"'","")()
+% Menyiapkan variabel, parameter, atau operasi yang digunakan pada langkah berikutnya.
+>line="<tr><td>1145.45</td><td>5.6</td><td>-4.5</td><tr>"
+% Menyiapkan variabel, parameter, atau operasi yang digunakan pada langkah berikutnya.
+>{pos,s,vt}=strxfind(line,">([^<>]+)<.+?>([^<>]+)<");
+% Menyiapkan variabel, parameter, atau operasi yang digunakan pada langkah berikutnya.
+>for k=1:length(vt); vt[k](), end;
+% Menyiapkan variabel, parameter, atau operasi yang digunakan pada langkah berikutnya.
+>function readtd (line) ...
+$v=[]; cp=0;
+$repeat
+$   {pos,s,vt}=strxfind(line,"<td.*?>(.+?)</td>",cp);
+$   until pos==0;
+$   if length(vt)>0 then v=v|vt[1]; endif;
+$   cp=pos+strlen(s);
+$end;
+$return v;
+$endfunction
+% Menyiapkan variabel, parameter, atau operasi yang digunakan pada langkah berikutnya.
+>readtd(line+"<td>non-numerical</td>")
+% * Pembacaan web
+% Pembacaan URL memerlukan koneksi internet dan alamat yang masih aktif.
+% Menyiapkan variabel, parameter, atau operasi yang digunakan pada langkah berikutnya.
+>function readversion () ...
+$urlopen("http://www.euler-math-toolbox.de/Programs/Changes.html");
+$repeat
+$  until urleof();
+$  s=urlgetline();
+$  k=strfind(s,"Version ",1);
+$  if k>0 then substring(s,k,strfind(s,"<",k)-1), break; endif;
+$end;
+$urlclose();
+$endfunction
+% Menyiapkan variabel, parameter, atau operasi yang digunakan pada langkah berikutnya.
+>readversion
+% Menyiapkan variabel, parameter, atau operasi yang digunakan pada langkah berikutnya.
+>
+% * Masukan dan keluaran variabel
+% writevar menyimpan definisi variabel; load membaca definisi tersebut kembali.
+% Menyimpan definisi variabel.
+>writevar(pi,"mypi");
+% Membangkitkan bilangan acak seragam. Menyimpan definisi variabel. Ulangi blok ini tiga kali; hasil acak dapat berubah. Jalankan kembali perintah terkait sebelum membandingkan.
+>file="latihan_test.e"; ...
+>writevar(random(2,2),"M",file); ...
+>printfile(file,3)
+% Memuat berkas atau pustaka EMT.
+>load(file); show M,
+% Menyimpan definisi variabel.
+>writevar(M); writevar(inch$)
+% Membangkitkan bilangan acak seragam. Menyimpan definisi variabel. Ulangi blok ini tiga kali; hasil acak dapat berubah. Jalankan kembali perintah terkait sebelum membandingkan.
+>open(file,"a"); ...
+>writevar(random(2,2),"M1"); ...
+>writevar(random(3,1),"M2"); ...
+>close();
+% Memuat berkas atau pustaka EMT.
+>load(file); show M1; show M2;
+% Menghapus berkas sementara yang dibuat dalam latihan.
+>fileremove(file);
+% Membangkitkan bilangan acak seragam. Ulangi blok ini tiga kali; hasil acak dapat berubah. Jalankan kembali perintah terkait sebelum membandingkan.
+>open(file,"w"); writeln("M = ["); ...
+>for i=1 to 5; writeln(""+random()); end; ...
+>writeln("];"); close(); ...
+>printfile(file)
+% Memuat berkas atau pustaka EMT.
+>load(file); M
+% Menyiapkan variabel, parameter, atau operasi yang digunakan pada langkah berikutnya.
+>
+% Menyiapkan variabel, parameter, atau operasi yang digunakan pada langkah berikutnya.
+>
+% Menyiapkan variabel, parameter, atau operasi yang digunakan pada langkah berikutnya.
+>
+% * Analisis tambahan 1 - Survei A. Handl
+% Data table.dat berasal dari contoh buku A. Handl yang disebut notebook. Analisis hubungan kategori jenis kelamin dan Titanic menggunakan uji independensi.
+% H0: kedua kategori independen. H1: kedua kategori berasosiasi.
+>ctok=[2,4,5,7]; {MT,hd,tok}=readtable("table.dat",ctok=ctok);
+>MT24=tablecol(MT,[2,4]); {xu1,xu2,count}=getstatistics(MT24[1],MT24[2]);
+>writetable(count,labr=tok[xu1],labc=tok[xu2])
+>expectedtable(count)
+>tabletest(count)
+% Frekuensi observasi adalah 7,5 dan 1,12. Beberapa frekuensi harapan mendekati batas lima; tafsirkan uji asimtotik secara hati-hati.
+% * Analisis tambahan 2 - Usia orang tua
+% Gunakan data table1.dat. Selisih usia dihitung untuk setiap pasangan, bukan dua sampel independen.
+>{MS,hd}=readtable("table1.dat",tok2:=["m","f"]);
+>cs=MS[,4:5]'; da=cs[2]-cs[1];
+>mean(da), dev(da), median(da),
+>boxplot(da):
+>ttest(mean(da),dev(da),cols(da),0)
+% Rata-rata selisih adalah 3.65 tahun. Uji t berpasangan setara dengan uji t satu sampel terhadap selisih jika asumsi terpenuhi.
+% * Analisis tambahan 3 - Pengulangan simulasi
+% Bandingkan tiga percobaan independen pelemparan dadu. Frekuensi harapan setiap sisi adalah 1000.
+>for j=1 to 3; k=intrandom(1,6000,6); getmultiplicities(1:6,k), end;
+% Tingkatkan ukuran sampel dan bandingkan frekuensi relatif.
+>k=intrandom(1,60000,6); getmultiplicities(1:6,k)/60000
+% * Kesimpulan
+% EMT mendukung pengolahan data, visualisasi, distribusi peluang, regresi, simulasi dan pengujian hipotesis. Hasil acak tidak harus sama pada setiap pengulangan. Kesimpulan inferensial harus mempertimbangkan asumsi uji.
