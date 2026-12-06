@@ -1,0 +1,697 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+%
+\documentclass[
+  11pt,
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\newenvironment{Shaded}{}{}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.49,0.56,0.16}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\BuiltInTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{#1}}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.53,0.00,0.00}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.56,0.13,0.00}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.73,0.13,0.13}{\textit{#1}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.02,0.16,0.49}{#1}}
+\newcommand{\ImportTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{\textbf{#1}}}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.40,0.40,0.40}{#1}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.74,0.48,0.00}{#1}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.73,0.40,0.53}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.10,0.09,0.49}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\usepackage{graphicx}
+\makeatletter
+\def\maxwidth{\ifdim\Gin@nat@width>\linewidth\linewidth\else\Gin@nat@width\fi}
+\def\maxheight{\ifdim\Gin@nat@height>\textheight\textheight\else\Gin@nat@height\fi}
+\makeatother
+% Scale images if necessary, so that they will not overflow the page
+% margins by default, and it is still possible to overwrite the defaults
+% using explicit options in \includegraphics[width, height, ...]{}
+\setkeys{Gin}{width=\maxwidth,height=\maxheight,keepaspectratio}
+% Set default figure placement to htbp
+\makeatletter
+\def\fps@figure{htbp}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\author{}
+\date{}
+
+\begin{document}
+
+\section{TUGAS APLIKASI KOMPUTER 2 --- EULER MATH TOOLBOX (EMT)}\label{tugas-aplikasi-komputer-2-euler-math-toolbox-emt}
+
+Mata Kuliah: Aplikasi Komputer \textbar{} Notebook: Pengenalan \& Eksplorasi EMT (.en)
+
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+Identitas & Keterangan \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Nama Mahasiswa & Fina Nida'u Rohman \\
+NIM & 25030630082 \\
+Program Studi / Kelas & Matematika F \\
+\end{longtable}
+
+\subsection{1. Pendahuluan dan Pengenalan Cara Kerja EMT}\label{pendahuluan-dan-pengenalan-cara-kerja-emt}
+
+EMT adalah sistem terintegrasi yang merupakan perpaduan kernel numerik Euler dan program komputer aljabar Maxima.
+
+\begin{itemize}
+\item
+  Bagian numerik, GUI, dan komunikasi dengan Maxima telah dikembangkan oleh R. Grothmann, seorang profesor matematika di Universitas Eichstätt, Jerman. Banyak algoritma numerik dan pustaka software open source yang digunakan di dalamnya.
+\item
+  Maxima adalah program open source yang matang dan sangat kaya untuk perhitungan simbolik dan aritmatika tak terbatas. Software ini dikelola oleh sekelompok pengembang di internet.
+\item
+  Beberapa program lain (LaTeX, Povray, Tiny C Compiler, Python) dapat digunakan di Euler untuk memungkinkan perhitungan yang lebih cepat maupun tampilan atau grafik yang lebih baik.
+\end{itemize}
+
+Berkas notebook EMT memiliki ekstensi ``.en''. Notebook aslinya bawaan EMT (dalam bahasa Inggris) dapat dibuka melalui menu File \textgreater{} Open Tutorials and Examples \textgreater{} ``00 First Steps.en''. Melalui notebook ini kita dapat mempelajari penggunaan software Euler untuk menyelesaikan berbagai masalah matematika.
+
+Panduan ini ditulis dalam bentuk notebook Euler yang berisi teks deskriptif (berwarna hijau, dapat diedit dengan klik kanan \textgreater{} Edit Comment atau tombol {[}F5{]}), baris perintah EMT yang diawali tanda ``\textgreater{}'' (berwarna merah, disisipkan dengan tombol {[}Shift{]}+{[}Ctrl{]}+{[}Enter{]}), tampilan hasil perintah, serta grafik.
+
+Navigasi jendela EMT: tekan {[}F11{]} untuk menampilkan/mengembalikan tata letak jendela grafik, {[}Ctrl{]}+{[}G{]} untuk menyembunyikan jendela grafik, serta tombol {[}TAB{]} untuk beralih antara jendela grafik dan jendela teks.
+
+\subsubsection{Komentar (Teks Uraian) dan Markup}\label{komentar-teks-uraian-dan-markup}
+
+Komentar atau teks penjelasan dapat berisi beberapa sintaks markup sebagai berikut:
+
+\begin{itemize}
+\item
+  \begin{itemize}
+  \tightlist
+  \item
+    Judul (membuat judul bagian utama)
+  \end{itemize}
+\item
+  ** Sub-Judul (membuat sub-judul bagian)
+\item
+  latex: F(x) = \textbackslash int\_a\^{}x f(t) \textbackslash, dt (menampilkan rumus matematis via LaTeX)
+\item
+  mathjax: \textbackslash frac\{x\^{}2-1\}\{x-1\} = x + 1 (menampilkan persamaan via MathJax)
+\item
+  maxima: 'integrate(x\^{}3,x) = integrate(x\^{}3,x) + C (menampilkan evaluasi simbolik)
+\item
+  http://www.euler-math-toolbox.de dan See: http://www.google.de \textbar{} Google (tautan web)
+\item
+  image: hati.png (menyisipkan gambar dari subfolder images di lokasi file notebook)
+\item
+  --- (membuat garis pemisah horizontal)
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{// baris perintah diawali dengan \textgreater{}, komentar (keterangan) diawali dengan //}
+\end{Highlighting}
+\end{Shaded}
+
+\subsection{2. Baris Perintah dan Perhitungan Dasar}\label{baris-perintah-dan-perhitungan-dasar}
+
+EMT berorientasi pada baris perintah. Satu atau lebih perintah dapat ditulis dalam satu baris dengan pemisah koma (,) untuk menampilkan hasil atau titik koma (;) untuk menyembunyikan hasil. Setelah perintah terakhir, koma diasumsikan secara otomatis.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}r=1.25; pi*r\^{}2, 2*pi*r}
+\NormalTok{4.90873852123}
+\NormalTok{7.85398163397}
+\end{Highlighting}
+\end{Shaded}
+
+\subsubsection{Jawaban Latihan 1 - Perhitungan Dasar dan Variabel}\label{jawaban-latihan-1---perhitungan-dasar-dan-variabel}
+
+A. Perhitungan tanpa variabel: operasi aritmatika campuran dan perpangkatan.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}(125+75)*4 {-} 50/2 // Penjumlahan, perkalian, pengurangan, dan pembagian}
+\NormalTok{775}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}2\^{}10, 5\^{}3 + 4\^{}2 // Operasi perpangkatan: 1024 dan 141}
+\NormalTok{1024}
+\NormalTok{141}
+\end{Highlighting}
+\end{Shaded}
+
+B. Perhitungan dengan variabel: menghitung luas alas dan volume tabung dengan jari-jari 7 cm dan tinggi 10 cm.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}jari=7; tinggi=10; // Menyimpan nilai ke variabel}
+\NormalTok{\textgreater{}Lalas=pi*jari\^{}2 // Luas alas tabung (cm\^{}2)}
+\NormalTok{\textgreater{}Volume=Lalas*tinggi // Volume tabung (cm\^{}3)}
+\NormalTok{153.938040026}
+\NormalTok{1539.38040026}
+\end{Highlighting}
+\end{Shaded}
+
+C. Menghitung sisi miring segitiga siku-siku dengan sisi alas 6 dan sisi tegak 8 menggunakan Teorema Pythagoras.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}alas=6; tegak=8; miring=sqrt(alas\^{}2+tegak\^{}2)}
+\NormalTok{10}
+\end{Highlighting}
+\end{Shaded}
+
+\subsubsection{Aturan Penulisan Sintaks \& Fungsi Matematika}\label{aturan-penulisan-sintaks-fungsi-matematika}
+
+\begin{itemize}
+\item
+  Gunakan titik desimal (.), bukan koma desimal (,) untuk bilangan pecahan.
+\item
+  Gunakan * untuk perkalian, \^{} untuk eksponen (pangkat), serta = atau := untuk menyimpan nilai ke variabel.
+\item
+  Fungsi trigonometri bekerja dalam satuan radian; gunakan simbol derajat (°) atau tombol {[}F7{]} untuk sudut dalam derajat.
+\item
+  Operator \% merujuk pada hasil perhitungan sebelumnya di dalam baris perintah yang sama.
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}r := 1.25 // Menggunakan := sebagai ganti =}
+\NormalTok{\textgreater{}sin(45°), cos(pi), log(sqrt(E))}
+\NormalTok{\textgreater{}(sqrt(5)+1)/2, \%\^{}2{-}\%{-}1 // Uji akar positif persamaan x\^{}2 {-} x {-} 1 = 0}
+\NormalTok{1.25}
+\NormalTok{0.707106781187}
+\NormalTok{{-}1}
+\NormalTok{0.5}
+\NormalTok{1.61803398875}
+\NormalTok{0}
+\end{Highlighting}
+\end{Shaded}
+
+\subsubsection{Jawaban Latihan 2 - Penggunaan Fungsi-Fungsi Matematika di EMT}\label{jawaban-latihan-2---penggunaan-fungsi-fungsi-matematika-di-emt}
+
+A. Fungsi Trigonometri dalam derajat dan radian:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}sin(30°), cos(60°), tan(45°)}
+\NormalTok{\textgreater{}sin(pi/6), cos(pi/3), tan(pi/4)}
+\NormalTok{0.5}
+\NormalTok{0.5}
+\NormalTok{1}
+\NormalTok{0.5}
+\NormalTok{0.5}
+\NormalTok{1}
+\end{Highlighting}
+\end{Shaded}
+
+B. Fungsi Logaritma (log adalah logaritma natural ln, log10 adalah basis 10):
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}log(E\^{}3), log10(1000), log(64)/log(2)}
+\NormalTok{3}
+\NormalTok{3}
+\NormalTok{6}
+\end{Highlighting}
+\end{Shaded}
+
+C. Fungsi Eksponensial, Akar Kuadrat, Nilai Mutlak, dan Pembulatan:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}exp(2), sqrt(144), abs({-}25.5)}
+\NormalTok{\textgreater{}round(3.756), floor(3.756), ceil(3.12)}
+\NormalTok{7.38905609893}
+\NormalTok{12}
+\NormalTok{25.5}
+\NormalTok{4}
+\NormalTok{3}
+\NormalTok{4}
+\end{Highlighting}
+\end{Shaded}
+
+D. Merujuk hasil sebelumnya menggunakan operator ``\%'' pada baris perintah yang sama:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}(sqrt(16)+2)/3, \%\^{}2 + 5*\%}
+\NormalTok{2}
+\NormalTok{14}
+\end{Highlighting}
+\end{Shaded}
+
+\subsection{3. Satuan, Format Tampilan Nilai, Perintah Multibaris, dan Variabel}\label{satuan-format-tampilan-nilai-perintah-multibaris-dan-variabel}
+
+\subsubsection{Konversi Satuan}\label{konversi-satuan}
+
+EMT mendukung konversi unit ke sistem Standar Internasional (SI) serta konversi antar satuan menggunakan operator -\textgreater.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}1miles // 1 mil dalam meter}
+\NormalTok{\textgreater{}4km {-}\textgreater{} miles, 4inch {-}\textgreater{} " mm"}
+\NormalTok{1609.344}
+\NormalTok{2.48548476895}
+\NormalTok{101.6 mm}
+\end{Highlighting}
+\end{Shaded}
+
+\subsubsection{Format Tampilan Nilai}\label{format-tampilan-nilai}
+
+Akurasi internal EMT menggunakan standar IEEE (\textasciitilde16 digit desimal). Format tampilan dapat diatur per perintah maupun secara global (longestformat, long, short, shortest, fraction, dan defformat untuk mengembalikan ke awal).
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}pi}
+\NormalTok{\textgreater{}longest pi}
+\NormalTok{\textgreater{}short pi}
+\NormalTok{\textgreater{}shortest pi}
+\NormalTok{\textgreater{}fraction pi}
+\NormalTok{\textgreater{}short 1200*1.03\^{}10, long E, longest pi}
+\NormalTok{\textgreater{}1/7+1/4, fraction \%}
+\NormalTok{3.14159265359}
+\NormalTok{      3.141592653589793}
+\NormalTok{3.1416}
+\NormalTok{   3.1}
+\NormalTok{312689/99532}
+\NormalTok{1612.7}
+\NormalTok{2.71828182846}
+\NormalTok{      3.141592653589793}
+\NormalTok{0.392857142857}
+\NormalTok{11/28}
+\end{Highlighting}
+\end{Shaded}
+
+\subsubsection{Perintah Multibaris \& Manajemen Variabel}\label{perintah-multibaris-manajemen-variabel}
+
+Perintah multi-baris dihubungkan dengan tanda ``\ldots{}'' di akhir baris menggunakan {[}Ctrl{]}+{[}Enter{]}. Daftar variabel aktif ditampilkan dengan listvar, dan dihapus dari memori menggunakan remvalue. EMT bersifat case-sensitive (membedakan huruf besar dan kecil).
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}a=4; b=15; c=2; // menyelesaikan a*x\^{}2+b*x+c=0 secara manual ...}
+\NormalTok{\textgreater{}D=sqrt(b\^{}2/(a\^{}2*4){-}c/a); ...}
+\NormalTok{\textgreater{}{-}b/(2*a) + D, ...}
+\NormalTok{\textgreater{}{-}b/(2*a) {-} D}
+\NormalTok{{-}0.138444501319}
+\NormalTok{{-}3.61155549868}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}listvar m$}
+\NormalTok{\textgreater{}remvalue a,b,c,D}
+\NormalTok{km$                 1000}
+\NormalTok{cm$                 0.01}
+\NormalTok{mm$                 0.001}
+\NormalTok{nm$                 1853.24496}
+\NormalTok{gram$               0.001}
+\NormalTok{m$                  1}
+\NormalTok{hquantum$           6.62606957e{-}34}
+\NormalTok{atm$                101325}
+\end{Highlighting}
+\end{Shaded}
+
+\subsubsection{Menampilkan Panduan dan Bilangan Acak}\label{menampilkan-panduan-dan-bilangan-acak}
+
+Panduan fungsi dapat dibuka dengan menekan {[}F1{]} atau mengklik dua kali nama fungsi di editor, misalnya intrandom, random (distribusi uniform {[}0,1{]}), dan normal (distribusi normal standar).
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}intrandom(10,6)}
+\NormalTok{\textgreater{}random(5)}
+\NormalTok{\textgreater{}normal(5)}
+\NormalTok{[4,  2,  6,  2,  4,  2,  3,  2,  2,  6]}
+\NormalTok{[0.270906,  0.704419,  0.217693,  0.445363,  0.308411]}
+\NormalTok{[{-}0.495418,  1.6463,  {-}0.390056,  {-}1.98151,  3.44132]}
+\end{Highlighting}
+\end{Shaded}
+
+\subsection{4. Matriks, Vektor, dan Bilangan Kompleks}\label{matriks-vektor-dan-bilangan-kompleks}
+
+\subsubsection{Matriks dan Vektor}\label{matriks-dan-vektor}
+
+Vektor dan matriks didefinisikan menggunakan tanda kurung siku {[}\ldots{]}. Elemen dalam satu baris dipisahkan dengan koma (,) dan antar baris dipisahkan dengan titik koma (;). Operator titik dua (:) digunakan untuk membuat vektor rentang nilai.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}v=[4,5,6,3,2,1]}
+\NormalTok{\textgreater{}A=[1,2,3;4,5,6;7,8,9]}
+\NormalTok{\textgreater{}c=1:5}
+\NormalTok{\textgreater{}w=0:0.1:1}
+\NormalTok{\textgreater{}mean(w\^{}2)}
+\NormalTok{[4,  5,  6,  3,  2,  1]}
+\NormalTok{            1             2             3 }
+\NormalTok{            4             5             6 }
+\NormalTok{            7             8             9 }
+\NormalTok{[1,  2,  3,  4,  5]}
+\NormalTok{[0,  0.1,  0.2,  0.3,  0.4,  0.5,  0.6,  0.7,  0.8,  0.9,  1]}
+\NormalTok{0.35}
+\end{Highlighting}
+\end{Shaded}
+
+\subsubsection{Bilangan Kompleks}\label{bilangan-kompleks}
+
+Satuan imajiner i = sqrt(-1) ditulis menggunakan huruf besar I pada input dan ditampilkan sebagai huruf kecil i. Perintah sqrt(-1) pada modus bilangan riil menghasilkan error, sehingga harus digunakan complex(-1) atau -1+0i.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}z=2+3*I, re(z), im(z), conj(z), arg(z), deg(arg(z))}
+\NormalTok{\textgreater{}deg(arg(I)) // 90 derajat}
+\NormalTok{\textgreater{}sqrt(complex({-}1))}
+\NormalTok{2+3i}
+\NormalTok{2}
+\NormalTok{3}
+\NormalTok{2{-}3i}
+\NormalTok{0.982793723247}
+\NormalTok{56.309932474}
+\NormalTok{90}
+\NormalTok{0+1i}
+\end{Highlighting}
+\end{Shaded}
+
+\subsection{5. Matematika Simbolik dengan Maxima}\label{matematika-simbolik-dengan-maxima}
+
+EMT terintegrasi dengan Maxima untuk perhitungan aljabar dan kalkulus simbolik (eksak). Awali perintah simbolik dengan tanda ``\&'', ekspresi kompatibilitas Maxima dengan ``::'', sintaks asli Maxima dengan ``:::'', penyimpanan ekspresi ke variabel dengan ``\&='', dan tampilan LaTeX dengan ``\$\&'' (memerlukan instalasi LaTeX).
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}\&(a+b)\^{}2}
+\NormalTok{\textgreater{}\&expand((a+b)\^{}2), \&factor(x\^{}2+5*x+6)}
+\NormalTok{\textgreater{}\&solve(a*x\^{}2+b*x+c,x) // rumus abc}
+\NormalTok{\textgreater{}\&(a\^{}2{-}b\^{}2)/(a+b), \&ratsimp(\%)}
+\NormalTok{                                      2}
+\NormalTok{                               (b + a)}
+\NormalTok{                            2            2}
+\NormalTok{                           b  + 2 a b + a}
+\NormalTok{                           (x + 2) (x + 3)}
+\NormalTok{                     2                         2}
+\NormalTok{            {-} sqrt(b  {-} 4 a c) {-} b      sqrt(b  {-} 4 a c) {-} b}
+\NormalTok{       [x = {-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}, x = {-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}]}
+\NormalTok{                      2 a                        2 a}
+\NormalTok{                                2    2}
+\NormalTok{                               a  {-} b}
+\NormalTok{                               {-}{-}{-}{-}{-}{-}{-}}
+\NormalTok{                                b + a}
+\NormalTok{                                a {-} b}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}\textgreater{}:: factor(1000) // faktorisasi prima 1000}
+\NormalTok{\textgreater{}::: binomial(5,2); // kombinasi C(5,2)}
+\NormalTok{\textgreater{}::: trigexpand(cos(x+y));}
+\NormalTok{\textgreater{}p1 \&= (x\^{}3+1)/(x+1)}
+\NormalTok{\textgreater{}\&ratsimp(p1)}
+\NormalTok{\textgreater{}\&p1 with x=3 // substitusi x=3}
+\NormalTok{\textgreater{}\&diff(p1,x) // turunan p1 terhadap x}
+\NormalTok{\textgreater{}\&integrate(p1,x) // integral p1 terhadap x}
+\NormalTok{                                 3  3}
+\NormalTok{                                2  5}
+\NormalTok{                                  10}
+\NormalTok{                    cos(x) cos(y) {-} sin(x) sin(y)}
+\NormalTok{                                 3}
+\NormalTok{                                x  + 1}
+\NormalTok{                                {-}{-}{-}{-}{-}{-}}
+\NormalTok{                                x + 1}
+\NormalTok{                               2}
+\NormalTok{                              x  {-} x + 1}
+\NormalTok{                                  7}
+\NormalTok{                              2      3}
+\NormalTok{                           3 x      x  + 1}
+\NormalTok{                           {-}{-}{-}{-}{-} {-} {-}{-}{-}{-}{-}{-}{-}{-}}
+\NormalTok{                           x + 1          2}
+\NormalTok{                                   (x + 1)}
+\NormalTok{                             3      2}
+\NormalTok{                          2 x  {-} 3 x  + 6 x}
+\NormalTok{                          {-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}{-}}
+\NormalTok{                                  6}
+\end{Highlighting}
+\end{Shaded}
+
+\subsection{6. Penyelesaian Latihan Akhir (Soal Buku Matematika)}\label{penyelesaian-latihan-akhir-soal-buku-matematika}
+
+Bagian ini memuat penyelesaian latihan mandiri serta soal-soal matematika yang diambil dari buku teks terbuka OpenStax (College Algebra 2e dan Calculus Volume 1) beserta verifikasi komputasinya di EMT.
+
+\subsubsection{Soal 1 - Konversi Satuan}\label{soal-1---konversi-satuan}
+
+Tentukan hasil konversi: (a) 15 km dalam mil; (b) 2.5 jam dalam menit; (c) 500 inci dalam sentimeter.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}15km {-}\textgreater{} miles, 2.5hours {-}\textgreater{} minutes, 500inch {-}\textgreater{} " cm"}
+\NormalTok{9.32056788356}
+\NormalTok{150}
+\NormalTok{1270 cm}
+\end{Highlighting}
+\end{Shaded}
+
+\subsubsection{Soal 2 - Operasi Matriks (OpenStax College Algebra 2e, Bab 7.5)}\label{soal-2---operasi-matriks-openstax-college-algebra-2e-bab-7.5}
+
+Diketahui matriks M1 = {[}2, 3; 1, 4{]} dan M2 = {[}5, 1; 2, 6{]}. Hitung M1 + M2, perkalian matriks M1.M2, determinan M1, invers M1, serta verifikasi M1.inv(M1) = I. (Catatan: di EMT, ``.'' adalah perkalian matriks, sedangkan ``*'' adalah perkalian elemen-per-elemen).
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}M1=[2,3;1,4]; M2=[5,1;2,6];}
+\NormalTok{\textgreater{}M1+M2 // Penjumlahan matriks}
+\NormalTok{\textgreater{}M1.M2 // Perkalian matriks}
+\NormalTok{\textgreater{}det(M1) // Determinan matriks M1}
+\NormalTok{\textgreater{}inv(M1) // Invers matriks M1}
+\NormalTok{\textgreater{}M1.inv(M1) // Verifikasi matriks identitas}
+\NormalTok{            7             4 }
+\NormalTok{            3            10 }
+\NormalTok{           16            20 }
+\NormalTok{           13            25 }
+\NormalTok{5}
+\NormalTok{          0.8          {-}0.6 }
+\NormalTok{         {-}0.2           0.4 }
+\NormalTok{            1             0 }
+\NormalTok{            0             1 }
+\end{Highlighting}
+\end{Shaded}
+
+\subsubsection{Soal 3 - Bilangan Kompleks}\label{soal-3---bilangan-kompleks}
+
+Diketahui z1 = 3 + 4i dan z2 = 1 - 2i. Tentukan penjumlahan, perkalian, bagian riil, bagian imajiner, konjugat, serta argumen (sudut dalam derajat) dari z1.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}z1=3+4*I; z2=1{-}2*I;}
+\NormalTok{\textgreater{}z1+z2, z1*z2}
+\NormalTok{\textgreater{}re(z1), im(z1), conj(z1), deg(arg(z1))}
+\NormalTok{4+2i}
+\NormalTok{11{-}2i}
+\NormalTok{3}
+\NormalTok{4}
+\NormalTok{3{-}4i}
+\NormalTok{53.1301023542}
+\end{Highlighting}
+\end{Shaded}
+
+\subsubsection{Soal 4 - Operasi Aljabar Simbolik dengan Maxima}\label{soal-4---operasi-aljabar-simbolik-dengan-maxima}
+
+Jabarkan bentuk \((2x-3)^3\), faktorkan polinomial \(x^3-6x^2+11x-6\), dan tentukan akar-akar persamaan kuadrat \(x^2-7x+12=0\).
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}\&expand((2*x{-}3)\^{}3)}
+\NormalTok{\textgreater{}\&factor(x\^{}3{-}6*x\^{}2+11*x{-}6)}
+\NormalTok{\textgreater{}\&solve(x\^{}2{-}7*x+12=0,x)}
+\NormalTok{                          3       2}
+\NormalTok{                       8 x  {-} 36 x  + 54 x {-} 27}
+\NormalTok{                       (x {-} 3) (x {-} 2) (x {-} 1)}
+\NormalTok{                            [x = 3, x = 4]}
+\end{Highlighting}
+\end{Shaded}
+
+\subsubsection{Soal 5 - Kalkulus Simbolik}\label{soal-5---kalkulus-simbolik}
+
+Diketahui fungsi \(f(x)=3x^4-2x^3+5x-8\). Tentukan nilai f(2), turunan pertama f'(x), integral tak tentu, serta integral tentu pada interval {[}0, 2{]}.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}f3 \&= 3*x\^{}4{-}2*x\^{}3+5*x{-}8}
+\NormalTok{\textgreater{}\&f3 with x=2}
+\NormalTok{\textgreater{}\&diff(f3,x)}
+\NormalTok{\textgreater{}\&integrate(f3,x)}
+\NormalTok{\textgreater{}\&integrate(f3,x,0,2)}
+\NormalTok{                           4      3}
+\NormalTok{                        3 x  {-} 2 x  + 5 x {-} 8}
+\NormalTok{                                  34}
+\NormalTok{                               3      2}
+\NormalTok{                           12 x  {-} 6 x  + 5}
+\NormalTok{                           5    4      2}
+\NormalTok{                        3 x    x    5 x}
+\NormalTok{                        {-}{-}{-}{-} {-} {-}{-} + {-}{-}{-}{-} {-} 8 x}
+\NormalTok{                         5     2     2}
+\NormalTok{                                  26}
+\NormalTok{                                  {-}{-}}
+\NormalTok{                                  5}
+\end{Highlighting}
+\end{Shaded}
+
+\subsubsection{Soal 6 - Penjumlahan Matriks (OpenStax College Algebra 2e, Bab 7.5 No.~6)}\label{soal-6---penjumlahan-matriks-openstax-college-algebra-2e-bab-7.5-no.-6}
+
+Diberikan P = {[}1, 3; 0, 7{]} dan Q = {[}2, 14; 22, 6{]}. Tentukan hasil penjumlahan matriks P + Q.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}P=[1,3;0,7]; Q=[2,14;22,6];}
+\NormalTok{\textgreater{}P+Q}
+\NormalTok{            3            17 }
+\NormalTok{           22            13 }
+\end{Highlighting}
+\end{Shaded}
+
+\subsubsection{Soal 7 - Turunan Fungsi Polinomial (OpenStax Calculus Vol. 1, Bab 3.3 No.~107)}\label{soal-7---turunan-fungsi-polinomial-openstax-calculus-vol.-1-bab-3.3-no.-107}
+
+Tentukan turunan pertama dari fungsi \(f(x)=5x^3-x+1\).
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}\&diff(5*x\^{}3{-}x+1,x)}
+\NormalTok{                                  2}
+\NormalTok{                              15 x  {-} 1}
+\end{Highlighting}
+\end{Shaded}
+
+\subsubsection{Soal 8 - Persamaan Garis Singgung Kurva (OpenStax Calculus Vol. 1, Bab 3.3 No.~118)}\label{soal-8---persamaan-garis-singgung-kurva-openstax-calculus-vol.-1-bab-3.3-no.-118}
+
+Carilah persamaan garis singgung untuk kurva \(y=3x^2+4x+1\) di titik (0, 1). Turunan pertamanya adalah y' = 6x + 4, sehingga gradien (kemiringan) garis singgung pada x = 0 adalah m = 4. Persamaan garis singgungnya adalah y - 1 = 4(x - 0) atau \(y=4x+1\).
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}\&diff(3*x\^{}2+4*x+1,x)}
+\NormalTok{\textgreater{}\&diff(3*x\^{}2+4*x+1,x) with x=0}
+\NormalTok{\textgreater{}3*0\^{}2+4*0+1, 4*0+1 // Verifikasi titik singgung (0,1)}
+\NormalTok{                               6 x + 4}
+\NormalTok{                                  4}
+\NormalTok{1}
+\NormalTok{1}
+\end{Highlighting}
+\end{Shaded}
+
+\subsection{7. Eksplorasi Menu Help, Referensi, dan Visualisasi Grafik}\label{eksplorasi-menu-help-referensi-dan-visualisasi-grafik}
+
+Dari hasil eksplorasi dokumentasi bawaan melalui menu Help -\textgreater{} Reference serta contoh notebook pada File -\textgreater{} Open Tutorials and Examples, diperoleh fungsi visualisasi grafik dua dimensi plot2d(), grafik permukaan tiga dimensi plot3d(), dan perintah insimg untuk menyisipkan gambar grafik ke dalam notebook EMT.
+
+\subsubsection{\texorpdfstring{A. Grafik Dua Dimensi (2D): \(y=x^2-4x+3\)}{A. Grafik Dua Dimensi (2D): y=x\^{}2-4x+3}}\label{a.-grafik-dua-dimensi-2d-yx2-4x3}
+
+Grafik fungsi kuadrat \(y=x^2-4x+3\) digambar pada selang x in {[}-1, 5{]}, memperlihatkan titik potong sumbu-x pada x = 1 dan x = 3 serta titik puncak minimum di (2, -1).
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}plot2d("x\^{}2{-}4*x+3",{-}1,5); insimg;}
+\end{Highlighting}
+\end{Shaded}
+
+\includegraphics{media/image1.png} \emph{Gambar 1. Plot grafik 2D fungsi \(y=x^2-4x+3\) pada selang {[}-1, 5{]}}
+
+\subsubsection{\texorpdfstring{B. Grafik Tiga Dimensi (3D): \(z=\sin(x)\cos(y)\)}{B. Grafik Tiga Dimensi (3D): z=\textbackslash sin(x)\textbackslash cos(y)}}\label{b.-grafik-tiga-dimensi-3d-zsinxcosy}
+
+Grafik permukaan tiga dimensi \(z=\sin(x)\cos(y)\) digambar untuk domain x dan y pada rentang \([-\pi,\pi]\) menggunakan parameter batas a, b, c, dan d.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}plot3d("sin(x)*cos(y)",a={-}pi,b=pi,c={-}pi,d=pi); insimg;}
+\end{Highlighting}
+\end{Shaded}
+
+\includegraphics{media/image2.png} \emph{Gambar 2. Plot permukaan 3D fungsi \(z=\sin(x)\cos(y)\) pada domain \([-\pi,\pi]\)}
+
+\subsubsection{C. Visualisasi Kurva dan Garis Singgung (Soal OpenStax No.~118)}\label{c.-visualisasi-kurva-dan-garis-singgung-soal-openstax-no.-118}
+
+Visualisasi kurva parabola \(y=3x^2+4x+1\) beserta garis singgungnya \(y=4x+1\) yang bersinggungan tepat di titik (0, 1).
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\textgreater{}plot2d(["3*x\^{}2+4*x+1","4*x+1"],{-}2,2); insimg;}
+\end{Highlighting}
+\end{Shaded}
+
+\includegraphics{media/image3.png} \emph{Gambar 3. Visualisasi kurva \(y=3x^2+4x+1\) dan garis singgung \(y=4x+1\) di titik (0, 1)}
+
+\subsection{8. Kesimpulan}\label{kesimpulan}
+
+Berdasarkan kegiatan eksplorasi panduan dan contoh lembar kerja pada Euler Math Toolbox (EMT), dapat disimpulkan bahwa aplikasi ini dirancang sebagai sistem komputasi matematika terpadu yang menggabungkan mesin hitung numerik Euler dengan perangkat lunak aljabar komputer Maxima. Perpaduan tersebut memungkinkan pengguna melakukan beragam komputasi dalam satu tempat, mulai dari perhitungan numerik berpresisi ganda, konversi satuan internasional, operasi vektor dan matriks, hingga analisis bilangan kompleks. Di samping itu, EMT menyediakan perintah simbolik untuk menyelesaikan persoalan aljabar dan kalkulus seperti pemfaktoran, pencarian akar persamaan, diferensial, dan integral, yang kemudian dapat diperjelas melalui tampilan grafik dua dimensi maupun tiga dimensi serta diekspor langsung menjadi bahan laporan tertulis.
+
+\end{document}
